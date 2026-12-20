@@ -1,0 +1,91 @@
+export type BrandName =
+  | "Kopi Kenangan"
+  | "Janji Jiwa"
+  | "Tomoro Coffee"
+  | "Fore";
+
+export type SizeOption = "Regular" | "Large";
+export type TemperatureOption = "Ice" | "Hot";
+export type IceLevelOption = "Less" | "Normal" | "Extra";
+export type SugarLevelOption =
+  | "No Sugar"
+  | "Less Sugar"
+  | "Normal"
+  | "Extra";
+
+export interface Product {
+  id: string;
+  brand: BrandName;
+  category: string;
+  name: string;
+  description?: string;
+  image: string;
+  basePrice: number; // harga normal (Regular)
+  promoPrice?: number; // harga jual promo (Regular)
+  largePriceDelta?: number; // tambahan harga untuk size Large (default 5000)
+  isActive: boolean;
+  isNew?: boolean;
+  availableSizes: SizeOption[];
+  hasTemperature: boolean;
+  hasSugarLevel?: boolean; // default true untuk minuman, false untuk makanan
+  sortOrder?: number;
+}
+
+export interface ProductCustomization {
+  size: SizeOption;
+  temperature?: TemperatureOption;
+  iceLevel?: IceLevelOption;
+  sugarLevel?: SugarLevelOption;
+}
+
+export interface CartItem {
+  cartKey: string; // deterministic key based on product + customization
+  productId: string;
+  brand: BrandName;
+  name: string;
+  image: string;
+  category: string;
+  customization: ProductCustomization;
+  quantity: number;
+  unitNormalPrice: number;
+  unitPrice: number; // effective unit price (promo if available else normal)
+  hasPromo: boolean;
+}
+
+export interface CheckoutFormValues {
+  customerName: string;
+  whatsapp?: string;
+  outlet: string;
+  notes?: string;
+  isDelivery: boolean;
+  includeBag: boolean;
+}
+
+export interface OrderPricing {
+  subtotal: number;
+  normalSubtotal: number;
+  totalSavings: number;
+  serviceFee: number;
+  deliveryFee: number;
+  bagFee: number;
+  grandTotal: number;
+  totalItems: number;
+}
+
+export interface ToastMessage {
+  id: string;
+  title: string;
+  description?: string;
+  variant: "success" | "error" | "info" | "gold";
+}
+
+export interface PromoBanner {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  brandFilter?: BrandName | "All";
+  accent: "gold" | "emerald" | "amber" | "slate";
+  image: string;
+}
