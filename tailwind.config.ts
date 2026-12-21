@@ -90,6 +90,11 @@ const config: Config = {
           "system-ui",
           "sans-serif",
         ],
+        editorial: [
+          "var(--font-editorial)",
+          "Georgia",
+          "serif",
+        ],
         serif: [
           "var(--font-jakarta)",
           "-apple-system",

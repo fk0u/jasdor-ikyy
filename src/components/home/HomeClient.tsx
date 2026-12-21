@@ -5,7 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { ArrowUpRight, RefreshCw, Sparkles, Star, Tag, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  MessageCircle,
+  RefreshCw,
+  Sparkles,
+  Star,
+  Tag,
+  X,
+} from "lucide-react";
 import type { BrandName, BrandNotice, Product } from "@/types";
 import { StickyHeader } from "@/components/layout/StickyHeader";
 import { BottomNavDock } from "@/components/layout/BottomNavDock";
@@ -20,8 +28,14 @@ import { useUIStore } from "@/store/useUIStore";
 import { useCartStore } from "@/store/useCartStore";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useMounted } from "@/hooks/useMounted";
-import { APP_NAME, BRANDS, brandToSlug } from "@/lib/constants";
+import {
+  APP_NAME,
+  BRANDS,
+  WHATSAPP_NUMBER,
+  brandToSlug,
+} from "@/lib/constants";
 import { calcDiscountPercent } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 const BrandOnboarding = dynamic(
   () =>
@@ -49,6 +63,16 @@ const ProfileSheet = dynamic(
   { ssr: false }
 );
 
+type BrewVibe = "all" | "creamy" | "non-coffee" | "budget" | "new";
+
+const BREW_VIBES: { id: BrewVibe; label: string }[] = [
+  { id: "all", label: "Signature" },
+  { id: "creamy", label: "Creamy & Aren" },
+  { id: "non-coffee", label: "Non-Coffee" },
+  { id: "budget", label: "Under 25K" },
+  { id: "new", label: "Menu Baru" },
+];
+
 interface HomeClientProps {
   initialProducts: Product[];
   initialNotices?: BrandNotice[];
@@ -64,6 +88,7 @@ export function HomeClient({
   const [notices, setNotices] = useState<BrandNotice[]>(initialNotices);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [pullDistance, setPullDistance] = useState(0);
+  const [activeVibe, setActiveVibe] = useState<BrewVibe>("all");
   const touchStartY = useRef<number | null>(null);
 
   const searchQuery = useUIStore((s) => s.searchQuery);
@@ -74,9 +99,6 @@ export function HomeClient({
   const newOnly = useUIStore((s) => s.newOnly);
   const setNewOnly = useUIStore((s) => s.setNewOnly);
   const resetAdvancedFilters = useUIStore((s) => s.resetAdvancedFilters);
-  const favoriteIds = useUIStore((s) => s.favoriteIds);
-  const activeTab = useUIStore((s) => s.activeTab);
-  const setActiveTab = useUIStore((s) => s.setActiveTab);
   const setFilterSheetOpen = useUIStore((s) => s.setFilterSheetOpen);
   const openProductSheet = useUIStore((s) => s.openProductSheet);
   const addToast = useUIStore((s) => s.addToast);
@@ -84,7 +106,10 @@ export function HomeClient({
 
   const debouncedSearch = useDebounce(searchQuery, 200);
   const hasActiveSearchOrFilter =
-    Boolean(debouncedSearch.trim()) || promoOnly || newOnly || sortBy !== "popular";
+    Boolean(debouncedSearch.trim()) ||
+    promoOnly ||
+    newOnly ||
+    sortBy !== "popular";
   const activeFilterCount =
     (promoOnly ? 1 : 0) + (newOnly ? 1 : 0) + (sortBy !== "popular" ? 1 : 0);
 
@@ -195,25 +220,47 @@ export function HomeClient({
     return picks.slice(0, 6);
   }, [products]);
 
-  // Curated 1-per-brand signature preview for Home (4 items total — super fast & clean)
-  const curatedPreview = useMemo(() => {
-    const result: Product[] = [];
-    for (const brand of BRANDS) {
-      const match = products.find(
-        (p) => p.brand === brand.name && (p.promoPrice || p.isNew)
-      ) ?? products.find((p) => p.brand === brand.name);
-      if (match) result.push(match);
+  // Curated 4-item preview driven by Brew Vibe selector
+  const vibePreview = useMemo(() => {
+    if (activeVibe === "all") {
+      const result: Product[] = [];
+      for (const brand of BRANDS) {
+        const match =
+          products.find(
+            (p) => p.brand === brand.name && (p.promoPrice || p.isNew)
+          ) ?? products.find((p) => p.brand === brand.name);
+        if (match) result.push(match);
+      }
+      return result;
     }
-    return result;
-  }, [products]);
+    if (activeVibe === "creamy") {
+      return products
+        .filter((p) => /latte|aren|butterscotch|cream|caramel|susu/i.test(p.name))
+        .slice(0, 4);
+    }
+    if (activeVibe === "non-coffee") {
+      return products
+        .filter(
+          (p) =>
+            p.category.toLowerCase().includes("non-coffee") ||
+            /matcha|choco|tea|berry|strawberry/i.test(p.name)
+        )
+        .slice(0, 4);
+    }
+    if (activeVibe === "budget") {
+      return products
+        .filter((p) => (p.promoPrice ?? p.basePrice) <= 25000)
+        .slice(0, 4);
+    }
+    return products.filter((p) => p.isNew).slice(0, 4);
+  }, [products, activeVibe]);
 
-  // Used only when searching or viewing Favorites on Home
   const filteredProducts = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase();
     const list = products.filter((p) => {
       if (!p.isActive) return false;
-      if (activeTab === "favorites" && !favoriteIds.includes(p.id)) return false;
-      if (promoOnly && !(p.promoPrice && p.promoPrice < p.basePrice)) return false;
+      if (promoOnly && !(p.promoPrice && p.promoPrice < p.basePrice))
+        return false;
       if (newOnly && !p.isNew) return false;
       if (q) {
         const hay =
@@ -228,17 +275,19 @@ export function HomeClient({
     const getDisc = (p: Product) =>
       calcDiscountPercent(p.basePrice, p.promoPrice);
 
-    if (sortBy === "price-asc") return [...list].sort((a, b) => getEff(a) - getEff(b));
-    if (sortBy === "price-desc") return [...list].sort((a, b) => getEff(b) - getEff(a));
-    if (sortBy === "discount") return [...list].sort((a, b) => getDisc(b) - getDisc(a));
+    if (sortBy === "price-asc")
+      return [...list].sort((a, b) => getEff(a) - getEff(b));
+    if (sortBy === "price-desc")
+      return [...list].sort((a, b) => getEff(b) - getEff(a));
+    if (sortBy === "discount")
+      return [...list].sort((a, b) => getDisc(b) - getDisc(a));
     return list;
-  }, [products, activeTab, favoriteIds, promoOnly, newOnly, debouncedSearch, sortBy]);
+  }, [products, promoOnly, newOnly, debouncedSearch, sortBy]);
 
   const handleResetFilters = useCallback(() => {
-    if (activeTab === "favorites") setActiveTab("home");
     setSearchQuery("");
     resetAdvancedFilters();
-  }, [activeTab, setActiveTab, setSearchQuery, resetAdvancedFilters]);
+  }, [setSearchQuery, resetAdvancedFilters]);
 
   const handlePromoBrandSelect = useCallback(
     (brand: BrandName | "All") => {
@@ -290,25 +339,35 @@ export function HomeClient({
       >
         <PWAInstallBanner />
 
-        {/* Editorial Greeting + Search */}
+        {/* Signature Editorial Greeting + Search */}
         <section className="space-y-phi-2">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-phi-1">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-phi-2">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sage">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage">
                 {mounted && lastName
-                  ? `Halo, ${lastName}`
-                  : `${APP_NAME} · Specialty Jastip`}
+                  ? `Welcome back, ${lastName}`
+                  : `Personal Coffee Concierge · Samarinda`}
               </p>
-              <h1 className="mt-1 text-[32px] sm:text-[44px] font-bold leading-[1.04] tracking-[-0.04em] text-ink">
-                {activeTab === "favorites"
-                  ? "Menu Favoritmu."
-                  : "Diseduh saat kamu pesan."}
+              <h1 className="mt-1.5 text-[34px] sm:text-[48px] font-bold leading-[1.02] tracking-[-0.04em] text-ink">
+                Diseduh segar,{" "}
+                <span className="font-editorial italic font-normal text-sage tracking-[-0.01em]">
+                  pilihan Ikyy.
+                </span>
               </h1>
             </div>
-            <p className="text-[13px] text-ink-secondary max-w-xs leading-relaxed">
-              Pilih kedai favoritmu atau jelajahi katalog lengkap dalam satu
-              tempat.
-            </p>
+
+            <div className="flex items-center gap-2 self-start sm:self-end">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo Kak Ikyy, mau tanya menu kopi hari ini!")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-canvas-elevated border border-line hover:border-sage/45 px-3.5 py-2 text-[12px] font-semibold text-ink transition-colors"
+              >
+                <span className="h-2 w-2 rounded-full bg-success" />
+                <span>Chat Kak Ikyy</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-sage" />
+              </a>
+            </div>
           </div>
 
           <SearchBar
@@ -363,18 +422,16 @@ export function HomeClient({
           )}
         </section>
 
-        {/* Search / Favorites Mode */}
-        {activeTab === "favorites" || hasActiveSearchOrFilter ? (
+        {/* Search Mode */}
+        {hasActiveSearchOrFilter ? (
           <section className="space-y-phi-3">
             <div className="flex items-end justify-between">
               <div>
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage">
-                  {activeTab === "favorites" ? "Koleksi Tersimpan" : "Hasil Pencarian"}
+                  Hasil Pencarian
                 </p>
                 <h2 className="mt-0.5 text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-ink">
-                  {activeTab === "favorites"
-                    ? "Favoritmu"
-                    : `“${debouncedSearch.trim() || "Filter Aktif"}”`}
+                  “{debouncedSearch.trim() || "Filter Aktif"}”
                 </h2>
               </div>
               <span className="rounded-full bg-canvas-elevated border border-line px-3 py-1 font-mono text-[11px] font-semibold text-sage">
@@ -385,25 +442,27 @@ export function HomeClient({
             <ProductGrid
               products={filteredProducts}
               isLoading={!mounted}
-              isFavoritesView={activeTab === "favorites"}
               onSelectProduct={openProductSheet}
               onResetFilters={handleResetFilters}
             />
           </section>
         ) : (
-          /* Curated Home Mode (No 286-item dump!) */
+          /* Curated Personal Concierge Home */
           <>
             <PromoCarousel onSelectBrand={handlePromoBrandSelect} />
 
-            {/* Section 1: Dedicated Brand Directory -> /brand/[slug] */}
+            {/* Section 1: Numbered Editorial Brand Directory -> /brand/[slug] */}
             <section className="space-y-phi-2">
               <div className="flex items-end justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage">
-                    Official Partners
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage">
+                    Partner Roasters
                   </p>
-                  <h2 className="mt-0.5 text-[22px] sm:text-[25px] font-bold tracking-[-0.03em] text-ink leading-tight">
-                    Jelajahi per Brand
+                  <h2 className="mt-0.5 text-[23px] sm:text-[27px] font-bold tracking-[-0.03em] text-ink leading-tight">
+                    Jelajahi{" "}
+                    <span className="font-editorial italic font-normal text-sage">
+                      per Brand
+                    </span>
                   </h2>
                 </div>
                 <Link
@@ -416,7 +475,7 @@ export function HomeClient({
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-phi-2">
-                {BRANDS.map((brand) => (
+                {BRANDS.map((brand, idx) => (
                   <Link
                     key={brand.name}
                     href={`/brand/${brandToSlug(brand.name)}`}
@@ -424,8 +483,8 @@ export function HomeClient({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <BrandLogo brand={brand.name} size="sm" />
-                      <span className="h-8 w-8 rounded-full bg-canvas-subtle border border-line text-ink-secondary flex items-center justify-center shrink-0 group-hover:bg-sage group-hover:text-canvas group-hover:border-sage transition-colors">
-                        <ArrowUpRight className="h-4 w-4" />
+                      <span className="font-mono text-[11px] font-semibold text-ink-tertiary group-hover:text-sage transition-colors">
+                        0{idx + 1}
                       </span>
                     </div>
 
@@ -456,28 +515,46 @@ export function HomeClient({
               onSelectProduct={openProductSheet}
             />
 
-            {/* Section 3: Compact Curated Preview + CTA to /menu */}
+            {/* Section 3: Interactive Brew Vibe Curated Preview */}
             <section className="space-y-phi-3">
-              <div className="flex items-end justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-phi-2">
                 <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage">
-                    Signature Highlights
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage">
+                    Curated by Mood
                   </p>
-                  <h2 className="mt-0.5 text-[22px] sm:text-[25px] font-bold tracking-[-0.03em] text-ink leading-tight">
-                    Pilihan Populer
+                  <h2 className="mt-0.5 text-[23px] sm:text-[27px] font-bold tracking-[-0.03em] text-ink leading-tight">
+                    Sesuai{" "}
+                    <span className="font-editorial italic font-normal text-sage">
+                      Selera Hari Ini
+                    </span>
                   </h2>
                 </div>
-                <Link
-                  href="/menu"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-canvas-elevated border border-line hover:border-sage/45 px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-colors shrink-0"
-                >
-                  <span>Lihat Semua</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-sage" />
-                </Link>
+
+                {/* Brew Vibe Pills */}
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-phi-3 px-phi-3 sm:mx-0 sm:px-0 py-0.5">
+                  {BREW_VIBES.map((vibe) => {
+                    const active = activeVibe === vibe.id;
+                    return (
+                      <button
+                        key={vibe.id}
+                        type="button"
+                        onClick={() => setActiveVibe(vibe.id)}
+                        className={cn(
+                          "shrink-0 h-8 px-3.5 rounded-full text-[12px] font-medium border transition-colors whitespace-nowrap",
+                          active
+                            ? "bg-sage border-sage text-canvas font-semibold"
+                            : "bg-canvas-elevated border-line text-ink-secondary hover:text-ink hover:border-line-strong"
+                        )}
+                      >
+                        {vibe.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-phi-2">
-                {curatedPreview.map((product, idx) => (
+                {vibePreview.map((product, idx) => (
                   <ProductCard
                     key={product.id}
                     product={product}
@@ -498,10 +575,54 @@ export function HomeClient({
               </div>
             </section>
 
-            {/* Compact Footer Link to Dedicated /info Page */}
+            {/* Section 4: Personal Concierge Signature Card (Aura++) */}
+            <section className="rounded-[24px] bg-canvas-elevated border border-line p-phi-3 sm:p-phi-4 flex flex-col sm:flex-row sm:items-center justify-between gap-phi-3">
+              <div className="flex items-start gap-phi-2 min-w-0">
+                <span className="relative h-12 w-12 rounded-full bg-sage text-canvas flex items-center justify-center shrink-0 shadow-pill">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-[3px] rounded-full border border-canvas/25 pointer-events-none"
+                  />
+                  <span className="font-editorial italic text-[20px] leading-none pr-0.5">
+                    Ik
+                  </span>
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sage font-semibold">
+                      Personal Concierge
+                    </p>
+                    <span className="font-mono text-[10px] text-ink-tertiary">
+                      · Respon ~3 mnt
+                    </span>
+                  </div>
+                  <h3 className="mt-1 text-[18px] sm:text-[20px] font-bold tracking-[-0.025em] text-ink leading-snug">
+                    Mau request custom atau nitip menu di luar katalog?
+                  </h3>
+                  <p className="mt-1 text-[12.5px] text-ink-secondary leading-relaxed max-w-lg">
+                    Langsung chat Kak Ikyy via WhatsApp resmi — semua pesanan
+                    ditangani personal dengan foto struk asli outlet.
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo Kak Ikyy, saya mau request jastip kopi custom!")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-ink text-canvas hover:bg-sage text-[13px] font-semibold transition-colors shrink-0"
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
+                <span>Chat Concierge</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </section>
+
+            {/* Compact Editorial Footer */}
             <footer className="pt-phi-2 border-t border-line flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-secondary">
               <span className="font-mono text-[11px] text-ink-tertiary">
-                © {new Date().getFullYear()} {APP_NAME} · Samarinda
+                © {new Date().getFullYear()} {APP_NAME} · Handled Personally in
+                Samarinda
               </span>
               <Link
                 href="/info"
