@@ -15,6 +15,7 @@ import {
   Star,
 } from "lucide-react";
 import type {
+  BrandNotice,
   IceLevelOption,
   SizeOption,
   SugarLevelOption,
@@ -38,6 +39,7 @@ import { useUIStore } from "@/store/useUIStore";
 import { useCartStore } from "@/store/useCartStore";
 import { useMounted } from "@/hooks/useMounted";
 import { LazyImage } from "@/components/ui/LazyImage";
+import { BrandNoticeBanner } from "@/components/home/BrandNoticeBanner";
 import { cn } from "@/lib/utils";
 
 const SUGAR_FILL: Record<SugarLevelOption, number> = {
@@ -47,7 +49,7 @@ const SUGAR_FILL: Record<SugarLevelOption, number> = {
   Extra: 100,
 };
 
-export function ProductSheet() {
+export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
   const mounted = useMounted();
   const product = useUIStore((s) => s.activeProduct);
   const closeSheet = useUIStore((s) => s.closeProductSheet);
@@ -168,6 +170,14 @@ export function ProductSheet() {
     product?.hasTemperature && temperature === "Ice"
   );
   const showSugarSection = product ? product.hasSugarLevel !== false : false;
+  const activeBrandNotice = product
+    ? notices.find(
+        (n) =>
+          n.brand === product.brand &&
+          n.isActive &&
+          (n.title.trim() || n.message.trim())
+      )
+    : undefined;
 
   return (
     <AnimatePresence>
@@ -340,6 +350,14 @@ export function ProductSheet() {
                     <p className="pt-1 text-[13.5px] text-ink-secondary leading-relaxed">
                       {product.description}
                     </p>
+                  )}
+
+                  {activeBrandNotice && (
+                    <BrandNoticeBanner
+                      notice={activeBrandNotice}
+                      compact
+                      className="mt-3"
+                    />
                   )}
                 </div>
 

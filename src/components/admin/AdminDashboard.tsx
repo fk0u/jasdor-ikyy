@@ -18,6 +18,7 @@ import {
   EyeOff,
   HardDrive,
   LogOut,
+  Megaphone,
   PackageCheck,
   Plus,
   RefreshCw,
@@ -40,6 +41,7 @@ import { calcDiscountPercent, formatRupiah } from "@/lib/format";
 import type { ProductFormOutput } from "@/lib/validation";
 import { useUIStore } from "@/store/useUIStore";
 import { ProductFormModal } from "./ProductFormModal";
+import { BrandNoticesPanel } from "./BrandNoticesPanel";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -73,6 +75,10 @@ export function AdminDashboard({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isRefreshing, setIsRefreshing] = useState(false);
 
+  const [activeSection, setActiveSection] = useState<"catalog" | "notices">(
+    "catalog"
+  );
+  const [activeNoticeCount, setActiveNoticeCount] = useState(3);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Product | null>(null);
 
@@ -575,6 +581,49 @@ export function AdminDashboard({
           </div>
         )}
 
+        {/* Section Switcher Tabs */}
+        <div className="inline-flex rounded-full bg-white border border-ink/[0.08] p-1 shadow-sm">
+          <button
+            type="button"
+            onClick={() => setActiveSection("catalog")}
+            className={cn(
+              "h-10 px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
+              activeSection === "catalog"
+                ? "bg-obsidian text-cream-50 shadow-sm"
+                : "text-ink-secondary hover:text-ink"
+            )}
+          >
+            <Coffee className="h-4 w-4" />
+            <span>Katalog Menu</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSection("notices")}
+            className={cn(
+              "h-10 px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
+              activeSection === "notices"
+                ? "bg-espresso text-cream-50 shadow-sm"
+                : "text-ink-secondary hover:text-ink"
+            )}
+          >
+            <Megaphone className="h-4 w-4" />
+            <span>Pemberitahuan Brand</span>
+            {activeNoticeCount > 0 && (
+              <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-[10.5px] font-bold flex items-center justify-center">
+                {activeNoticeCount}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {activeSection === "notices" ? (
+          <BrandNoticesPanel
+            adminPassword={adminPassword}
+            onStorageWarning={(w) => setReadOnlyWarning(w)}
+            onCountChange={(count) => setActiveNoticeCount(count)}
+          />
+        ) : (
+          <>
         {/* KPI Cards */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
@@ -980,6 +1029,8 @@ export function AdminDashboard({
             </div>
           )}
         </section>
+          </>
+        )}
       </main>
 
       {/* Floating Bulk Action Bar */}

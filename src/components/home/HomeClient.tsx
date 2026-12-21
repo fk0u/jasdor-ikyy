@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { RefreshCw, Sparkles, Tag, X } from "lucide-react";
-import type { Product } from "@/types";
+import type { BrandNotice, Product } from "@/types";
 import { StickyHeader } from "@/components/layout/StickyHeader";
 import { BottomNavDock } from "@/components/layout/BottomNavDock";
 import { PWAInstallBanner } from "@/components/layout/PWAInstallBanner";
@@ -13,6 +13,7 @@ import { FeaturedCarousel } from "@/components/home/FeaturedCarousel";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { SearchBar } from "@/components/home/SearchBar";
 import { BrandTabs } from "@/components/home/BrandTabs";
+import { BrandNoticeBanner } from "@/components/home/BrandNoticeBanner";
 import { CategoryTabs } from "@/components/home/CategoryTabs";
 import { ProductGrid } from "@/components/home/ProductGrid";
 import { TrustAndInfoSections } from "@/components/home/TrustAndInfoSections";
@@ -52,11 +53,16 @@ import { calcDiscountPercent } from "@/lib/format";
 
 interface HomeClientProps {
   initialProducts: Product[];
+  initialNotices?: BrandNotice[];
 }
 
-export function HomeClient({ initialProducts }: HomeClientProps) {
+export function HomeClient({
+  initialProducts,
+  initialNotices = [],
+}: HomeClientProps) {
   const mounted = useMounted();
   const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [notices, setNotices] = useState<BrandNotice[]>(initialNotices);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [pullDistance, setPullDistance] = useState(0);
   const touchStartY = useRef<number | null>(null);
@@ -89,18 +95,25 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
   const refreshProducts = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      const res = await fetch("/api/products", { cache: "no-store" });
-      if (res.ok) {
-        const data = (await res.json()) as Product[];
+      const [prodRes, noticeRes] = await Promise.all([
+        fetch("/api/products", { cache: "no-store" }),
+        fetch("/api/notices", { cache: "no-store" }),
+      ]);
+      if (prodRes.ok) {
+        const data = (await prodRes.json()) as Product[];
         if (Array.isArray(data)) {
           setProducts(data.filter((p) => p.isActive));
-          addToast({
-            title: "Menu diperbarui",
-            description: "Daftar harga dan promo terbaru siap dipesan.",
-            variant: "info",
-          });
         }
       }
+      if (noticeRes.ok) {
+        const nData = (await noticeRes.json()) as BrandNotice[];
+        if (Array.isArray(nData)) setNotices(nData);
+      }
+      addToast({
+        title: "Menu diperbarui",
+        description: "Daftar harga, promo & info brand terbaru siap dipesan.",
+        variant: "info",
+      });
     } catch {
       // Keep current list on offline failure
     } finally {
@@ -122,9 +135,16 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
             setProducts(data.filter((p: Product) => p.isActive));
           }
         })
-        .catch(() => {
-          // ignore offline errors
-        });
+        .catch(() => {});
+
+      fetch("/api/notices")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (active && Array.isArray(data)) {
+            setNotices(data as BrandNotice[]);
+          }
+        })
+        .catch(() => {});
     };
 
     const idleWin = window as Window & {
@@ -173,6 +193,14 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
   };
 
   const activeBrand = mounted ? selectedBrand : "All";
+
+  const visibleNotices = useMemo(() => {
+    const active = notices.filter(
+      (n) => n.isActive && (n.title.trim() || n.message.trim())
+    );
+    if (activeBrand === "All") return active;
+    return active.filter((n) => n.brand === activeBrand);
+  }, [notices, activeBrand]);
 
   const categories = useMemo(() => {
     const brandScoped = products.filter(
@@ -393,6 +421,17 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
           {activeTab === "home" && (
             <>
               <BrandTabs selected={activeBrand} onChange={setBrandFilter} />
+              {visibleNotices.length > 0 && (
+                <div className="space-y-2.5">
+                  {visibleNotices.map((notice) => (
+                    <BrandNoticeBanner
+                      key={notice.brand}
+                      notice={notice}
+                      compact={activeBrand === "All" && visibleNotices.length > 1}
+                    />
+                  ))}
+                </div>
+              )}
               <CategoryTabs
                 categories={categories}
                 selected={selectedCategory}
@@ -432,7 +471,7 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
       </motion.main>
 
       <BottomNavDock />
-      <ProductSheet />
+      <ProductSheet notices={notices} />
       <OutletSheet />
       <FilterSheet />
       <ProfileSheet />

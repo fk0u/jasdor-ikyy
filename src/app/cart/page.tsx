@@ -31,7 +31,9 @@ import {
 import { buildWhatsAppUrl, generateWhatsAppMessage } from "@/lib/whatsapp";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CheckoutSummary } from "@/components/cart/CheckoutSummary";
+import { BrandNoticeBanner } from "@/components/home/BrandNoticeBanner";
 import { SwipeActionButton } from "@/components/ui/SwipeActionButton";
+import type { BrandNotice } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
 import { cn } from "@/lib/utils";
@@ -51,6 +53,28 @@ export default function CartPage() {
   const addToast = useUIStore((s) => s.addToast);
 
   const [showPreview, setShowPreview] = useState(false);
+  const [notices, setNotices] = useState<BrandNotice[]>([]);
+
+  useEffect(() => {
+    fetch("/api/notices", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data)) setNotices(data as BrandNotice[]);
+      })
+      .catch(() => {
+        // ignore offline errors
+      });
+  }, []);
+
+  const cartBrandNotices = useMemo(() => {
+    const brandsInCart = new Set(items.map((i) => i.brand));
+    return notices.filter(
+      (n) =>
+        n.isActive &&
+        brandsInCart.has(n.brand) &&
+        (n.title.trim() || n.message.trim())
+    );
+  }, [items, notices]);
 
   const {
     register,
@@ -235,6 +259,18 @@ export default function CartPage() {
           >
             {/* LEFT: Clean Ivory Form Card */}
             <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
+              {cartBrandNotices.length > 0 && (
+                <div className="space-y-2.5">
+                  {cartBrandNotices.map((notice) => (
+                    <BrandNoticeBanner
+                      key={notice.brand}
+                      notice={notice}
+                      compact
+                    />
+                  ))}
+                </div>
+              )}
+
               <section className="rounded-[28px] bg-white border border-ink/[0.06] p-5 sm:p-6 shadow-card space-y-5">
                 <div className="flex items-center gap-2.5 pb-3 border-b border-ink/[0.06]">
                   <span className="h-9 w-9 rounded-full bg-espresso-soft text-espresso flex items-center justify-center">
