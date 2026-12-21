@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight, Heart, Plus, Star } from "lucide-react";
 import type { Product } from "@/types";
 import {
@@ -22,7 +21,7 @@ interface FeaturedCarouselProps {
 }
 
 /**
- * Editorial Specialty Spotlight Carousel (Ref 2 & 3 card language).
+ * Editorial Specialty Spotlight Carousel (60fps native scroll, zero per-card blur/drop-shadow).
  */
 export function FeaturedCarousel({
   products,
@@ -48,7 +47,7 @@ export function FeaturedCarousel({
         </div>
       </div>
 
-      <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2">
+      <div className="flex gap-phi-2 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-phi-3 px-phi-3 sm:mx-0 sm:px-0 pb-2">
         {products.map((product, idx) => {
           const theme = getBrandTheme(product.brand);
           const rating = getProductRating(product.id);
@@ -66,16 +65,12 @@ export function FeaturedCarousel({
           const cutout = isCutoutImage(product.image);
 
           return (
-            <motion.article
+            <article
               key={product.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: Math.min(idx * 0.04, 0.16), duration: 0.24 }}
-              whileTap={{ scale: 0.975 }}
               onClick={() => onSelectProduct(product)}
-              className="card-lift snap-start shrink-0 w-[236px] sm:w-[254px] rounded-[24px] bg-canvas-elevated border border-line hover:border-sage/35 overflow-hidden flex flex-col cursor-pointer"
+              className="group card-lift active:scale-[0.985] snap-start shrink-0 w-[236px] sm:w-[254px] rounded-[21px] bg-canvas-elevated border border-line hover:border-sage/35 overflow-hidden flex flex-col cursor-pointer"
             >
-              {/* Clean Stone Studio Stage (Ref 3) */}
+              {/* Clean Stone Studio Stage */}
               <div
                 style={{ backgroundColor: theme.tintBg }}
                 className="relative h-[164px] w-full flex items-center justify-center overflow-hidden"
@@ -84,18 +79,16 @@ export function FeaturedCarousel({
                   src={product.image}
                   alt={product.name}
                   fallbackSrc={FALLBACK_COFFEE_IMAGE}
-                  priority={idx < 2}
+                  priority={idx < 4}
                   className={cn(
-                    "transition-transform duration-300 ease-out hover:scale-105",
-                    cutout
-                      ? "object-contain p-3.5 drop-shadow-[0_12px_18px_rgba(13,15,13,0.2)]"
-                      : "object-cover"
+                    "transition-transform duration-300 ease-out group-hover:scale-105",
+                    cutout ? "object-contain p-phi-2" : "object-cover"
                   )}
                 />
 
                 {/* Top Overlay Controls — Golden Ratio Inset (13px) */}
                 <div className="absolute top-phi-2 inset-x-phi-2 flex items-center justify-between gap-phi-1">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-canvas/85 backdrop-blur-md px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-canvas/95 border border-line px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink">
                     <Star className="h-2.5 w-2.5 fill-roast text-roast" />
                     {rating}
                   </span>
@@ -114,7 +107,7 @@ export function FeaturedCarousel({
                       });
                     }}
                     aria-label={isFav ? "Hapus favorit" : "Tambah favorit"}
-                    className="h-8 w-8 rounded-full bg-canvas/80 backdrop-blur-md flex items-center justify-center hover:bg-canvas active:scale-90 transition-all"
+                    className="h-8 w-8 rounded-full bg-canvas/95 border border-line flex items-center justify-center hover:bg-canvas active:scale-90 transition-transform"
                   >
                     <Heart
                       className={cn(
@@ -132,12 +125,10 @@ export function FeaturedCarousel({
                 )}
               </div>
 
-              {/* Dark Editorial Metadata Body (Ref 2 — Golden Ratio Padding) */}
+              {/* Editorial Metadata Body */}
               <div className="p-phi-3 flex flex-1 flex-col justify-between gap-phi-2">
                 <div>
-                  <div className="flex items-center gap-phi-1">
-                    <BrandLogo brand={product.brand} size="xs" />
-                  </div>
+                  <BrandLogo brand={product.brand} size="xs" />
                   <h3 className="mt-phi-1 text-[16px] font-bold tracking-[-0.02em] text-ink leading-snug line-clamp-1">
                     {product.name}
                   </h3>
@@ -168,7 +159,7 @@ export function FeaturedCarousel({
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>

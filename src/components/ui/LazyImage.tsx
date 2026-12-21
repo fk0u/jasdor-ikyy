@@ -15,10 +15,10 @@ interface LazyImageProps {
 }
 
 /**
- * Reusable lazy-loading image component:
- * - Uses IntersectionObserver to defer fetching off-screen images
- * - Displays smooth shimmer skeleton until fully decoded
- * - Fades in cleanly & falls back automatically on network/URL errors
+ * Fast, reliable image component:
+ * - Uses native browser lazy loading + async decoding (no JS observer misses)
+ * - Syncs `img.complete` on mount/src change so cached images never stick at opacity-0
+ * - Compositor-only opacity fade + instant local fallback on network error
  */
 export function LazyImage({
   src,
@@ -29,76 +29,49 @@ export function LazyImage({
   draggable = true,
   fallbackSrc = FALLBACK_COFFEE_IMAGE,
 }: LazyImageProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(priority);
-  const [currentSrc, setCurrentSrc] = useState(src);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [currentSrc, setCurrentSrc] = useState(src || fallbackSrc);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    setCurrentSrc(src);
-    setIsLoaded(false);
-  }, [src]);
+    const nextSrc = src || fallbackSrc;
+    setCurrentSrc(nextSrc);
 
-  useEffect(() => {
-    if (priority || shouldLoad) return;
-    const node = containerRef.current;
-    if (!node) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      setShouldLoad(true);
-      return;
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "220px 0px" }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [priority, shouldLoad]);
+  }, [src, fallbackSrc]);
 
   return (
     <div
-      ref={containerRef}
       className={cn("relative h-full w-full overflow-hidden", wrapperClassName)}
     >
-      {/* Shimmer placeholder while image loads */}
-      {!isLoaded && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 shimmer-bg transition-opacity duration-300"
-        />
-      )}
-
-      {shouldLoad && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={currentSrc}
-          alt={alt}
-          draggable={draggable}
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          onLoad={() => setIsLoaded(true)}
-          onError={() => {
-            if (currentSrc !== fallbackSrc) {
-              setCurrentSrc(fallbackSrc);
-            } else {
-              setIsLoaded(true);
-            }
-          }}
-          className={cn(
-            "h-full w-full object-cover object-center transition-all duration-500 ease-out",
-            isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-[1.03]",
-            className
-          )}
-        />
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={imgRef}
+        src={currentSrc}
+        alt={alt}
+        draggable={draggable}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        onLoad={() => setIsLoaded(true)}
+        onError={() => {
+          if (currentSrc !== fallbackSrc) {
+            setCurrentSrc(fallbackSrc);
+          } else {
+            setIsLoaded(true);
+          }
+        }}
+        className={cn(
+          "h-full w-full object-cover object-center transition-opacity duration-200 ease-out",
+          isLoaded ? "opacity-100" : "opacity-0",
+          className
+        )}
+      />
     </div>
   );
 }

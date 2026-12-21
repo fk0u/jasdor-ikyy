@@ -1,8 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Heart, Home, ShoppingBag, User } from "lucide-react";
+import {
+  ArrowUpRight,
+  Compass,
+  Heart,
+  Home,
+  ShoppingBag,
+  User,
+} from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
@@ -10,14 +18,17 @@ import { formatRupiah } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /**
- * Minimalist Frosted Floating Dock with Sage Cream live cart bar.
+ * Icon-only Floating Frosted Dock:
+ * Inactive items show icon only; active item expands smoothly to reveal its label.
  */
 export function BottomNavDock() {
   const mounted = useMounted();
+  const pathname = usePathname();
+  const router = useRouter();
   const items = useCartStore((s) => s.items);
-  const activeTab = useUIStore((s) => s.activeTab);
   const setActiveTab = useUIStore((s) => s.setActiveTab);
   const favoriteCount = useUIStore((s) => s.favoriteIds.length);
+  const isProfileOpen = useUIStore((s) => s.isProfileSheetOpen);
   const setProfileSheetOpen = useUIStore((s) => s.setProfileSheetOpen);
 
   const totalQty = mounted
@@ -27,12 +38,28 @@ export function BottomNavDock() {
     ? items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)
     : 0;
 
+  const isMenuRoute =
+    pathname.startsWith("/menu") || pathname.startsWith("/brand");
+  const isFavoritesRoute = pathname.startsWith("/favorites");
+  const isCartRoute = pathname.startsWith("/cart");
+  const isHomeRoute = pathname === "/";
+
+  const currentNav = isProfileOpen
+    ? "account"
+    : isCartRoute
+      ? "cart"
+      : isFavoritesRoute
+        ? "favorites"
+        : isMenuRoute
+          ? "menu"
+          : "home";
+
   return (
     <div className="fixed bottom-0 inset-x-0 z-40 px-phi-3 pb-phi-3 safe-bottom pointer-events-none">
-      <div className="mx-auto max-w-[420px] pointer-events-auto space-y-phi-2">
-        {/* Sleek Sage Cream Quick Checkout Pill when cart has items */}
+      <div className="mx-auto max-w-[380px] pointer-events-auto space-y-phi-2">
+        {/* Compact Quick Checkout Pill when cart has items */}
         <AnimatePresence>
-          {totalQty > 0 && (
+          {totalQty > 0 && !isCartRoute && (
             <motion.div
               initial={{ opacity: 0, y: 10, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -44,7 +71,7 @@ export function BottomNavDock() {
                 href="/cart"
                 className="inline-flex items-center gap-2.5 rounded-full bg-sage text-canvas px-4 py-2 text-[12px] font-semibold shadow-pill hover:bg-sage-hover active:scale-[0.97] transition-all"
               >
-                <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-canvas/10">
+                <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-canvas/15">
                   {totalQty}x
                 </span>
                 <span className="font-mono font-bold tabular-nums">
@@ -59,92 +86,171 @@ export function BottomNavDock() {
           )}
         </AnimatePresence>
 
-        {/* Minimal Frosted Dark Glass Dock — Golden Ratio Padding */}
+        {/* Icon-First Dock: Active item reveals label */}
         <nav
           aria-label="Navigasi utama"
-          className="h-[68px] rounded-full glass-dark px-phi-2 grid grid-cols-4 items-center gap-phi-1"
+          className="h-[64px] rounded-full glass-dark px-phi-2 flex items-center justify-between gap-1"
         >
+          {/* Home */}
           <button
             type="button"
+            aria-label="Beranda"
             onClick={() => {
               setActiveTab("home");
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              if (!isHomeRoute) {
+                router.push("/");
+              } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
             }}
             className={cn(
-              "relative h-11 rounded-full flex items-center justify-center gap-1.5 text-[12px] font-medium transition-colors",
-              activeTab === "home"
-                ? "text-canvas font-semibold"
-                : "text-ink-secondary hover:text-ink"
+              "relative h-11 rounded-full flex items-center justify-center gap-2 transition-all duration-200",
+              currentNav === "home"
+                ? "px-4 text-canvas font-semibold"
+                : "w-11 text-ink-secondary hover:text-ink"
             )}
           >
-            {activeTab === "home" && (
+            {currentNav === "home" && (
               <motion.span
                 layoutId="dockActivePill"
                 transition={{ type: "spring", stiffness: 440, damping: 32 }}
                 className="absolute inset-0 rounded-full bg-sage"
               />
             )}
-            <Home className="relative z-10 h-4 w-4" strokeWidth={2} />
-            <span className="relative z-10">Menu</span>
+            <Home className="relative z-10 h-[18px] w-[18px] shrink-0" strokeWidth={2} />
+            {currentNav === "home" && (
+              <span className="relative z-10 text-[12px] whitespace-nowrap">
+                Home
+              </span>
+            )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab("favorites");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className={cn(
-              "relative h-11 rounded-full flex items-center justify-center gap-1.5 text-[12px] font-medium transition-colors",
-              activeTab === "favorites"
-                ? "text-canvas font-semibold"
-                : "text-ink-secondary hover:text-ink"
-            )}
-          >
-            {activeTab === "favorites" && (
-              <motion.span
-                layoutId="dockActivePill"
-                transition={{ type: "spring", stiffness: 440, damping: 32 }}
-                className="absolute inset-0 rounded-full bg-sage"
-              />
-            )}
-            <span className="relative z-10 flex items-center">
-              <Heart
-                className={cn(
-                  "h-4 w-4",
-                  activeTab === "favorites" && "fill-current"
-                )}
-                strokeWidth={2}
-              />
-              {mounted && favoriteCount > 0 && activeTab !== "favorites" && (
-                <span className="ml-1 font-mono text-[10px] text-sage font-semibold">
-                  {favoriteCount}
-                </span>
-              )}
-            </span>
-            <span className="relative z-10">Favorit</span>
-          </button>
-
+          {/* All Menu */}
           <Link
-            href="/cart"
-            className="relative h-11 rounded-full flex items-center justify-center gap-1.5 text-[12px] font-medium text-ink-secondary hover:text-ink transition-colors"
+            href="/menu"
+            aria-label="Semua Menu"
+            className={cn(
+              "relative h-11 rounded-full flex items-center justify-center gap-2 transition-all duration-200",
+              currentNav === "menu"
+                ? "px-4 text-canvas font-semibold"
+                : "w-11 text-ink-secondary hover:text-ink"
+            )}
           >
-            <ShoppingBag className="h-4 w-4" strokeWidth={1.9} />
-            <span>Cart</span>
-            {totalQty > 0 && (
-              <span className="font-mono text-[10px] font-bold text-sage">
-                {totalQty}
+            {currentNav === "menu" && (
+              <motion.span
+                layoutId="dockActivePill"
+                transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-sage"
+              />
+            )}
+            <Compass className="relative z-10 h-[18px] w-[18px] shrink-0" strokeWidth={2} />
+            {currentNav === "menu" && (
+              <span className="relative z-10 text-[12px] whitespace-nowrap">
+                Menu
               </span>
             )}
           </Link>
 
+          {/* Favorites -> Dedicated /favorites route */}
+          <Link
+            href="/favorites"
+            aria-label="Favorit"
+            className={cn(
+              "relative h-11 rounded-full flex items-center justify-center gap-2 transition-all duration-200",
+              currentNav === "favorites"
+                ? "px-4 text-canvas font-semibold"
+                : "w-11 text-ink-secondary hover:text-ink"
+            )}
+          >
+            {currentNav === "favorites" && (
+              <motion.span
+                layoutId="dockActivePill"
+                transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-sage"
+              />
+            )}
+            <span className="relative z-10 flex items-center justify-center">
+              <Heart
+                className={cn(
+                  "h-[18px] w-[18px] shrink-0",
+                  currentNav === "favorites" && "fill-current"
+                )}
+                strokeWidth={2}
+              />
+              {mounted && favoriteCount > 0 && currentNav !== "favorites" && (
+                <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-roast text-canvas font-mono text-[9px] font-bold flex items-center justify-center">
+                  {favoriteCount}
+                </span>
+              )}
+            </span>
+            {currentNav === "favorites" && (
+              <span className="relative z-10 text-[12px] whitespace-nowrap">
+                Favorit
+              </span>
+            )}
+          </Link>
+
+          {/* Cart */}
+          <Link
+            href="/cart"
+            aria-label={`Keranjang, ${totalQty} item`}
+            className={cn(
+              "relative h-11 rounded-full flex items-center justify-center gap-2 transition-all duration-200",
+              currentNav === "cart"
+                ? "px-4 text-canvas font-semibold"
+                : "w-11 text-ink-secondary hover:text-ink"
+            )}
+          >
+            {currentNav === "cart" && (
+              <motion.span
+                layoutId="dockActivePill"
+                transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-sage"
+              />
+            )}
+            <span className="relative z-10 flex items-center justify-center">
+              <ShoppingBag
+                className="h-[18px] w-[18px] shrink-0"
+                strokeWidth={2}
+              />
+              {totalQty > 0 && currentNav !== "cart" && (
+                <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-sage text-canvas font-mono text-[9px] font-bold flex items-center justify-center">
+                  {totalQty > 99 ? "99+" : totalQty}
+                </span>
+              )}
+            </span>
+            {currentNav === "cart" && (
+              <span className="relative z-10 text-[12px] whitespace-nowrap">
+                Cart
+              </span>
+            )}
+          </Link>
+
+          {/* Account */}
           <button
             type="button"
+            aria-label="Akun"
             onClick={() => setProfileSheetOpen(true)}
-            className="h-11 rounded-full flex items-center justify-center gap-1.5 text-[12px] font-medium text-ink-secondary hover:text-ink transition-colors"
+            className={cn(
+              "relative h-11 rounded-full flex items-center justify-center gap-2 transition-all duration-200",
+              currentNav === "account"
+                ? "px-4 text-canvas font-semibold"
+                : "w-11 text-ink-secondary hover:text-ink"
+            )}
           >
-            <User className="h-4 w-4" strokeWidth={1.9} />
-            <span>Akun</span>
+            {currentNav === "account" && (
+              <motion.span
+                layoutId="dockActivePill"
+                transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-sage"
+              />
+            )}
+            <User className="relative z-10 h-[18px] w-[18px] shrink-0" strokeWidth={2} />
+            {currentNav === "account" && (
+              <span className="relative z-10 text-[12px] whitespace-nowrap">
+                Akun
+              </span>
+            )}
           </button>
         </nav>
       </div>

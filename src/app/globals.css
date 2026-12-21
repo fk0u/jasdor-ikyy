@@ -149,19 +149,19 @@ body {
     scrollbar-width: none;
   }
 
-  /* 4-ingredient adaptive frosted glass (frost, translucency, specular edge, depth) */
+  /* 4-ingredient adaptive frosted glass (tuned blur radius for 60fps scroll) */
   .glass-header {
     background: var(--glass-header-bg);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
     border-bottom: 1px solid var(--c-line);
     box-shadow: inset 0 -1px 0 var(--glass-specular);
   }
 
   .glass-card {
     background: var(--glass-card-bg);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
     border: 1px solid var(--c-line-strong);
     box-shadow:
       var(--shadow-card),
@@ -170,8 +170,8 @@ body {
 
   .glass-dark {
     background: var(--glass-dock-bg);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
     border: 1px solid var(--c-line-strong);
     box-shadow:
       var(--shadow-dock),
@@ -180,8 +180,8 @@ body {
 
   .glass-pill {
     background: var(--glass-pill-bg);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
     border: 1px solid var(--c-line-strong);
     box-shadow: inset 0 1px 0 var(--glass-specular);
   }

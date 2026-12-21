@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Coffee,
   Download,
+  HelpCircle,
   MapPin,
   Moon,
   ShieldCheck,
@@ -184,6 +185,27 @@ export function ProfileSheet() {
                   <ChevronRight className="h-4 w-4 text-sage" />
                 </button>
               )}
+
+              <Link
+                href="/info"
+                onClick={() => setOpen(false)}
+                className="w-full rounded-[16px] bg-canvas-subtle border border-line p-3.5 flex items-center justify-between gap-3 hover:border-sage/35 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="h-9 w-9 rounded-full bg-canvas-elevated border border-line text-sage flex items-center justify-center shrink-0">
+                    <HelpCircle className="h-4 w-4" />
+                  </span>
+                  <div className="text-left">
+                    <p className="text-[13.5px] font-semibold text-ink">
+                      Cara Kerja &amp; FAQ
+                    </p>
+                    <p className="text-[12px] text-ink-secondary">
+                      Panduan order, ulasan &amp; kontak resmi
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-ink-tertiary shrink-0" />
+              </Link>
 
               <Link
                 href="/admin"

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -175,6 +175,36 @@ export default function CartPage() {
     });
   };
 
+  const onInvalid = (fieldErrors: FieldErrors<CheckoutSchemaInput>) => {
+    const firstKey = Object.keys(fieldErrors)[0] as
+      | keyof CheckoutSchemaInput
+      | undefined;
+    const firstMsg = firstKey
+      ? fieldErrors[firstKey]?.message
+      : "Periksa kembali data pemesananmu.";
+
+    addToast({
+      title: "Data pemesanan belum lengkap",
+      description: firstMsg || "Lengkapi kolom wajib yang ditandai merah.",
+      variant: "error",
+    });
+
+    if (firstKey) {
+      const el = document.getElementById(firstKey);
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus?.();
+    }
+  };
+
+  const handleRemoveItem = (cartKey: string, name: string) => {
+    removeItem(cartKey);
+    addToast({
+      title: "Item dihapus",
+      description: name,
+      variant: "info",
+    });
+  };
+
   const handleCopyPreview = async () => {
     try {
       await navigator.clipboard.writeText(previewMessage);
@@ -223,7 +253,7 @@ export default function CartPage() {
         </div>
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-5xl px-phi-3 sm:px-phi-4 pt-phi-3 pb-phi-5 safe-bottom">
+      <main className="flex-1 mx-auto w-full max-w-2xl px-phi-3 sm:px-phi-4 pt-phi-3 pb-phi-5 safe-bottom">
         {!mounted ? (
           <div className="rounded-[26px] bg-canvas-elevated border border-line p-10 text-center text-ink-secondary text-sm">
             Memuat pesanan...
@@ -244,7 +274,7 @@ export default function CartPage() {
               Yuk pilih kopi favoritmu dari Fore, Kopi Kenangan, Janji Jiwa,
               atau Tomoro Coffee.
             </p>
-            <Link href="/" className="mt-6">
+            <Link href="/menu" className="mt-6">
               <Button size="lg">
                 <span>Jelajahi Menu</span>
               </Button>
@@ -253,14 +283,14 @@ export default function CartPage() {
         ) : (
           <form
             ref={formRef}
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(onSubmit, onInvalid)}
             noValidate
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+            className="space-y-phi-3"
           >
-            {/* LEFT: Clean Dark Editorial Form Card */}
-            <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
+            {/* CARD 1 (ATAS): Data Detail Pemesanan */}
+            <div className="space-y-phi-2">
               {cartBrandNotices.length > 0 && (
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   {cartBrandNotices.map((notice) => (
                     <BrandNoticeBanner
                       key={notice.brand}
@@ -271,18 +301,18 @@ export default function CartPage() {
                 </div>
               )}
 
-              <section className="rounded-[26px] bg-canvas-elevated border border-line p-5 sm:p-6 space-y-5">
+              <section className="rounded-[26px] bg-canvas-elevated border border-line p-phi-3 sm:p-phi-4 space-y-phi-3">
                 <div className="flex items-center gap-3 pb-3.5 border-b border-line">
                   <span className="h-9 w-9 rounded-full bg-sage/12 border border-sage/25 text-sage flex items-center justify-center">
                     <Store className="h-4.5 w-4.5" />
                   </span>
                   <div>
-                    <h2 className="text-[15.5px] font-bold text-ink">
-                      Detail Pemesanan
-                    </h2>
-                    <p className="text-[11.5px] text-ink-secondary">
-                      Lengkapi data agar order diproses lebih cepat
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sage font-semibold">
+                      Langkah 01
                     </p>
+                    <h2 className="text-[16px] font-bold text-ink leading-tight">
+                      Data Detail Pemesanan
+                    </h2>
                   </div>
                 </div>
 
@@ -495,76 +525,73 @@ export default function CartPage() {
               </section>
             </div>
 
-            {/* RIGHT: Editorial Cart Panel (Inspired by Ref 2 Right) */}
-            <div className="lg:col-span-6 order-1 lg:order-2 lg:sticky lg:top-24">
-              <div className="rounded-[28px] bg-canvas-elevated border border-line text-ink p-5 sm:p-6 shadow-float space-y-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage font-semibold">
-                      Your Cart
-                    </p>
-                    <h2 className="mt-0.5 text-[22px] font-bold tracking-[-0.03em] leading-tight">
-                      {pricing.totalItems} Item Dipilih
-                    </h2>
-                  </div>
-                  <Link
-                    href="/"
-                    className="rounded-full bg-canvas-subtle border border-line-strong hover:border-sage/40 px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-colors"
-                  >
-                    + Tambah
-                  </Link>
+            {/* CARD 2 (BAWAH): Daftar Keranjang & Rincian Pembayaran */}
+            <section className="rounded-[26px] bg-canvas-elevated border border-line text-ink p-phi-3 sm:p-phi-4 shadow-soft space-y-phi-3">
+              <div className="flex items-center justify-between pb-3 border-b border-line">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sage font-semibold">
+                    Langkah 02 · Keranjang
+                  </p>
+                  <h2 className="mt-0.5 text-[20px] font-bold tracking-[-0.03em] leading-tight">
+                    {pricing.totalItems} Item Dipilih
+                  </h2>
                 </div>
-
-                {/* Items */}
-                <div className="max-h-[360px] overflow-y-auto pr-1">
-                  <AnimatePresence initial={false}>
-                    {items.map((item) => (
-                      <CartItemRow
-                        key={item.cartKey}
-                        item={item}
-                        onUpdateQty={updateQuantity}
-                        onRemove={removeItem}
-                      />
-                    ))}
-                  </AnimatePresence>
-                </div>
-
-                {/* Receipt Summary */}
-                <CheckoutSummary pricing={pricing} />
-
-                {/* Checkout Actions */}
-                <div className="space-y-3 pt-1">
-                  <div className="rounded-[16px] bg-canvas-subtle border border-line px-3.5 py-2.5 flex items-start gap-2.5">
-                    <ShieldCheck className="h-4.5 w-4.5 text-sage shrink-0 mt-0.5" />
-                    <p className="text-[11.5px] text-ink-secondary leading-relaxed">
-                      <span className="font-semibold text-ink">
-                        Aman &amp; Transparan:
-                      </span>{" "}
-                      Stok dan total akhir dikonfirmasi dulu di WhatsApp resmi
-                      (+62 856-5484-8429) sebelum transfer. Foto struk asli
-                      outlet selalu disertakan.
-                    </p>
-                  </div>
-
-                  <SwipeActionButton
-                    label="Kirim Order WhatsApp"
-                    variant="sage"
-                    isLoading={isSubmitting}
-                    icon={<MessageCircle className="h-5 w-5" />}
-                    onAction={() => formRef.current?.requestSubmit()}
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => setShowPreview(true)}
-                    className="w-full h-11 rounded-full bg-canvas-subtle border border-line hover:border-sage/35 text-ink text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <Eye className="h-4 w-4 text-sage" />
-                    <span>Pratinjau Format Pesan</span>
-                  </button>
-                </div>
+                <Link
+                  href="/menu"
+                  className="rounded-full bg-canvas-subtle border border-line-strong hover:border-sage/40 px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-colors"
+                >
+                  + Tambah Menu
+                </Link>
               </div>
-            </div>
+
+              {/* Items */}
+              <div>
+                <AnimatePresence initial={false}>
+                  {items.map((item) => (
+                    <CartItemRow
+                      key={item.cartKey}
+                      item={item}
+                      onUpdateQty={updateQuantity}
+                      onRemove={(key) => handleRemoveItem(key, item.name)}
+                    />
+                  ))}
+                </AnimatePresence>
+              </div>
+
+              {/* Receipt Summary */}
+              <CheckoutSummary pricing={pricing} />
+
+              {/* Checkout Actions */}
+              <div className="space-y-3 pt-1">
+                <div className="rounded-[16px] bg-canvas-subtle border border-line px-3.5 py-2.5 flex items-start gap-2.5">
+                  <ShieldCheck className="h-4.5 w-4.5 text-sage shrink-0 mt-0.5" />
+                  <p className="text-[11.5px] text-ink-secondary leading-relaxed">
+                    <span className="font-semibold text-ink">
+                      Konfirmasi Resmi:
+                    </span>{" "}
+                    Stok dan total akhir dikonfirmasi dulu di WhatsApp resmi
+                    (+62 856-5484-8429) sebelum transfer.
+                  </p>
+                </div>
+
+                <SwipeActionButton
+                  label="Kirim Order WhatsApp"
+                  variant="sage"
+                  isLoading={isSubmitting}
+                  icon={<MessageCircle className="h-5 w-5" />}
+                  onAction={() => formRef.current?.requestSubmit()}
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPreview(true)}
+                  className="w-full h-11 rounded-full bg-canvas-subtle border border-line hover:border-sage/35 text-ink text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Eye className="h-4 w-4 text-sage" />
+                  <span>Pratinjau Format Pesan</span>
+                </button>
+              </div>
+            </section>
           </form>
         )}
       </main>

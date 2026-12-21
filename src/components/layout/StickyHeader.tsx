@@ -1,9 +1,8 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
-import { ChevronDown, MapPin, ShoppingBag, User } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useCartStore } from "@/store/useCartStore";
+import { ChevronDown, MapPin } from "lucide-react";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -11,6 +10,25 @@ import { APP_NAME } from "@/lib/constants";
 
 interface StickyHeaderProps {
   showOutlet?: boolean;
+}
+
+function getWitaStatus(): { isOpen: boolean; label: string } {
+  try {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Makassar",
+      hour: "2-digit",
+      hour12: false,
+    });
+    const hour = Number(
+      formatter.formatToParts(new Date()).find((p) => p.type === "hour")
+        ?.value ?? 12
+    );
+    return hour >= 9 && hour < 21
+      ? { isOpen: true, label: "Sedang Buka · 09.00–21.00" }
+      : { isOpen: false, label: "Pre-Order · Buka 09.00" };
+  } catch {
+    return { isOpen: true, label: "Buka 09.00–21.00 WITA" };
+  }
 }
 
 function BrandMark() {
@@ -38,85 +56,71 @@ function BrandMark() {
 
 export function StickyHeader({ showOutlet = true }: StickyHeaderProps) {
   const mounted = useMounted();
-  const items = useCartStore((s) => s.items);
-  const selectedOutlet = useUIStore((s) => s.selectedOutlet);
   const setOutletSheetOpen = useUIStore((s) => s.setOutletSheetOpen);
-  const setProfileSheetOpen = useUIStore((s) => s.setProfileSheetOpen);
 
-  const totalQty = mounted
-    ? items.reduce((sum, item) => sum + item.quantity, 0)
-    : 0;
+  const status = useMemo(
+    () =>
+      mounted
+        ? getWitaStatus()
+        : { isOpen: true, label: "Buka 09.00–21.00 WITA" },
+    [mounted]
+  );
 
   return (
     <header className="sticky top-0 z-40 glass-header safe-top">
       <div className="mx-auto max-w-6xl px-phi-3 sm:px-phi-4 py-phi-2 flex items-center justify-between gap-phi-2">
-        {/* Left: Minimalist Brand + Outlet Pill */}
-        <div className="flex items-center gap-3 min-w-0">
+        {/* Left: Brand Mark + City & Live Open Status */}
+        <div className="flex items-center gap-phi-2 min-w-0">
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 group"
+            className="h-10 w-10 rounded-full bg-canvas-subtle border border-line flex items-center justify-center shrink-0 hover:border-sage/45 transition-colors"
             aria-label={APP_NAME}
           >
-            <span className="h-9 w-9 rounded-full bg-canvas-subtle border border-line flex items-center justify-center group-hover:border-sage/40 transition-colors">
-              <BrandMark />
-            </span>
-            <span className="hidden sm:inline text-[14px] font-semibold tracking-[-0.02em] text-ink">
-              {APP_NAME}
-            </span>
+            <BrandMark />
           </Link>
 
-          {showOutlet && (
+          {showOutlet ? (
             <button
               type="button"
               onClick={() => setOutletSheetOpen(true)}
-              className="flex items-center gap-2 min-w-0 group text-left rounded-full bg-canvas-elevated border border-line px-3 py-1.5 hover:border-sage/35 transition-colors"
+              className="min-w-0 text-left group py-0.5"
             >
-              <MapPin
-                className="h-3.5 w-3.5 text-sage shrink-0"
-                strokeWidth={2}
-              />
-              <span className="text-[12.5px] font-medium text-ink truncate max-w-[155px] sm:max-w-[220px]">
-                {mounted ? selectedOutlet : "Big Mall Samarinda"}
-              </span>
-              <ChevronDown className="h-3.5 w-3.5 text-ink-secondary shrink-0 group-hover:translate-y-0.5 transition-transform" />
+              <div className="flex items-center gap-1.5">
+                <MapPin
+                  className="h-3.5 w-3.5 text-sage shrink-0"
+                  strokeWidth={2.2}
+                />
+                <span className="text-[14px] font-bold tracking-[-0.02em] text-ink leading-none">
+                  Samarinda
+                </span>
+                <ChevronDown className="h-3.5 w-3.5 text-ink-tertiary group-hover:translate-y-0.5 transition-transform shrink-0" />
+              </div>
+              <div className="mt-1 flex items-center gap-1.5">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                    status.isOpen ? "bg-success" : "bg-roast"
+                  }`}
+                />
+                <span className="font-mono text-[10.5px] text-ink-secondary truncate leading-none">
+                  {status.label}
+                </span>
+              </div>
             </button>
+          ) : (
+            <Link href="/" className="min-w-0">
+              <p className="text-[14px] font-bold tracking-[-0.02em] text-ink leading-none">
+                {APP_NAME}
+              </p>
+              <p className="mt-1 font-mono text-[10.5px] text-ink-secondary leading-none">
+                Samarinda · {status.label}
+              </p>
+            </Link>
           )}
         </div>
 
-        {/* Right: Minimal Line-Art Action Orbs */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right: Clean Theme Toggle only (Cart & Account live in Bottom Dock) */}
+        <div className="flex items-center shrink-0">
           <ThemeToggle />
-
-          <button
-            type="button"
-            onClick={() => setProfileSheetOpen(true)}
-            aria-label="Profil dan pengaturan"
-            className="h-10 w-10 rounded-full bg-canvas-elevated border border-line flex items-center justify-center text-ink-secondary hover:text-ink hover:border-sage/35 transition-colors"
-          >
-            <User className="h-[17px] w-[17px]" strokeWidth={1.8} />
-          </button>
-
-          <Link
-            href="/cart"
-            aria-label={`Keranjang belanja, ${totalQty} item`}
-            className="relative h-10 w-10 rounded-full bg-canvas-elevated border border-line flex items-center justify-center text-ink hover:border-sage/40 transition-colors"
-          >
-            <ShoppingBag className="h-[17px] w-[17px]" strokeWidth={1.8} />
-            <AnimatePresence>
-              {totalQty > 0 && (
-                <motion.span
-                  key={totalQty}
-                  initial={{ scale: 0.4, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.4, opacity: 0 }}
-                  transition={{ type: "spring", stiffness: 460, damping: 26 }}
-                  className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-sage text-cream-50 font-mono text-[10px] font-bold flex items-center justify-center border-2 border-canvas"
-                >
-                  {totalQty > 99 ? "99+" : totalQty}
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </Link>
         </div>
       </div>
     </header>

@@ -17,8 +17,10 @@ export function OutletSheet() {
   const addToast = useUIStore((s) => s.addToast);
 
   const [customOutlet, setCustomOutlet] = useState("");
+  const [outletError, setOutletError] = useState<string | null>(null);
 
   const handleChoose = (outlet: string) => {
+    setOutletError(null);
     setSelectedOutlet(outlet);
     addToast({
       title: "Outlet diperbarui",
@@ -30,7 +32,15 @@ export function OutletSheet() {
   const handleCustomSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = customOutlet.trim();
-    if (cleaned.length < 3) return;
+    if (cleaned.length < 3) {
+      setOutletError("Nama outlet minimal 3 karakter.");
+      addToast({
+        title: "Nama outlet terlalu pendek",
+        description: "Masukkan minimal 3 karakter nama cabang/outlet.",
+        variant: "error",
+      });
+      return;
+    }
     handleChoose(cleaned);
     setCustomOutlet("");
   };
@@ -80,16 +90,25 @@ export function OutletSheet() {
             </div>
 
             <div className="p-phi-3 overflow-y-auto space-y-phi-3 safe-bottom">
-              <form onSubmit={handleCustomSubmit} className="flex gap-2">
-                <Input
-                  placeholder="Ketik outlet lain..."
-                  value={customOutlet}
-                  onChange={(e) => setCustomOutlet(e.target.value)}
-                  className="h-11"
-                />
-                <Button type="submit" size="icon" className="h-11 w-11 shrink-0">
-                  <Plus className="h-4.5 w-4.5" />
-                </Button>
+              <form onSubmit={handleCustomSubmit} className="space-y-1.5">
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="Ketik outlet lain..."
+                    value={customOutlet}
+                    error={outletError ?? undefined}
+                    onChange={(e) => {
+                      setCustomOutlet(e.target.value);
+                      if (outletError) setOutletError(null);
+                    }}
+                    className="h-11"
+                  />
+                  <Button type="submit" size="icon" className="h-11 w-11 shrink-0">
+                    <Plus className="h-4.5 w-4.5" />
+                  </Button>
+                </div>
+                {outletError && (
+                  <p className="text-[12px] text-danger pl-1">{outletError}</p>
+                )}
               </form>
 
               <div className="space-y-2">

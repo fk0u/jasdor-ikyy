@@ -96,6 +96,16 @@ export function getBrandTheme(brand: BrandName): BrandTheme {
   return BRANDS.find((b) => b.name === brand) ?? BRANDS[0];
 }
 
+export function brandToSlug(brand: BrandName): string {
+  return brand.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function slugToBrand(slug: string): BrandName | null {
+  const normalized = slug.toLowerCase().trim();
+  const found = BRANDS.find((b) => brandToSlug(b.name) === normalized);
+  return found ? found.name : null;
+}
+
 export const DEFAULT_CATEGORIES = [
   "Coffee",
   "Non-Coffee",
@@ -188,8 +198,7 @@ export const PROMO_BANNERS: PromoBanner[] = [
   },
 ];
 
-export const FALLBACK_COFFEE_IMAGE =
-  "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80";
+export const FALLBACK_COFFEE_IMAGE = "/images/fore/fore-bumi-latte.webp";
 
 /** Deterministic subtle rating per product ID for rich visual cards */
 export function getProductRating(id: string): string {

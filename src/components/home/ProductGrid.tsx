@@ -7,8 +7,8 @@ import { ProductCard } from "./ProductCard";
 import { ProductCardSkeleton, ProductGridSkeleton } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
 
-const INITIAL_BATCH = 8;
-const LOAD_STEP = 4;
+const INITIAL_BATCH = 12;
+const LOAD_STEP = 12;
 
 interface ProductGridProps {
   products: Product[];
@@ -38,11 +38,7 @@ export function ProductGrid({
 
   const loadMore = () => {
     if (isLoadingMore || !hasMore) return;
-    setIsLoadingMore(true);
-    window.setTimeout(() => {
-      setVisibleCount((prev) => Math.min(products.length, prev + LOAD_STEP));
-      setIsLoadingMore(false);
-    }, 220);
+    setVisibleCount((prev) => Math.min(products.length, prev + LOAD_STEP));
   };
 
   useEffect(() => {
