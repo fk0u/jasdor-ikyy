@@ -14,12 +14,13 @@ import {
   Tag,
   X,
 } from "lucide-react";
-import type { BrandName, BrandNotice, Product } from "@/types";
+import type { BrandName, BrandNotice, Product, QueueStatus } from "@/types";
 import { StickyHeader } from "@/components/layout/StickyHeader";
 import { BottomNavDock } from "@/components/layout/BottomNavDock";
 import { PWAInstallBanner } from "@/components/layout/PWAInstallBanner";
 import { PromoCarousel } from "@/components/home/PromoCarousel";
 import { FeaturedCarousel } from "@/components/home/FeaturedCarousel";
+import { QueueStatusBanner } from "@/components/home/QueueStatusBanner";
 import { SearchBar } from "@/components/home/SearchBar";
 import { ProductCard } from "@/components/home/ProductCard";
 import { ProductGrid } from "@/components/home/ProductGrid";
@@ -76,11 +77,13 @@ const BREW_VIBES: { id: BrewVibe; label: string }[] = [
 interface HomeClientProps {
   initialProducts: Product[];
   initialNotices?: BrandNotice[];
+  initialQueue?: QueueStatus;
 }
 
 export function HomeClient({
   initialProducts,
   initialNotices = [],
+  initialQueue,
 }: HomeClientProps) {
   const mounted = useMounted();
   const router = useRouter();
@@ -449,6 +452,8 @@ export function HomeClient({
         ) : (
           /* Curated Personal Concierge Home */
           <>
+            <QueueStatusBanner initialQueue={initialQueue} />
+
             <PromoCarousel onSelectBrand={handlePromoBrandSelect} />
 
             {/* Section 1: Numbered Editorial Brand Directory -> /brand/[slug] */}

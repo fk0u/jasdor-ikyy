@@ -28,6 +28,7 @@ import {
   Tag,
   Trash2,
   Upload,
+  Users,
   X,
 } from "lucide-react";
 import type { BrandName, Product } from "@/types";
@@ -42,6 +43,7 @@ import type { ProductFormOutput } from "@/lib/validation";
 import { useUIStore } from "@/store/useUIStore";
 import { ProductFormModal } from "./ProductFormModal";
 import { BrandNoticesPanel } from "./BrandNoticesPanel";
+import { QueueControlPanel } from "./QueueControlPanel";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -75,10 +77,11 @@ export function AdminDashboard({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const [activeSection, setActiveSection] = useState<"catalog" | "notices">(
-    "catalog"
-  );
+  const [activeSection, setActiveSection] = useState<
+    "catalog" | "notices" | "queue"
+  >("catalog");
   const [activeNoticeCount, setActiveNoticeCount] = useState(3);
+  const [liveQueueCount, setLiveQueueCount] = useState<number>(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Product | null>(null);
 
@@ -582,41 +585,65 @@ export function AdminDashboard({
         )}
 
         {/* Section Switcher Tabs */}
-        <div className="inline-flex rounded-full bg-white border border-ink/[0.08] p-1 shadow-sm">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-full bg-canvas-elevated border border-line p-1 shadow-sm w-fit">
           <button
             type="button"
             onClick={() => setActiveSection("catalog")}
             className={cn(
-              "h-10 px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
+              "h-10 px-4 sm:px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
               activeSection === "catalog"
-                ? "bg-obsidian text-cream-50 shadow-sm"
+                ? "bg-sage text-canvas shadow-sm"
                 : "text-ink-secondary hover:text-ink"
             )}
           >
             <Coffee className="h-4 w-4" />
-            <span>Katalog Menu</span>
+            <span>Katalog</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSection("queue")}
+            className={cn(
+              "h-10 px-4 sm:px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
+              activeSection === "queue"
+                ? "bg-sage text-canvas shadow-sm"
+                : "text-ink-secondary hover:text-ink"
+            )}
+          >
+            <Users className="h-4 w-4" />
+            <span>Antrian Live</span>
+            {liveQueueCount > 0 && (
+              <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-roast text-canvas font-mono text-[10.5px] font-bold flex items-center justify-center">
+                {liveQueueCount}
+              </span>
+            )}
           </button>
           <button
             type="button"
             onClick={() => setActiveSection("notices")}
             className={cn(
-              "h-10 px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
+              "h-10 px-4 sm:px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
               activeSection === "notices"
-                ? "bg-espresso text-cream-50 shadow-sm"
+                ? "bg-sage text-canvas shadow-sm"
                 : "text-ink-secondary hover:text-ink"
             )}
           >
             <Megaphone className="h-4 w-4" />
-            <span>Pemberitahuan Brand</span>
+            <span>Info Brand</span>
             {activeNoticeCount > 0 && (
-              <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-[10.5px] font-bold flex items-center justify-center">
+              <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-roast text-canvas font-mono text-[10.5px] font-bold flex items-center justify-center">
                 {activeNoticeCount}
               </span>
             )}
           </button>
         </div>
 
-        {activeSection === "notices" ? (
+        {activeSection === "queue" ? (
+          <QueueControlPanel
+            adminPassword={adminPassword}
+            onStorageWarning={(w) => setReadOnlyWarning(w)}
+            onQueueChange={(q) => setLiveQueueCount(q.queueCount)}
+          />
+        ) : activeSection === "notices" ? (
           <BrandNoticesPanel
             adminPassword={adminPassword}
             onStorageWarning={(w) => setReadOnlyWarning(w)}

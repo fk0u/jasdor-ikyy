@@ -32,6 +32,7 @@ import { buildWhatsAppUrl, generateWhatsAppMessage } from "@/lib/whatsapp";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CheckoutSummary } from "@/components/cart/CheckoutSummary";
 import { BrandNoticeBanner } from "@/components/home/BrandNoticeBanner";
+import { QueueStatusBanner } from "@/components/home/QueueStatusBanner";
 import { SwipeActionButton } from "@/components/ui/SwipeActionButton";
 import type { BrandNotice } from "@/types";
 import { Button } from "@/components/ui/Button";
@@ -563,6 +564,8 @@ export default function CartPage() {
 
               {/* Checkout Actions */}
               <div className="space-y-3 pt-1">
+                <QueueStatusBanner variant="compact" />
+
                 <div className="rounded-[16px] bg-canvas-subtle border border-line px-3.5 py-2.5 flex items-start gap-2.5">
                   <ShieldCheck className="h-4.5 w-4.5 text-sage shrink-0 mt-0.5" />
                   <p className="text-[11.5px] text-ink-secondary leading-relaxed">

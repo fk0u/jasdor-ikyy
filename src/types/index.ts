@@ -100,3 +100,14 @@ export interface BrandNotice {
   isActive: boolean;
   updatedAt?: string;
 }
+
+export type QueueLevel = "normal" | "busy" | "crowded";
+
+export interface QueueStatus {
+  isActive: boolean;
+  level: QueueLevel;
+  queueCount: number;
+  estimatedMinutes: number;
+  note: string;
+  updatedAt: string;
+}
