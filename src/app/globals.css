@@ -2,66 +2,142 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   DEFAULT: Architectural Warm Paper Light Mode (Kinfolk / Tokyo Kissa feel)
+   ========================================================================== */
 :root {
   color-scheme: light;
-  --bg-cream: #faf6f0;
-  --bg-latte: #f3ece1;
-  --surface: #ffffff;
-  --espresso: #1b3b2e;
-  --roast: #8b4b24;
-  --gold: #d4a642;
-  --obsidian: #111312;
-  --ink: #141615;
-  --ink-secondary: #5b5f5c;
+  --c-canvas: 246 244 238;        /* #F6F4EE warm unbleached paper */
+  --c-elevated: 255 255 255;      /* #FFFFFF crisp ceramic card */
+  --c-subtle: 236 233 224;        /* #ECE9E0 tactile stone pill/input */
+  --c-hover: 227 223 212;         /* #E3DFD4 */
+
+  --c-accent: 31 42 34;           /* #1F2A22 deep forest espresso */
+  --c-accent-hover: 44 59 48;     /* #2C3B30 */
+  --c-accent-muted: 70 86 74;     /* #46564A */
+  --c-on-accent: 246 244 238;     /* #F6F4EE */
+
+  --c-warm: 168 106 40;           /* #A86A28 roasted ochre */
+  --c-warm-light: 196 134 62;     /* #C4863E */
+
+  --c-stage: 240 237 228;         /* #F0EDE4 neutral stone studio stage */
+  --c-stage-warm: 235 231 220;
+
+  --c-ink: 21 24 20;              /* #151814 carbon ink */
+  --c-ink-secondary: 90 96 87;    /* #5A6057 muted olive slate */
+  --c-ink-tertiary: 132 138 128;  /* #848A80 */
+
+  --c-success: 22 138 68;         /* #168A44 */
+  --c-danger: 214 54 54;          /* #D63636 */
+
+  --c-line: rgba(21, 24, 20, 0.09);
+  --c-line-strong: rgba(21, 24, 20, 0.16);
+
+  --glass-header-bg: rgba(246, 244, 238, 0.78);
+  --glass-dock-bg: rgba(255, 255, 255, 0.84);
+  --glass-card-bg: rgba(255, 255, 255, 0.76);
+  --glass-pill-bg: rgba(246, 244, 238, 0.82);
+  --glass-specular: rgba(255, 255, 255, 0.85);
+
+  --shadow-soft: 0 4px 16px rgba(21, 24, 20, 0.05);
+  --shadow-card: 0 8px 24px rgba(21, 24, 20, 0.06);
+  --shadow-float: 0 16px 40px rgba(21, 24, 20, 0.1);
+  --shadow-dock: 0 14px 38px rgba(21, 24, 20, 0.14);
+  --shadow-pill: 0 6px 18px rgba(31, 42, 34, 0.18);
+  --shadow-lift: 0 18px 36px rgba(21, 24, 20, 0.11);
+
+  --scrollbar-thumb: rgba(21, 24, 20, 0.18);
+  --scrollbar-track: transparent;
+  --in-oklab: ;
+}
+
+/* ==========================================================================
+   DARK MODE: Specialty Dark Roast Editorial (Ref 2 & Ref 3)
+   ========================================================================== */
+:root.dark,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --c-canvas: 13 15 13;           /* #0D0F0D deep roast charcoal */
+  --c-elevated: 21 24 21;         /* #151815 */
+  --c-subtle: 28 32 28;           /* #1C201C */
+  --c-hover: 36 41 36;            /* #242924 */
+
+  --c-accent: 217 225 194;        /* #D9E1C2 signature sage cream */
+  --c-accent-hover: 230 237 211;  /* #E6EDD3 */
+  --c-accent-muted: 182 194 154;  /* #B6C29A */
+  --c-on-accent: 13 15 13;        /* #0D0F0D */
+
+  --c-warm: 224 164 88;           /* #E0A458 honey amber */
+  --c-warm-light: 240 200 139;
+
+  --c-stage: 241 239 232;         /* #F1EFE8 crisp stone pedestal */
+  --c-stage-warm: 237 234 224;
+
+  --c-ink: 245 244 238;           /* #F5F4EE warm off-white */
+  --c-ink-secondary: 161 167 155; /* #A1A79B */
+  --c-ink-tertiary: 111 117 107;  /* #6F756B */
+
+  --c-success: 74 222 128;
+  --c-danger: 248 113 113;
+
+  --c-line: rgba(245, 244, 238, 0.09);
+  --c-line-strong: rgba(245, 244, 238, 0.18);
+
+  --glass-header-bg: rgba(13, 15, 13, 0.74);
+  --glass-dock-bg: rgba(21, 24, 21, 0.86);
+  --glass-card-bg: rgba(21, 24, 21, 0.72);
+  --glass-pill-bg: rgba(18, 21, 18, 0.72);
+  --glass-specular: rgba(255, 255, 255, 0.14);
+
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.52);
+  --shadow-dock: 0 20px 56px rgba(0, 0, 0, 0.65);
+  --shadow-pill: 0 8px 24px rgba(217, 225, 194, 0.16);
+  --shadow-lift: 0 22px 44px rgba(0, 0, 0, 0.5);
+
+  --scrollbar-thumb: rgba(245, 244, 238, 0.16);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 html,
 body {
-  background-color: var(--bg-cream);
-  color: var(--ink);
+  background-color: rgb(var(--c-canvas));
+  color: rgb(var(--c-ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior-y: contain;
   text-rendering: optimizeLegibility;
+  accent-color: rgb(var(--c-accent));
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   min-height: 100dvh;
-  background-image:
-    radial-gradient(
-      850px circle at 10% -6%,
-      rgba(212, 166, 66, 0.12),
-      transparent 55%
-    ),
-    radial-gradient(
-      700px circle at 95% 4%,
-      rgba(27, 59, 46, 0.06),
-      transparent 52%
-    );
-  background-attachment: fixed;
 }
 
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(20, 22, 21, 0.14);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(27, 59, 46, 0.35);
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
 }
 
 @layer utilities {
@@ -73,46 +149,165 @@ body {
     scrollbar-width: none;
   }
 
+  /* 4-ingredient adaptive frosted glass (frost, translucency, specular edge, depth) */
+  .glass-header {
+    background: var(--glass-header-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--c-line);
+    box-shadow: inset 0 -1px 0 var(--glass-specular);
+  }
+
+  .glass-card {
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--c-line-strong);
+    box-shadow:
+      var(--shadow-card),
+      inset 0 1px 0 var(--glass-specular);
+  }
+
+  .glass-dark {
+    background: var(--glass-dock-bg);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--c-line-strong);
+    box-shadow:
+      var(--shadow-dock),
+      inset 0 1px 0 var(--glass-specular);
+  }
+
+  .glass-pill {
+    background: var(--glass-pill-bg);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid var(--c-line-strong);
+    box-shadow: inset 0 1px 0 var(--glass-specular);
+  }
+
+  /* Legacy aliases */
   .glass-light {
-    background: rgba(250, 246, 240, 0.8);
+    background: var(--glass-header-bg);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
   }
 
   .glass-white {
-    background: rgba(255, 255, 255, 0.86);
+    background: var(--glass-card-bg);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
   }
 
-  .glass-dark {
-    background: rgba(17, 19, 18, 0.92);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  /* Subtle diagonal sunlight blinds shadow (Ref 2 & 3 editorial hero) */
+  .roastery-shadows {
+    background-image: repeating-linear-gradient(
+      -34deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 36px,
+      rgba(0, 0, 0, 0.34) 36px,
+      rgba(0, 0, 0, 0.34) 68px
+    );
+  }
+
+  /* Compositor-only hover elevation via pseudo-element shadow opacity (60fps) */
+  .card-lift {
+    position: relative;
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms ease;
+  }
+
+  .card-lift::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .card-lift:hover {
+      transform: translateY(-3px);
+    }
+    .card-lift:hover::after {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-lift {
+      transition: border-color 150ms ease;
+    }
+    .card-lift:hover {
+      transform: none;
+    }
   }
 
   .safe-bottom {
-    padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+    padding-bottom: max(21px, env(safe-area-inset-bottom));
   }
 
   .safe-top {
-    padding-top: max(0.65rem, env(safe-area-inset-top));
+    padding-top: max(13px, env(safe-area-inset-top));
   }
 
   .shimmer-bg {
     background: linear-gradient(
-      90deg,
-      rgba(20, 22, 21, 0.04) 25%,
-      rgba(20, 22, 21, 0.09) 50%,
-      rgba(20, 22, 21, 0.04) 75%
+      90deg var(--in-oklab),
+      rgb(var(--c-ink) / 0.04) 25%,
+      rgb(var(--c-ink) / 0.1) 50%,
+      rgb(var(--c-ink) / 0.04) 75%
     );
     background-size: 200% 100%;
-    animation: shimmer 1.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shimmer-bg {
+      animation: shimmer 1.8s linear infinite;
+    }
+  }
+}
+
+/* Reduced transparency & no backdrop-filter accessible fallbacks */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-header,
+  .glass-card,
+  .glass-dark,
+  .glass-pill,
+  .glass-light,
+  .glass-white {
+    background: rgb(var(--c-elevated)) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-header,
+  .glass-card,
+  .glass-dark,
+  .glass-pill,
+  .glass-light,
+  .glass-white {
+    background: rgb(var(--c-elevated) / 0.96);
+  }
+}
+
+/* Forced colors (Windows High Contrast) safe boundaries */
+@media (forced-colors: active) {
+  .glass-card,
+  .glass-dark,
+  .glass-pill {
+    border: 1px solid CanvasText;
   }
 }
 
 :focus-visible {
-  outline: 2px solid rgba(27, 59, 46, 0.55);
+  outline: 2px solid rgb(var(--c-accent) / 0.75);
   outline-offset: 2px;
 }
 

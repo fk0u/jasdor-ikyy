@@ -301,9 +301,9 @@ export function HomeClient({
           style={{ height: isRefreshing ? 44 : pullDistance }}
           className="flex items-center justify-center overflow-hidden transition-all"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-white border border-ink/[0.08] px-3 py-1 text-[11px] text-ink-secondary shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full bg-canvas-elevated border border-line-strong px-3 py-1 text-[11px] text-ink-secondary shadow-sm">
             <RefreshCw
-              className={`h-3.5 w-3.5 text-espresso ${isRefreshing ? "animate-spin" : ""}`}
+              className={`h-3.5 w-3.5 text-sage ${isRefreshing ? "animate-spin" : ""}`}
             />
             <span>
               {isRefreshing
@@ -317,30 +317,32 @@ export function HomeClient({
       )}
 
       <motion.main
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 pt-5 pb-36 space-y-6"
+        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        className="flex-1 mx-auto w-full max-w-6xl px-phi-3 sm:px-phi-4 pt-phi-3 pb-40 space-y-phi-4"
       >
         <PWAInstallBanner />
 
-        {/* Editorial Hero Greeting (Brewly inspired) */}
+        {/* Editorial Greeting + Search */}
         <section className="space-y-4">
-          <div>
-            <p className="text-[12.5px] font-semibold text-ink-secondary">
-              {mounted && lastName ? `Halo, ${lastName}` : `Selamat datang di ${APP_NAME}`}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sage">
+                {mounted && lastName
+                  ? `Halo, ${lastName}`
+                  : `${APP_NAME} · Specialty Jastip`}
+              </p>
+              <h1 className="mt-1 text-[32px] sm:text-[44px] font-bold leading-[1.04] tracking-[-0.04em] text-ink">
+                {activeTab === "favorites"
+                  ? "Menu Favoritmu."
+                  : "Diseduh saat kamu pesan."}
+              </h1>
+            </div>
+            <p className="text-[13px] text-ink-secondary max-w-xs leading-relaxed">
+              Pilih dari Fore, Kopi Kenangan, Janji Jiwa, &amp; Tomoro Coffee —
+              struk asli outlet, jasa flat Rp1.000.
             </p>
-            <h1 className="mt-1 font-serif text-[32px] sm:text-[42px] font-bold leading-[1.08] tracking-tight text-ink">
-              {activeTab === "favorites" ? (
-                <>
-                  Menu <span className="italic text-roast">Favoritmu</span>
-                </>
-              ) : (
-                <>
-                  Temukan <span className="italic text-roast">Kopi Terbaik</span>
-                </>
-              )}
-            </h1>
           </div>
 
           <SearchBar
@@ -357,7 +359,7 @@ export function HomeClient({
                 <button
                   type="button"
                   onClick={() => setPromoOnly(false)}
-                  className="inline-flex items-center gap-1 rounded-full bg-roast text-white px-3 py-1 text-[11.5px] font-semibold"
+                  className="inline-flex items-center gap-1 rounded-full bg-roast text-canvas px-3 py-1 text-[11.5px] font-semibold"
                 >
                   <Tag className="h-3 w-3" />
                   <span>Promo</span>
@@ -368,7 +370,7 @@ export function HomeClient({
                 <button
                   type="button"
                   onClick={() => setNewOnly(false)}
-                  className="inline-flex items-center gap-1 rounded-full bg-espresso text-white px-3 py-1 text-[11.5px] font-semibold"
+                  className="inline-flex items-center gap-1 rounded-full bg-sage text-canvas px-3 py-1 text-[11.5px] font-semibold"
                 >
                   <Sparkles className="h-3 w-3" />
                   <span>Menu Baru</span>
@@ -379,7 +381,7 @@ export function HomeClient({
                 <button
                   type="button"
                   onClick={resetAdvancedFilters}
-                  className="inline-flex items-center gap-1 rounded-full bg-cream-200 text-ink px-3 py-1 text-[11.5px] font-semibold"
+                  className="inline-flex items-center gap-1 rounded-full bg-canvas-subtle border border-line-strong text-ink px-3 py-1 text-[11.5px] font-medium"
                 >
                   <span>
                     Urut:{" "}
@@ -442,7 +444,10 @@ export function HomeClient({
 
           <div className="flex items-end justify-between pt-1">
             <div>
-              <h2 className="font-serif text-[22px] sm:text-[26px] font-bold text-ink leading-tight">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage">
+                Katalog Menu
+              </p>
+              <h2 className="mt-0.5 text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-ink leading-tight">
                 {activeTab === "favorites"
                   ? "Tersimpan"
                   : activeBrand === "All"
@@ -450,10 +455,10 @@ export function HomeClient({
                     : activeBrand}
               </h2>
               <p className="text-[12px] text-ink-secondary">
-                Ketuk kartu untuk kustomisasi ukuran, es, & gula
+                Ketuk kartu untuk kustomisasi ukuran, es, &amp; gula
               </p>
             </div>
-            <span className="rounded-full bg-white border border-ink/[0.08] px-3 py-1 text-[11.5px] font-bold text-ink shadow-sm">
+            <span className="rounded-full bg-canvas-elevated border border-line px-3 py-1 font-mono text-[11px] font-semibold text-sage">
               {filteredProducts.length} menu
             </span>
           </div>

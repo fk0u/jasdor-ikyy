@@ -14,21 +14,21 @@ const variantStyles: Record<
   }
 > = {
   success: {
-    wrapper: "bg-[#EAF6EE] border-[#BFE2CA] text-[#174D2C]",
-    iconBg: "bg-[#16A34A] text-white",
-    titleColor: "text-[#14532D]",
+    wrapper: "bg-success/10 border-success/25 text-ink",
+    iconBg: "bg-success/20 text-success",
+    titleColor: "text-success",
     icon: CheckCircle2,
   },
   warning: {
-    wrapper: "bg-[#FEF3DD] border-[#F0D395] text-[#66410A]",
-    iconBg: "bg-[#D97706] text-white",
-    titleColor: "text-[#78350F]",
+    wrapper: "bg-roast/10 border-roast/30 text-ink",
+    iconBg: "bg-roast/20 text-roast",
+    titleColor: "text-roast",
     icon: AlertTriangle,
   },
   info: {
-    wrapper: "bg-[#EAF1FA] border-[#C5D9F0] text-[#1E3A5F]",
-    iconBg: "bg-[#2563EB] text-white",
-    titleColor: "text-[#1E3A5F]",
+    wrapper: "bg-sage/10 border-sage/25 text-ink",
+    iconBg: "bg-sage/20 text-sage",
+    titleColor: "text-sage",
     icon: Info,
   },
 };
@@ -55,7 +55,7 @@ export function BrandNoticeBanner({
     <div
       role="status"
       className={cn(
-        "rounded-[20px] border flex items-start gap-3 shadow-sm",
+        "rounded-[18px] border flex items-start gap-3",
         compact ? "p-3" : "p-3.5 sm:p-4",
         style.wrapper,
         className
@@ -68,14 +68,17 @@ export function BrandNoticeBanner({
           style.iconBg
         )}
       >
-        <Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} strokeWidth={2.4} />
+        <Icon
+          className={compact ? "h-3.5 w-3.5" : "h-4 w-4"}
+          strokeWidth={2.2}
+        />
       </span>
 
       <div className="min-w-0 flex-1">
         {notice.title && (
           <p
             className={cn(
-              "font-bold leading-snug",
+              "font-semibold leading-snug",
               compact ? "text-[12px]" : "text-[13.5px]",
               style.titleColor
             )}
@@ -86,7 +89,7 @@ export function BrandNoticeBanner({
         {notice.message && (
           <p
             className={cn(
-              "leading-relaxed opacity-90",
+              "leading-relaxed text-ink-secondary",
               compact ? "text-[11.5px] mt-0.5" : "text-[12.5px] mt-0.5"
             )}
           >

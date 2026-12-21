@@ -29,7 +29,6 @@ export function ProductGrid({
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  // Reset batch count whenever the filtered dataset changes
   useEffect(() => {
     setVisibleCount(INITIAL_BATCH);
     setIsLoadingMore(false);
@@ -43,10 +42,9 @@ export function ProductGrid({
     window.setTimeout(() => {
       setVisibleCount((prev) => Math.min(products.length, prev + LOAD_STEP));
       setIsLoadingMore(false);
-    }, 280);
+    }, 220);
   };
 
-  // Automatic lazy-loading via IntersectionObserver sentinel
   useEffect(() => {
     if (!hasMore || isLoading) return;
     const node = sentinelRef.current;
@@ -72,15 +70,15 @@ export function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="rounded-[28px] bg-white border border-ink/[0.06] px-6 py-16 text-center flex flex-col items-center justify-center shadow-soft">
-        <div className="h-14 w-14 rounded-full bg-cream-200 flex items-center justify-center mb-4">
+      <div className="rounded-[26px] bg-canvas-elevated border border-line px-6 py-16 text-center flex flex-col items-center justify-center">
+        <div className="h-14 w-14 rounded-full bg-canvas-subtle border border-line flex items-center justify-center mb-4">
           {isFavoritesView ? (
-            <Heart className="h-7 w-7 text-roast" strokeWidth={1.8} />
+            <Heart className="h-6 w-6 text-roast" strokeWidth={1.8} />
           ) : (
-            <Coffee className="h-7 w-7 text-espresso" strokeWidth={1.8} />
+            <Coffee className="h-6 w-6 text-sage" strokeWidth={1.8} />
           )}
         </div>
-        <h3 className="font-serif text-[22px] font-bold text-ink">
+        <h3 className="text-[20px] font-bold tracking-[-0.02em] text-ink">
           {isFavoritesView
             ? "Belum ada menu favorit"
             : "Menu tidak ditemukan"}
@@ -108,7 +106,7 @@ export function ProductGrid({
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
         {visibleProducts.map((product, index) => (
           <ProductCard
             key={product.id}
@@ -124,7 +122,6 @@ export function ProductGrid({
           ))}
       </div>
 
-      {/* Sentinel + Manual Fallback Button */}
       {hasMore && (
         <div ref={sentinelRef} className="flex flex-col items-center gap-2 pt-2">
           <Button
@@ -137,7 +134,7 @@ export function ProductGrid({
           >
             {isLoadingMore ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin text-espresso" />
+                <Loader2 className="h-4 w-4 animate-spin text-sage" />
                 <span>Memuat menu...</span>
               </>
             ) : (
@@ -147,8 +144,8 @@ export function ProductGrid({
               </>
             )}
           </Button>
-          <p className="text-[11px] text-ink-tertiary">
-            Menampilkan {visibleProducts.length} dari {products.length} menu
+          <p className="font-mono text-[11px] text-ink-tertiary">
+            {visibleProducts.length} / {products.length} menu
           </p>
         </div>
       )}

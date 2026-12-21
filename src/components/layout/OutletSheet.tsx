@@ -49,37 +49,37 @@ export function OutletSheet() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-obsidian/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ y: "100%", opacity: 0.9 }}
+            initial={{ y: "100%", opacity: 0.92 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0.8 }}
-            transition={{ type: "spring", stiffness: 360, damping: 32 }}
-            className="relative w-full sm:max-w-md max-h-[85dvh] flex flex-col rounded-t-[32px] sm:rounded-[28px] bg-cream-50 shadow-dock overflow-hidden"
+            exit={{ y: "100%", opacity: 0.85 }}
+            transition={{ type: "spring", stiffness: 380, damping: 34 }}
+            className="relative w-full sm:max-w-md max-h-[85dvh] flex flex-col rounded-t-[30px] sm:rounded-[28px] bg-canvas-elevated border border-line-strong shadow-dock overflow-hidden"
           >
-            <div className="sm:hidden mx-auto mt-3 w-11 h-1 rounded-full bg-ink/15" />
+            <div className="sm:hidden mx-auto mt-3 w-10 h-1 rounded-full bg-ink/15" />
 
-            <div className="px-6 pt-4 pb-3 flex items-center justify-between border-b border-ink/[0.06]">
+            <div className="px-phi-3 pt-phi-3 pb-phi-2 flex items-center justify-between border-b border-line">
               <div>
-                <h2 className="font-serif text-[22px] font-semibold text-ink">
+                <h2 className="text-[19px] font-bold tracking-[-0.02em] text-ink">
                   Pilih Outlet
                 </h2>
                 <p className="text-[12px] text-ink-secondary">
-                  Cabang favorit untuk order kopi hari ini
+                  Cabang tujuan untuk order kopi hari ini
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Tutup"
-                className="h-9 w-9 rounded-full bg-cream-200 flex items-center justify-center text-ink-secondary hover:text-ink"
+                className="h-9 w-9 rounded-full bg-canvas-subtle border border-line flex items-center justify-center text-ink-secondary hover:text-ink"
               >
-                <X className="h-4.5 w-4.5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto space-y-4 safe-bottom">
+            <div className="p-phi-3 overflow-y-auto space-y-phi-3 safe-bottom">
               <form onSubmit={handleCustomSubmit} className="flex gap-2">
                 <Input
                   placeholder="Ketik outlet lain..."
@@ -101,17 +101,19 @@ export function OutletSheet() {
                       type="button"
                       onClick={() => handleChoose(outlet)}
                       className={cn(
-                        "w-full rounded-[18px] px-4 py-3.5 border flex items-center justify-between gap-3 text-left transition-all",
+                        "w-full rounded-[16px] px-4 py-3 border flex items-center justify-between gap-3 text-left transition-colors",
                         active
-                          ? "bg-espresso text-cream-50 border-espresso shadow-pill"
-                          : "bg-white text-ink border-ink/[0.07] hover:border-espresso/30"
+                          ? "bg-sage text-canvas border-sage"
+                          : "bg-canvas-subtle text-ink border-line hover:border-line-strong"
                       )}
                     >
                       <span className="flex items-center gap-3 min-w-0">
                         <span
                           className={cn(
                             "h-8 w-8 rounded-full flex items-center justify-center shrink-0",
-                            active ? "bg-white/15" : "bg-cream-200 text-roast"
+                            active
+                              ? "bg-canvas/15 text-canvas"
+                              : "bg-canvas-elevated text-sage"
                           )}
                         >
                           <MapPin className="h-4 w-4" />
@@ -120,7 +122,12 @@ export function OutletSheet() {
                           {outlet}
                         </span>
                       </span>
-                      {active && <Check className="h-4 w-4 text-gold-light shrink-0" />}
+                      {active && (
+                        <Check
+                          className="h-4 w-4 text-canvas shrink-0"
+                          strokeWidth={2.5}
+                        />
+                      )}
                     </button>
                   );
                 })}

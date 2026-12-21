@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import {
   ArrowLeft,
+  ArrowUpRight,
   Flame,
   Heart,
   Minus,
   Plus,
   Share2,
-  ShoppingBag,
   Snowflake,
   Sparkles,
   Star,
@@ -39,14 +39,15 @@ import { useUIStore } from "@/store/useUIStore";
 import { useCartStore } from "@/store/useCartStore";
 import { useMounted } from "@/hooks/useMounted";
 import { LazyImage } from "@/components/ui/LazyImage";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { BrandNoticeBanner } from "@/components/home/BrandNoticeBanner";
 import { cn } from "@/lib/utils";
 
-const SUGAR_FILL: Record<SugarLevelOption, number> = {
-  "No Sugar": 10,
-  "Less Sugar": 42,
-  Normal: 72,
-  Extra: 100,
+const SUGAR_SEGMENTS: Record<SugarLevelOption, number> = {
+  "No Sugar": 1,
+  "Less Sugar": 2,
+  Normal: 4,
+  Extra: 5,
 };
 
 export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
@@ -108,7 +109,9 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
           url: window.location.href,
         });
       } else {
-        await navigator.clipboard.writeText(`${shareText} ${window.location.href}`);
+        await navigator.clipboard.writeText(
+          `${shareText} ${window.location.href}`
+        );
         addToast({
           title: "Link menu disalin",
           description: "Siap dibagikan ke teman ngopimu.",
@@ -193,39 +196,38 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.24 }}
+            transition={{ duration: 0.2 }}
             onClick={closeSheet}
-            className="absolute inset-0 bg-obsidian/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
 
           {/* Sheet / Modal */}
           <motion.div
-            initial={{ y: "100%", opacity: 0.92 }}
+            initial={{ y: "100%", opacity: 0.94 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0.8 }}
-            transition={{ type: "spring", stiffness: 360, damping: 34 }}
+            exit={{ y: "100%", opacity: 0.85 }}
+            transition={{ type: "spring", stiffness: 380, damping: 34 }}
             drag="y"
             dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.4 }}
+            dragElastic={{ top: 0, bottom: 0.35 }}
             onDragEnd={handleDragEnd}
-            style={{ backgroundColor: theme.tintBg }}
-            className="relative w-full sm:max-w-[490px] max-h-[94dvh] flex flex-col rounded-t-[36px] sm:rounded-[32px] shadow-dock overflow-hidden"
+            className="relative w-full sm:max-w-[480px] max-h-[94dvh] flex flex-col rounded-t-[32px] sm:rounded-[30px] bg-canvas-elevated border border-line-strong shadow-dock overflow-hidden"
           >
-            {/* Floating Top Actions (Back / Favorite / Share) */}
-            <div className="absolute top-4 inset-x-4 z-20 flex items-center justify-between">
+            {/* Floating Top Actions — Golden Ratio 21px Inset */}
+            <div className="absolute top-phi-3 inset-x-phi-3 z-20 flex items-center justify-between">
               <button
                 type="button"
                 onClick={closeSheet}
                 aria-label="Kembali"
-                className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md shadow-soft flex items-center justify-center text-ink hover:bg-white transition-colors"
+                className="h-10 w-10 rounded-full glass-pill flex items-center justify-center text-ink hover:border-sage/40 transition-colors"
               >
-                <ArrowLeft className="h-5 w-5" strokeWidth={2.2} />
+                <ArrowLeft className="h-4.5 w-4.5" strokeWidth={2.2} />
               </button>
 
               <div className="flex items-center gap-2">
                 <motion.button
                   type="button"
-                  whileTap={{ scale: 0.76 }}
+                  whileTap={{ scale: 0.84 }}
                   onClick={() => {
                     const added = toggleFavorite(product.id);
                     addToast({
@@ -237,11 +239,11 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                     });
                   }}
                   aria-label={isFav ? "Hapus favorit" : "Simpan favorit"}
-                  className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md shadow-soft flex items-center justify-center text-ink hover:bg-white transition-colors"
+                  className="h-10 w-10 rounded-full glass-pill flex items-center justify-center text-ink hover:border-sage/40 transition-colors"
                 >
                   <Heart
                     className={cn(
-                      "h-5 w-5 transition-colors",
+                      "h-4.5 w-4.5 transition-colors",
                       isFav ? "fill-danger text-danger" : "text-ink"
                     )}
                   />
@@ -250,28 +252,25 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                   type="button"
                   onClick={handleShare}
                   aria-label="Bagikan menu"
-                  className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md shadow-soft flex items-center justify-center text-ink hover:bg-white transition-colors"
+                  className="h-10 w-10 rounded-full glass-pill flex items-center justify-center text-ink hover:border-sage/40 transition-colors"
                 >
-                  <Share2 className="h-4.5 w-4.5" strokeWidth={2} />
+                  <Share2 className="h-4 w-4" strokeWidth={2} />
                 </button>
               </div>
             </div>
 
             {/* Scrollable Body */}
             <div className="overflow-y-auto flex-1 overscroll-contain">
-              {/* Brand-Tinted Hero Photo Backdrop (Brewly + Cuppio inspired) */}
+              {/* Neutral Stone Studio Stage (Ref 3) */}
               <div
                 style={{ backgroundColor: theme.tintBg }}
-                className="relative h-[268px] sm:h-[288px] w-full flex items-center justify-center pt-6 pb-8 px-6"
+                className="relative h-[248px] sm:h-[268px] w-full flex items-center justify-center pt-6 pb-10 px-6"
               >
-                {/* Soft decorative ring */}
-                <div className="absolute h-52 w-52 rounded-full bg-white/45 blur-xl" />
-
                 <motion.div
-                  initial={{ scale: 0.88, opacity: 0, y: 14 }}
-                  animate={{ scale: 1, opacity: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                  className="relative h-52 w-52 sm:h-56 sm:w-56 rounded-[34px] overflow-hidden border-[5px] border-white/90 shadow-float bg-white"
+                  initial={{ scale: 0.92, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative h-48 w-48 sm:h-52 sm:w-52 rounded-[26px] overflow-hidden"
                 >
                   <LazyImage
                     src={product.image}
@@ -280,53 +279,53 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                     priority
                     className={
                       isCutoutImage(product.image)
-                        ? "object-contain p-4 drop-shadow-[0_14px_20px_rgba(20,22,21,0.18)]"
-                        : "object-cover"
+                        ? "object-contain p-3 drop-shadow-[0_16px_22px_rgba(13,15,13,0.22)]"
+                        : "object-cover rounded-[24px] shadow-float"
                     }
                   />
                 </motion.div>
 
-                {/* Vertical floating badge stack on left */}
-                <div className="absolute left-5 bottom-12 flex flex-col gap-1.5">
+                {/* Floating Badges — Golden Ratio 21px Inset */}
+                <div className="absolute left-phi-3 bottom-phi-4 flex items-center gap-phi-1">
                   {discountPct > 0 && (
-                    <span className="rounded-full bg-danger text-white px-2.5 py-1 text-[11px] font-bold shadow-sm">
+                    <span className="rounded-full bg-sage text-canvas px-2.5 py-0.5 font-mono text-[10.5px] font-bold shadow-sm">
                       -{discountPct}%
                     </span>
                   )}
                   {product.isNew && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-obsidian text-gold-light px-2.5 py-1 text-[10.5px] font-bold shadow-sm">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-canvas text-sage px-2.5 py-0.5 font-mono text-[10px] font-semibold shadow-sm">
                       <Sparkles className="h-2.5 w-2.5" />
-                      New
+                      NEW
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Curved Crisp White Panel */}
-              <div className="relative -mt-6 rounded-t-[36px] bg-white px-6 pt-7 pb-6 space-y-6 shadow-[0_-12px_32px_rgba(20,22,21,0.06)]">
-                <div className="mx-auto -mt-4 mb-2 w-10 h-1 rounded-full bg-ink/10 sm:hidden" />
+              {/* Curved Dark Editorial Panel — Golden Ratio Spacing */}
+              <div className="relative -mt-6 rounded-t-[34px] bg-canvas-elevated border-t border-line-strong px-phi-3 pt-phi-3 pb-phi-4 space-y-phi-3">
+                <div className="mx-auto -mt-2 mb-1 w-10 h-1 rounded-full bg-ink/15 sm:hidden" />
 
                 {/* Title + Price Row */}
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-4">
+                <div className="space-y-phi-1">
+                  <div className="flex items-start justify-between gap-phi-2">
                     <div className="min-w-0">
-                      <p
-                        style={{ color: theme.accentHex }}
-                        className="text-[11px] font-bold uppercase tracking-wider"
-                      >
-                        {product.brand} · {product.category}
-                      </p>
-                      <h2 className="mt-0.5 font-serif text-[26px] font-bold leading-tight text-ink">
+                      <div className="flex items-center gap-phi-1">
+                        <BrandLogo brand={product.brand} size="sm" />
+                        <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-tertiary truncate">
+                          {product.category}
+                        </span>
+                      </div>
+                      <h2 className="mt-phi-2 text-[24px] font-bold tracking-[-0.03em] leading-tight text-ink">
                         {product.name}
                       </h2>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <p className="text-[22px] font-extrabold text-ink leading-none tabular-nums">
+                      <p className="font-mono text-[20px] font-bold text-ink leading-none tabular-nums">
                         {formatRupiah(pricing.effectivePrice)}
                       </p>
                       {pricing.hasPromo && (
-                        <p className="mt-1 text-[12px] text-ink-tertiary line-through tabular-nums">
+                        <p className="mt-1 font-mono text-[11.5px] text-ink-tertiary line-through tabular-nums">
                           {formatRupiah(pricing.normalPrice)}
                         </p>
                       )}
@@ -335,12 +334,12 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
 
                   {/* Rating + Savings */}
                   <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2.5 py-0.5 text-[12px] font-bold text-[#7B590F]">
-                      <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-canvas-subtle border border-line px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                      <Star className="h-3 w-3 fill-roast text-roast" />
                       {rating}
                     </span>
                     {pricing.hasPromo && (
-                      <span className="rounded-full bg-success-soft text-success px-2.5 py-0.5 text-[11.5px] font-semibold">
+                      <span className="rounded-full bg-sage/15 text-sage px-2.5 py-0.5 font-mono text-[11px] font-semibold">
                         Hemat {formatRupiah(totalUnitSavings)}
                       </span>
                     )}
@@ -361,17 +360,17 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                   )}
                 </div>
 
-                {/* Size Selector (Brewly/Cuppio Pill Cards with ml) */}
+                {/* Size Selector */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <p className="text-[13.5px] font-bold text-ink">
+                    <p className="text-[13px] font-semibold text-ink">
                       Ukuran Cup
                     </p>
-                    <span className="text-[11px] font-semibold text-ink-tertiary">
-                      Wajib dipilih
+                    <span className="font-mono text-[10.5px] text-ink-tertiary uppercase">
+                      Wajib
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {product.availableSizes.map((opt) => {
                       const active = size === opt;
                       const isFood = product.category === "Food";
@@ -381,21 +380,23 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                           type="button"
                           onClick={() => setSize(opt)}
                           className={cn(
-                            "rounded-[20px] px-4 py-3 border-2 flex items-center justify-between transition-all",
+                            "rounded-[18px] px-4 py-3 border flex items-center justify-between transition-colors",
                             active
-                              ? "bg-espresso border-espresso text-cream-50 shadow-pill"
-                              : "bg-cream-100 border-transparent text-ink hover:border-espresso/25"
+                              ? "bg-sage border-sage text-canvas"
+                              : "bg-canvas-subtle border-line text-ink hover:border-line-strong"
                           )}
                         >
                           <div className="text-left">
-                            <p className="text-[14px] font-bold leading-tight">
+                            <p className="text-[13.5px] font-bold leading-tight">
                               {opt}
                             </p>
                             {!isFood && (
                               <p
                                 className={cn(
-                                  "text-[11px] mt-0.5",
-                                  active ? "text-white/70" : "text-ink-tertiary"
+                                  "font-mono text-[10.5px] mt-0.5",
+                                  active
+                                    ? "text-canvas/70"
+                                    : "text-ink-tertiary"
                                 )}
                               >
                                 {opt === "Large" ? "473 ml" : "355 ml"}
@@ -404,13 +405,13 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                           </div>
                           <span
                             className={cn(
-                              "text-[11.5px] font-bold tabular-nums",
-                              active ? "text-gold-light" : "text-roast"
+                              "font-mono text-[11px] font-semibold tabular-nums",
+                              active ? "text-canvas" : "text-sage"
                             )}
                           >
                             {opt === "Large" && largeDelta > 0
                               ? `+${formatRupiah(largeDelta)}`
-                              : "Standar"}
+                              : "Std"}
                           </span>
                         </button>
                       );
@@ -421,10 +422,10 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                 {/* Temperature Selector */}
                 {product.hasTemperature && (
                   <div className="space-y-2.5">
-                    <p className="text-[13.5px] font-bold text-ink">
+                    <p className="text-[13px] font-semibold text-ink">
                       Temperatur
                     </p>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
                       {(["Ice", "Hot"] as TemperatureOption[]).map((opt) => {
                         const active = temperature === opt;
                         const Icon = opt === "Ice" ? Snowflake : Flame;
@@ -434,10 +435,10 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                             type="button"
                             onClick={() => setTemperature(opt)}
                             className={cn(
-                              "h-12 rounded-full border-2 flex items-center justify-center gap-2 text-[14px] font-semibold transition-all",
+                              "h-11 rounded-full border flex items-center justify-center gap-2 text-[13.5px] font-semibold transition-colors",
                               active
-                                ? "bg-obsidian border-obsidian text-cream-50 shadow-soft"
-                                : "bg-cream-100 border-transparent text-ink-secondary hover:text-ink"
+                                ? "bg-ink border-ink text-canvas"
+                                : "bg-canvas-subtle border-line text-ink-secondary hover:text-ink"
                             )}
                           >
                             <Icon className="h-4 w-4" />
@@ -449,18 +450,18 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                   </div>
                 )}
 
-                {/* Ice Level (Only when Ice) */}
+                {/* Ice Level */}
                 <AnimatePresence initial={false}>
                   {showIceSection && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
+                      transition={{ duration: 0.18 }}
                       className="overflow-hidden"
                     >
                       <div className="space-y-2.5">
-                        <p className="text-[13.5px] font-bold text-ink">
+                        <p className="text-[13px] font-semibold text-ink">
                           Level Es
                         </p>
                         <div className="grid grid-cols-3 gap-2">
@@ -472,10 +473,10 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                                 type="button"
                                 onClick={() => setIceLevel(opt)}
                                 className={cn(
-                                  "h-11 rounded-full border text-[13px] font-semibold transition-all",
+                                  "h-10 rounded-full border text-[12.5px] font-semibold transition-colors",
                                   active
-                                    ? "bg-espresso border-espresso text-cream-50 shadow-sm"
-                                    : "bg-cream-100 border-transparent text-ink-secondary hover:text-ink"
+                                    ? "bg-sage border-sage text-canvas"
+                                    : "bg-canvas-subtle border-line text-ink-secondary hover:text-ink"
                                 )}
                               >
                                 {opt}
@@ -488,28 +489,38 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                   )}
                 </AnimatePresence>
 
-                {/* Sugar Level with Animated Sweetness Bar */}
+                {/* Sugar Level with Ref 2 Segmented Level Bar */}
                 {showSugarSection && (
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <p className="text-[13.5px] font-bold text-ink">
+                      <p className="text-[13px] font-semibold text-ink">
                         Level Gula
                       </p>
-                      <span className="text-[11.5px] font-semibold text-roast">
+                      <span className="font-mono text-[11px] font-semibold text-sage">
                         {sugarLevel}
                       </span>
                     </div>
 
-                    {/* Visual sweetness bar */}
-                    <div className="h-1.5 w-full rounded-full bg-cream-200 overflow-hidden">
-                      <motion.div
-                        animate={{ width: `${SUGAR_FILL[sugarLevel]}%` }}
-                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                        className="h-full rounded-full bg-gradient-to-r from-espresso via-gold to-roast"
-                      />
+                    {/* 5-segment horizontal bar (Ref 2 Colombia Tolima Level bar) */}
+                    <div
+                      aria-hidden="true"
+                      className="grid grid-cols-5 gap-1.5"
+                    >
+                      {Array.from({ length: 5 }).map((_, i) => {
+                        const filled = i < SUGAR_SEGMENTS[sugarLevel];
+                        return (
+                          <span
+                            key={i}
+                            className={cn(
+                              "h-1.5 rounded-full transition-colors duration-200",
+                              filled ? "bg-sage" : "bg-ink/12"
+                            )}
+                          />
+                        );
+                      })}
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
                       {SUGAR_LEVEL_OPTIONS.map((opt) => {
                         const active = sugarLevel === opt;
                         return (
@@ -518,10 +529,10 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                             type="button"
                             onClick={() => setSugarLevel(opt)}
                             className={cn(
-                              "h-10 rounded-full border px-2 text-[12px] font-semibold transition-all whitespace-nowrap",
+                              "h-9 rounded-full border px-2 text-[12px] font-semibold transition-colors whitespace-nowrap",
                               active
-                                ? "bg-roast border-roast text-white shadow-sm"
-                                : "bg-cream-100 border-transparent text-ink-secondary hover:text-ink"
+                                ? "bg-sage border-sage text-canvas"
+                                : "bg-canvas-subtle border-line text-ink-secondary hover:text-ink"
                             )}
                           >
                             {opt}
@@ -534,45 +545,43 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
               </div>
             </div>
 
-            {/* Bottom Action Bar (Brewly inspired) */}
-            <div className="bg-white border-t border-ink/[0.06] px-5 py-4 safe-bottom flex items-center gap-3">
+            {/* Bottom Action Bar — Golden Ratio 21px Breathing Room */}
+            <div className="bg-canvas-elevated border-t border-line px-phi-3 py-phi-3 safe-bottom flex items-center gap-phi-2">
               {/* Qty Stepper */}
-              <div className="h-13 rounded-full bg-cream-200 p-1 flex items-center gap-2 shrink-0">
+              <div className="h-12 rounded-full bg-canvas-subtle border border-line p-1 flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Kurangi jumlah"
                   disabled={qty <= 1}
-                  className="h-10 w-10 rounded-full bg-white text-ink shadow-sm flex items-center justify-center disabled:opacity-40 hover:bg-cream-50 transition-colors"
+                  className="h-9 w-9 rounded-full bg-canvas-elevated text-ink flex items-center justify-center disabled:opacity-35 hover:bg-canvas-hover transition-colors"
                 >
-                  <Minus className="h-4 w-4" strokeWidth={2.4} />
+                  <Minus className="h-3.5 w-3.5" strokeWidth={2.4} />
                 </button>
-                <span className="w-6 text-center text-[16px] font-extrabold text-ink tabular-nums">
+                <span className="w-6 text-center font-mono text-[14px] font-bold text-ink tabular-nums">
                   {qty}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(99, q + 1))}
                   aria-label="Tambah jumlah"
-                  className="h-10 w-10 rounded-full bg-white text-ink shadow-sm flex items-center justify-center hover:bg-cream-50 transition-colors"
+                  className="h-9 w-9 rounded-full bg-canvas-elevated text-ink flex items-center justify-center hover:bg-canvas-hover transition-colors"
                 >
-                  <Plus className="h-4 w-4" strokeWidth={2.4} />
+                  <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
                 </button>
               </div>
 
-              {/* Add to Order Button */}
+              {/* Sage Cream Add CTA */}
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={handleAdd}
-                className="flex-1 h-12 rounded-full bg-espresso text-cream-50 font-semibold text-[14px] px-5 shadow-pill hover:bg-espresso-light transition-colors flex items-center justify-between gap-2"
+                className="flex-1 h-12 rounded-full bg-sage text-canvas font-semibold text-[13.5px] px-5 shadow-pill hover:bg-sage-hover transition-colors flex items-center justify-between gap-2"
               >
-                <span className="inline-flex items-center gap-2 truncate">
-                  <ShoppingBag className="h-4 w-4 text-gold-light shrink-0" />
-                  <span className="truncate">Tambah Order</span>
-                </span>
-                <span className="font-bold tabular-nums shrink-0 text-gold-light">
+                <span className="truncate">Tambah Order</span>
+                <span className="inline-flex items-center gap-1 font-mono font-bold tabular-nums shrink-0">
                   {formatRupiah(pricing.effectivePrice * qty)}
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
                 </span>
               </motion.button>
             </div>

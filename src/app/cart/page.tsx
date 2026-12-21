@@ -189,19 +189,19 @@ export default function CartPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-cream">
-      {/* Crisp Ivory Top Header */}
-      <header className="sticky top-0 z-40 glass-light border-b border-ink/[0.05] safe-top">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div className="min-h-[100dvh] flex flex-col bg-canvas">
+      {/* Frosted Dark Header — Golden Ratio Padding */}
+      <header className="sticky top-0 z-40 glass-header safe-top">
+        <div className="mx-auto max-w-5xl px-phi-3 sm:px-phi-4 py-phi-2 flex items-center justify-between gap-phi-2">
           <Link
             href="/"
             aria-label="Kembali ke menu"
-            className="h-10 w-10 rounded-full bg-white border border-ink/[0.08] shadow-sm flex items-center justify-center text-ink hover:border-espresso/35 transition-colors"
+            className="h-10 w-10 rounded-full bg-canvas-elevated border border-line flex items-center justify-center text-ink hover:border-sage/40 transition-colors"
           >
-            <ArrowLeft className="h-5 w-5" strokeWidth={2.2} />
+            <ArrowLeft className="h-4.5 w-4.5" strokeWidth={2.2} />
           </Link>
 
-          <h1 className="font-serif text-[21px] font-bold text-ink">
+          <h1 className="text-[19px] font-bold tracking-[-0.02em] text-ink">
             Keranjang Order
           </h1>
 
@@ -213,9 +213,9 @@ export default function CartPage() {
                 addToast({ title: "Keranjang dikosongkan", variant: "info" });
               }}
               aria-label="Kosongkan keranjang"
-              className="h-10 w-10 rounded-full bg-white border border-ink/[0.08] shadow-sm flex items-center justify-center text-ink-secondary hover:text-danger transition-colors"
+              className="h-10 w-10 rounded-full bg-canvas-elevated border border-line flex items-center justify-center text-ink-secondary hover:text-danger transition-colors"
             >
-              <Trash2 className="h-4.5 w-4.5" />
+              <Trash2 className="h-4 w-4" />
             </button>
           ) : (
             <div className="h-10 w-10" />
@@ -223,21 +223,21 @@ export default function CartPage() {
         </div>
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 pt-5 pb-14 safe-bottom">
+      <main className="flex-1 mx-auto w-full max-w-5xl px-phi-3 sm:px-phi-4 pt-phi-3 pb-phi-5 safe-bottom">
         {!mounted ? (
-          <div className="rounded-[28px] bg-white border border-ink/[0.06] p-10 text-center text-ink-secondary text-sm shadow-soft">
+          <div className="rounded-[26px] bg-canvas-elevated border border-line p-10 text-center text-ink-secondary text-sm">
             Memuat pesanan...
           </div>
         ) : items.length === 0 ? (
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[32px] bg-white border border-ink/[0.06] px-6 py-16 text-center flex flex-col items-center shadow-card"
+            className="rounded-[28px] bg-canvas-elevated border border-line px-6 py-16 text-center flex flex-col items-center"
           >
-            <div className="h-16 w-16 rounded-full bg-cream-200 flex items-center justify-center mb-5">
-              <ShoppingBag className="h-8 w-8 text-espresso" strokeWidth={1.8} />
+            <div className="h-16 w-16 rounded-full bg-canvas-subtle border border-line flex items-center justify-center mb-5">
+              <ShoppingBag className="h-7 w-7 text-sage" strokeWidth={1.8} />
             </div>
-            <h2 className="font-serif text-[26px] font-bold text-ink">
+            <h2 className="text-[24px] font-bold tracking-[-0.03em] text-ink">
               Keranjang masih kosong
             </h2>
             <p className="mt-2 text-[14px] text-ink-secondary max-w-sm leading-relaxed">
@@ -257,7 +257,7 @@ export default function CartPage() {
             noValidate
             className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
           >
-            {/* LEFT: Clean Ivory Form Card */}
+            {/* LEFT: Clean Dark Editorial Form Card */}
             <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
               {cartBrandNotices.length > 0 && (
                 <div className="space-y-2.5">
@@ -271,9 +271,9 @@ export default function CartPage() {
                 </div>
               )}
 
-              <section className="rounded-[28px] bg-white border border-ink/[0.06] p-5 sm:p-6 shadow-card space-y-5">
-                <div className="flex items-center gap-2.5 pb-3 border-b border-ink/[0.06]">
-                  <span className="h-9 w-9 rounded-full bg-espresso-soft text-espresso flex items-center justify-center">
+              <section className="rounded-[26px] bg-canvas-elevated border border-line p-5 sm:p-6 space-y-5">
+                <div className="flex items-center gap-3 pb-3.5 border-b border-line">
+                  <span className="h-9 w-9 rounded-full bg-sage/12 border border-sage/25 text-sage flex items-center justify-center">
                     <Store className="h-4.5 w-4.5" />
                   </span>
                   <div>
@@ -365,8 +365,8 @@ export default function CartPage() {
                           className={cn(
                             "rounded-full px-3 py-1 text-[11px] font-semibold border transition-colors",
                             active
-                              ? "bg-espresso border-espresso text-cream-50"
-                              : "bg-cream-100 border-ink/[0.06] text-ink-secondary hover:text-ink"
+                              ? "bg-sage border-sage text-canvas"
+                              : "bg-canvas-subtle border-line text-ink-secondary hover:text-ink"
                           )}
                         >
                           {outlet}
@@ -403,16 +403,16 @@ export default function CartPage() {
                 {/* Delivery & Tas */}
                 <div className="pt-1 space-y-2.5">
                   <p className="text-[13px] font-semibold text-ink inline-flex items-center gap-1.5">
-                    <Truck className="h-4 w-4 text-espresso" />
+                    <Truck className="h-4 w-4 text-sage" />
                     Opsi Pengantaran
                   </p>
 
                   <label
                     className={cn(
-                      "flex items-center justify-between gap-3 rounded-[18px] border-2 p-3.5 cursor-pointer transition-all",
+                      "flex items-center justify-between gap-3 rounded-[18px] border p-3.5 cursor-pointer transition-colors",
                       isDelivery
-                        ? "bg-espresso-soft border-espresso"
-                        : "bg-cream-100 border-transparent hover:border-espresso/25"
+                        ? "bg-sage/12 border-sage/45"
+                        : "bg-canvas-subtle border-line hover:border-line-strong"
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -425,8 +425,8 @@ export default function CartPage() {
                         className={cn(
                           "h-5 w-5 rounded-[6px] border flex items-center justify-center shrink-0 transition-colors",
                           isDelivery
-                            ? "bg-espresso border-espresso text-white"
-                            : "bg-white border-ink/25"
+                            ? "bg-sage border-sage text-canvas"
+                            : "bg-canvas-elevated border-line-strong"
                         )}
                       >
                         {isDelivery && (
@@ -434,7 +434,7 @@ export default function CartPage() {
                         )}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-bold text-ink">
+                        <p className="text-[13.5px] font-semibold text-ink">
                           Delivery
                         </p>
                         <p className="text-[11.5px] text-ink-secondary">
@@ -442,19 +442,19 @@ export default function CartPage() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-[13px] font-bold text-espresso shrink-0 tabular-nums">
+                    <span className="font-mono text-[12.5px] font-bold text-sage shrink-0 tabular-nums">
                       +{formatRupiah(DELIVERY_FEE)}
                     </span>
                   </label>
 
                   <label
                     className={cn(
-                      "flex items-center justify-between gap-3 rounded-[18px] border-2 p-3.5 transition-all",
+                      "flex items-center justify-between gap-3 rounded-[18px] border p-3.5 transition-colors",
                       !isDelivery
-                        ? "opacity-45 cursor-not-allowed bg-cream-100/70 border-transparent"
+                        ? "opacity-45 cursor-not-allowed bg-canvas-subtle/60 border-line"
                         : includeBag
-                          ? "cursor-pointer bg-roast-soft border-roast"
-                          : "cursor-pointer bg-cream-100 border-transparent hover:border-roast/30"
+                          ? "cursor-pointer bg-roast/12 border-roast/45"
+                          : "cursor-pointer bg-canvas-subtle border-line hover:border-line-strong"
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -468,8 +468,8 @@ export default function CartPage() {
                         className={cn(
                           "h-5 w-5 rounded-[6px] border flex items-center justify-center shrink-0 transition-colors",
                           isDelivery && includeBag
-                            ? "bg-roast border-roast text-white"
-                            : "bg-white border-ink/25"
+                            ? "bg-roast border-roast text-canvas"
+                            : "bg-canvas-elevated border-line-strong"
                         )}
                       >
                         {isDelivery && includeBag && (
@@ -477,7 +477,7 @@ export default function CartPage() {
                         )}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-bold text-ink">
+                        <p className="text-[13.5px] font-semibold text-ink">
                           Tambahan Tas
                         </p>
                         <p className="text-[11.5px] text-ink-secondary">
@@ -487,7 +487,7 @@ export default function CartPage() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-[13px] font-bold text-roast shrink-0 tabular-nums">
+                    <span className="font-mono text-[12.5px] font-bold text-roast shrink-0 tabular-nums">
                       +{formatRupiah(BAG_FEE)}
                     </span>
                   </label>
@@ -495,23 +495,21 @@ export default function CartPage() {
               </section>
             </div>
 
-            {/* RIGHT: Dramatic Curved Obsidian Cart Panel (Inspired by Reference Image 3 Left!) */}
+            {/* RIGHT: Editorial Cart Panel (Inspired by Ref 2 Right) */}
             <div className="lg:col-span-6 order-1 lg:order-2 lg:sticky lg:top-24">
-              <div className="rounded-[34px] bg-obsidian text-cream-50 p-5 sm:p-6 shadow-dock space-y-5">
-                <div className="mx-auto -mt-1 w-10 h-1 rounded-full bg-white/20" />
-
+              <div className="rounded-[28px] bg-canvas-elevated border border-line text-ink p-5 sm:p-6 shadow-float space-y-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.12em] text-gold-light font-bold">
-                      Ringkasan Pesanan
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage font-semibold">
+                      Your Cart
                     </p>
-                    <h2 className="font-serif text-[22px] font-bold leading-tight">
+                    <h2 className="mt-0.5 text-[22px] font-bold tracking-[-0.03em] leading-tight">
                       {pricing.totalItems} Item Dipilih
                     </h2>
                   </div>
                   <Link
                     href="/"
-                    className="rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-1.5 text-[12px] font-semibold text-cream-50 transition-colors"
+                    className="rounded-full bg-canvas-subtle border border-line-strong hover:border-sage/40 px-3.5 py-1.5 text-[12px] font-semibold text-ink transition-colors"
                   >
                     + Tambah
                   </Link>
@@ -531,16 +529,16 @@ export default function CartPage() {
                   </AnimatePresence>
                 </div>
 
-                {/* Crisp White Receipt Card nested inside Dark Panel */}
+                {/* Receipt Summary */}
                 <CheckoutSummary pricing={pricing} />
 
-                {/* Tactile Swipe-to-Checkout Pill Button */}
+                {/* Checkout Actions */}
                 <div className="space-y-3 pt-1">
-                  <div className="rounded-[16px] bg-white/[0.06] border border-white/10 px-3.5 py-2.5 flex items-start gap-2.5">
-                    <ShieldCheck className="h-4.5 w-4.5 text-emerald-300 shrink-0 mt-0.5" />
-                    <p className="text-[11.5px] text-white/75 leading-relaxed">
-                      <span className="font-semibold text-cream-50">
-                        Aman & Transparan:
+                  <div className="rounded-[16px] bg-canvas-subtle border border-line px-3.5 py-2.5 flex items-start gap-2.5">
+                    <ShieldCheck className="h-4.5 w-4.5 text-sage shrink-0 mt-0.5" />
+                    <p className="text-[11.5px] text-ink-secondary leading-relaxed">
+                      <span className="font-semibold text-ink">
+                        Aman &amp; Transparan:
                       </span>{" "}
                       Stok dan total akhir dikonfirmasi dulu di WhatsApp resmi
                       (+62 856-5484-8429) sebelum transfer. Foto struk asli
@@ -550,7 +548,7 @@ export default function CartPage() {
 
                   <SwipeActionButton
                     label="Kirim Order WhatsApp"
-                    variant="white"
+                    variant="sage"
                     isLoading={isSubmitting}
                     icon={<MessageCircle className="h-5 w-5" />}
                     onAction={() => formRef.current?.requestSubmit()}
@@ -559,9 +557,9 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => setShowPreview(true)}
-                    className="w-full h-11 rounded-full bg-white/10 hover:bg-white/15 text-cream-50 text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                    className="w-full h-11 rounded-full bg-canvas-subtle border border-line hover:border-sage/35 text-ink text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Eye className="h-4 w-4 text-gold-light" />
+                    <Eye className="h-4 w-4 text-sage" />
                     <span>Pratinjau Format Pesan</span>
                   </button>
                 </div>
@@ -585,32 +583,32 @@ export default function CartPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowPreview(false)}
-              className="absolute inset-0 bg-obsidian/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/75 backdrop-blur-sm"
             />
             <motion.div
-              initial={{ y: 40, opacity: 0, scale: 0.96 }}
+              initial={{ y: 32, opacity: 0, scale: 0.96 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 40, opacity: 0, scale: 0.96 }}
+              exit={{ y: 32, opacity: 0, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 400, damping: 32 }}
-              className="relative w-full sm:max-w-lg max-h-[85dvh] flex flex-col rounded-t-[30px] sm:rounded-[28px] bg-white shadow-dock overflow-hidden"
+              className="relative w-full sm:max-w-lg max-h-[85dvh] flex flex-col rounded-t-[28px] sm:rounded-[26px] bg-canvas-elevated border border-line-strong shadow-dock overflow-hidden"
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-ink/[0.06]">
-                <h3 className="font-serif text-[20px] font-bold text-ink">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-line">
+                <h3 className="text-[18px] font-bold tracking-[-0.02em] text-ink">
                   Pratinjau WhatsApp
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowPreview(false)}
                   aria-label="Tutup pratinjau"
-                  className="h-9 w-9 rounded-full bg-cream-200 flex items-center justify-center text-ink-secondary hover:text-ink"
+                  className="h-9 w-9 rounded-full bg-canvas-subtle border border-line flex items-center justify-center text-ink-secondary hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <pre className="flex-1 overflow-y-auto p-5 text-[12.5px] leading-relaxed font-mono text-ink whitespace-pre-wrap bg-cream-100">
+              <pre className="flex-1 overflow-y-auto p-5 text-[12.5px] leading-relaxed font-mono text-ink whitespace-pre-wrap bg-canvas">
                 {previewMessage}
               </pre>
-              <div className="p-4 border-t border-ink/[0.06] flex gap-2.5 safe-bottom bg-white">
+              <div className="p-4 border-t border-line flex gap-2.5 safe-bottom bg-canvas-elevated">
                 <Button
                   type="button"
                   variant="secondary"

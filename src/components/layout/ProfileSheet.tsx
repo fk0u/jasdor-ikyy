@@ -7,14 +7,18 @@ import {
   Coffee,
   Download,
   MapPin,
+  Moon,
   ShieldCheck,
   SlidersHorizontal,
+  Sun,
   X,
 } from "lucide-react";
 import { useUIStore } from "@/store/useUIStore";
 import { useCartStore } from "@/store/useCartStore";
 import { usePWAInstall } from "@/hooks/usePWAInstall";
+import { useThemeMode } from "@/components/layout/ThemeToggle";
 import { APP_NAME, APP_TAGLINE } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 export function ProfileSheet() {
   const isOpen = useUIStore((s) => s.isProfileSheetOpen);
@@ -25,6 +29,7 @@ export function ProfileSheet() {
   const setOutletSheetOpen = useUIStore((s) => s.setOutletSheetOpen);
   const lastName = useCartStore((s) => s.lastName);
   const { isInstallable, promptInstall } = usePWAInstall();
+  const { theme, setTheme } = useThemeMode();
 
   return (
     <AnimatePresence>
@@ -40,28 +45,28 @@ export function ProfileSheet() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-obsidian/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ y: "100%", opacity: 0.9 }}
+            initial={{ y: "100%", opacity: 0.92 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0.8 }}
-            transition={{ type: "spring", stiffness: 360, damping: 32 }}
-            className="relative w-full sm:max-w-md rounded-t-[32px] sm:rounded-[28px] bg-cream-50 shadow-dock overflow-hidden"
+            exit={{ y: "100%", opacity: 0.85 }}
+            transition={{ type: "spring", stiffness: 380, damping: 34 }}
+            className="relative w-full sm:max-w-md rounded-t-[30px] sm:rounded-[28px] bg-canvas-elevated border border-line-strong shadow-dock overflow-hidden"
           >
-            <div className="sm:hidden mx-auto mt-3 w-11 h-1 rounded-full bg-ink/15" />
+            <div className="sm:hidden mx-auto mt-3 w-10 h-1 rounded-full bg-ink/15" />
 
-            {/* Dark Editorial Header Card */}
-            <div className="m-4 rounded-[24px] bg-obsidian text-cream-50 p-5 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="h-12 w-12 rounded-full bg-gold text-obsidian flex items-center justify-center shrink-0">
-                  <Coffee className="h-6 w-6" strokeWidth={2} />
+            {/* Profile Header — Golden Ratio Margin */}
+            <div className="m-phi-3 rounded-[21px] bg-canvas-subtle border border-line p-phi-2 flex items-center justify-between gap-phi-2">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="h-11 w-11 rounded-full bg-sage text-canvas flex items-center justify-center shrink-0">
+                  <Coffee className="h-5 w-5" strokeWidth={2.1} />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-serif text-[20px] font-semibold leading-tight truncate">
+                  <p className="text-[17px] font-bold tracking-[-0.02em] text-ink leading-tight truncate">
                     {lastName || APP_NAME}
                   </p>
-                  <p className="text-[12px] text-white/60 truncate">
+                  <p className="font-mono text-[11px] text-ink-secondary truncate mt-0.5">
                     {APP_TAGLINE}
                   </p>
                 </div>
@@ -70,23 +75,57 @@ export function ProfileSheet() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Tutup"
-                className="h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0"
+                className="h-9 w-9 rounded-full bg-canvas-elevated border border-line hover:border-line-strong flex items-center justify-center text-ink-secondary hover:text-ink shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="px-4 pb-6 space-y-2.5 safe-bottom">
+            <div className="px-phi-3 pb-phi-3 space-y-phi-2 safe-bottom">
+              {/* Appearance Switcher (Light / Dark) */}
+              <div className="rounded-[16px] bg-canvas-subtle border border-line p-2 flex items-center justify-between gap-2">
+                <span className="pl-2 text-[12.5px] font-semibold text-ink">
+                  Tampilan
+                </span>
+                <div className="inline-flex items-center gap-1 rounded-full bg-canvas-elevated border border-line p-1">
+                  <button
+                    type="button"
+                    onClick={() => setTheme("light")}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold transition-colors",
+                      theme === "light"
+                        ? "bg-sage text-cream-50"
+                        : "text-ink-secondary hover:text-ink"
+                    )}
+                  >
+                    <Sun className="h-3.5 w-3.5" />
+                    <span>Light</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTheme("dark")}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold transition-colors",
+                      theme === "dark"
+                        ? "bg-sage text-cream-50"
+                        : "text-ink-secondary hover:text-ink"
+                    )}
+                  >
+                    <Moon className="h-3.5 w-3.5" />
+                    <span>Dark</span>
+                  </button>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => {
                   setOpen(false);
                   setOutletSheetOpen(true);
                 }}
-                className="w-full rounded-[18px] bg-white border border-ink/[0.07] p-4 flex items-center justify-between gap-3 hover:border-espresso/30 transition-colors"
+                className="w-full rounded-[16px] bg-canvas-subtle border border-line p-3.5 flex items-center justify-between gap-3 hover:border-sage/35 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="h-9 w-9 rounded-full bg-roast-soft text-roast flex items-center justify-center shrink-0">
+                  <span className="h-9 w-9 rounded-full bg-sage/12 text-sage flex items-center justify-center shrink-0">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div className="text-left min-w-0">
@@ -104,10 +143,10 @@ export function ProfileSheet() {
               <button
                 type="button"
                 onClick={reopenOnboarding}
-                className="w-full rounded-[18px] bg-white border border-ink/[0.07] p-4 flex items-center justify-between gap-3 hover:border-espresso/30 transition-colors"
+                className="w-full rounded-[16px] bg-canvas-subtle border border-line p-3.5 flex items-center justify-between gap-3 hover:border-sage/35 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="h-9 w-9 rounded-full bg-espresso-soft text-espresso flex items-center justify-center shrink-0">
+                  <span className="h-9 w-9 rounded-full bg-roast/15 text-roast flex items-center justify-center shrink-0">
                     <SlidersHorizontal className="h-4 w-4" />
                   </span>
                   <div className="text-left min-w-0">
@@ -115,7 +154,8 @@ export function ProfileSheet() {
                       Ubah Brand Favorit
                     </p>
                     <p className="text-[12px] text-ink-secondary truncate">
-                      Saat ini: {preferredBrand === "All" ? "Semua Brand" : preferredBrand}
+                      Saat ini:{" "}
+                      {preferredBrand === "All" ? "Semua Brand" : preferredBrand}
                     </p>
                   </div>
                 </div>
@@ -126,32 +166,32 @@ export function ProfileSheet() {
                 <button
                   type="button"
                   onClick={promptInstall}
-                  className="w-full rounded-[18px] bg-gold-soft border border-gold/30 p-4 flex items-center justify-between gap-3"
+                  className="w-full rounded-[16px] bg-sage/12 border border-sage/30 p-3.5 flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="h-9 w-9 rounded-full bg-gold text-obsidian flex items-center justify-center shrink-0">
+                    <span className="h-9 w-9 rounded-full bg-sage text-canvas flex items-center justify-center shrink-0">
                       <Download className="h-4 w-4" />
                     </span>
                     <div className="text-left">
-                      <p className="text-[13.5px] font-semibold text-obsidian">
+                      <p className="text-[13.5px] font-semibold text-ink">
                         Install IKYY JASDOR App
                       </p>
-                      <p className="text-[12px] text-[#7B590F]">
+                      <p className="text-[12px] text-sage">
                         Akses cepat dari home screen
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 text-[#7B590F]" />
+                  <ChevronRight className="h-4 w-4 text-sage" />
                 </button>
               )}
 
               <Link
                 href="/admin"
                 onClick={() => setOpen(false)}
-                className="w-full rounded-[18px] bg-white border border-ink/[0.07] p-4 flex items-center justify-between gap-3 hover:border-espresso/30 transition-colors"
+                className="w-full rounded-[16px] bg-canvas-subtle border border-line p-3.5 flex items-center justify-between gap-3 hover:border-sage/35 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className="h-9 w-9 rounded-full bg-cream-200 text-ink flex items-center justify-center shrink-0">
+                  <span className="h-9 w-9 rounded-full bg-canvas-elevated border border-line text-ink-secondary flex items-center justify-center shrink-0">
                     <ShieldCheck className="h-4 w-4" />
                   </span>
                   <div className="text-left">
@@ -159,11 +199,11 @@ export function ProfileSheet() {
                       Admin Dashboard
                     </p>
                     <p className="text-[12px] text-ink-secondary">
-                      Kelola katalog, harga promo & JSON
+                      Kelola katalog, harga promo &amp; JSON
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-ink-tertiary" />
+                <ChevronRight className="h-4 w-4 text-ink-tertiary shrink-0" />
               </Link>
             </div>
           </motion.div>

@@ -68,7 +68,7 @@ export function ToastContainer() {
               exit={{ opacity: 0, y: -16, scale: 0.94 }}
               transition={{ type: "spring", stiffness: 460, damping: 32 }}
               className={cn(
-                "pointer-events-auto relative overflow-hidden w-full glass-dark text-cream-50 rounded-[20px] border px-3.5 py-3 shadow-dock flex items-center gap-3",
+                "pointer-events-auto relative overflow-hidden w-full bg-[#151815]/95 backdrop-blur-xl text-[#F5F4EE] rounded-[20px] border px-3.5 py-3 shadow-dock flex items-center gap-3",
                 cfg.ring
               )}
             >

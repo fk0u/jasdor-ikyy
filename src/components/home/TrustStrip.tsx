@@ -26,7 +26,7 @@ function getWitaStatus(): { isOpen: boolean; label: string; sub: string } {
       : {
           isOpen: false,
           label: "Mode Pre-Order · Buka 09.00",
-          sub: "Order diproses jam buka WITA",
+          sub: "Diproses saat jam buka WITA",
         };
   } catch {
     return {
@@ -41,26 +41,22 @@ const GUARANTEES = [
   {
     icon: ReceiptText,
     title: "Struk Asli Outlet",
-    desc: "Harga resmi kasir tanpa mark-up",
-    tone: "bg-espresso-soft text-espresso",
+    desc: "Harga kasir resmi tanpa mark-up",
   },
   {
     icon: BadgeCheck,
     title: `Jasa Flat ${formatRupiah(SERVICE_FEE)}`,
     desc: "Transparan, tanpa biaya tersembunyi",
-    tone: "bg-gold-soft text-[#7B590F]",
   },
   {
     icon: Clock,
     title: "Estimasi 15–30 Menit",
-    desc: "Diproses langsung setelah konfirmasi",
-    tone: "bg-roast-soft text-roast",
+    desc: "Langsung diproses setelah konfirmasi",
   },
   {
     icon: ShieldCheck,
     title: "Konfirmasi Aman",
     desc: "Cek stok & total dulu di WA resmi",
-    tone: "bg-success-soft text-success",
   },
 ];
 
@@ -81,49 +77,35 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Jaminan dan status layanan"
-      className="rounded-[26px] bg-white border border-ink/[0.06] shadow-card p-4 sm:p-5 space-y-4"
+      className="rounded-[24px] bg-canvas-elevated border border-line p-4 sm:p-5 space-y-4"
     >
-      {/* Live Operational Status Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ink/[0.06]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
         <div className="inline-flex items-center gap-2">
-          <span className="relative flex h-2.5 w-2.5">
-            <span
-              className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping ${
-                status.isOpen ? "bg-success" : "bg-gold"
-              }`}
-            />
-            <span
-              className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                status.isOpen ? "bg-success" : "bg-gold"
-              }`}
-            />
-          </span>
-          <span className="text-[12.5px] font-bold text-ink">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              status.isOpen ? "bg-success" : "bg-roast"
+            }`}
+          />
+          <span className="text-[12.5px] font-semibold text-ink">
             {status.label}
           </span>
         </div>
 
-        <span className="rounded-full bg-cream-100 border border-ink/[0.06] px-3 py-1 text-[11px] font-semibold text-ink-secondary">
-          {status.sub} · Area Samarinda
+        <span className="font-mono rounded-full bg-canvas-subtle border border-line px-3 py-1 text-[10.5px] text-ink-secondary">
+          {status.sub} · Samarinda
         </span>
       </div>
 
-      {/* 4 Concrete Credibility Pillars */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         {GUARANTEES.map((item) => {
           const Icon = item.icon;
           return (
-            <div
-              key={item.title}
-              className="flex items-start gap-2.5 min-w-0"
-            >
-              <span
-                className={`h-9 w-9 rounded-[12px] flex items-center justify-center shrink-0 ${item.tone}`}
-              >
-                <Icon className="h-4.5 w-4.5" strokeWidth={2.1} />
+            <div key={item.title} className="flex items-start gap-2.5 min-w-0">
+              <span className="h-8 w-8 rounded-full bg-sage/12 border border-sage/20 text-sage flex items-center justify-center shrink-0">
+                <Icon className="h-4 w-4" strokeWidth={1.9} />
               </span>
               <div className="min-w-0">
-                <p className="text-[12.5px] font-bold text-ink leading-tight">
+                <p className="text-[12.5px] font-semibold text-ink leading-tight">
                   {item.title}
                 </p>
                 <p className="text-[11px] text-ink-secondary leading-snug mt-0.5">

@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ToastContainer } from "@/components/ui/ToastContainer";
 import { NetworkStatusMonitor } from "@/components/layout/NetworkStatusMonitor";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import { APP_NAME, APP_SUBTAGLINE, APP_TAGLINE } from "@/lib/constants";
 import "./globals.css";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF6F0",
+  themeColor: "#F6F4EE",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -47,17 +47,30 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Synchronous FOUC-prevention script: defaults to Light Mode unless user saved "dark"
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ikyy-theme");var m=t==="dark"?"dark":"light";document.documentElement.classList.toggle("dark",m==="dark");var c=document.querySelector('meta[name="color-scheme"]');if(c)c.setAttribute("content",m);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",m==="dark"?"#0D0F0D":"#F6F4EE");}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${playfair.variable} ${jakarta.variable}`}>
-      <body className="font-sans antialiased bg-cream text-ink selection:bg-espresso/15 selection:text-espresso">
-        <NetworkStatusMonitor />
-        <ToastContainer />
-        {children}
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <meta name="color-scheme" content="light" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="font-sans antialiased bg-canvas text-ink selection:bg-sage/20 selection:text-sage">
+        <MotionProvider>
+          <NetworkStatusMonitor />
+          <ToastContainer />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

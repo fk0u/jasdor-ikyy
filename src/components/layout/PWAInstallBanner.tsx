@@ -25,28 +25,28 @@ export function PWAInstallBanner() {
     <AnimatePresence>
       {canShowBanner && (
         <motion.div
-          initial={{ opacity: 0, y: -12 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.25 }}
-          className="rounded-[22px] bg-espresso text-cream-50 p-3.5 flex items-center justify-between gap-3 shadow-pill"
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22 }}
+          className="rounded-[20px] bg-canvas-elevated border border-sage/25 p-3.5 flex items-center justify-between gap-3 shadow-soft"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-              <Smartphone className="h-5 w-5 text-gold-light" />
+            <div className="h-10 w-10 rounded-full bg-sage/15 text-sage flex items-center justify-center shrink-0">
+              <Smartphone className="h-4.5 w-4.5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[13px] font-semibold truncate">
+              <p className="text-[13px] font-semibold text-ink truncate">
                 Install IKYY JASDOR
               </p>
-              <p className="text-[11px] text-white/70 truncate">
-                Lebih cepat & terasa seperti aplikasi native
+              <p className="text-[11px] text-ink-secondary truncate">
+                Akses lebih cepat dari layar utama
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <Button size="sm" variant="gold" onClick={handleInstall}>
+            <Button size="sm" variant="primary" onClick={handleInstall}>
               <Download className="h-3.5 w-3.5" />
               <span>Install</span>
             </Button>
@@ -54,7 +54,7 @@ export function PWAInstallBanner() {
               type="button"
               onClick={dismiss}
               aria-label="Tutup banner install"
-              className="p-1.5 rounded-full text-white/60 hover:text-white transition-colors"
+              className="p-1.5 rounded-full text-ink-tertiary hover:text-ink transition-colors"
             >
               <X className="h-4 w-4" />
             </button>

@@ -12,6 +12,7 @@ import {
   isCutoutImage,
 } from "@/lib/constants";
 import { LazyImage } from "@/components/ui/LazyImage";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
 import { cn } from "@/lib/utils";
@@ -24,7 +25,6 @@ interface ProductCardProps {
 
 function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
   const mounted = useMounted();
-  // Narrow boolean selector: prevents unrelated cards from re-rendering when another item is favorited
   const isFavRaw = useUIStore((s) => s.favoriteIds.includes(product.id));
   const toggleFavorite = useUIStore((s) => s.toggleFavorite);
   const addToast = useUIStore((s) => s.addToast);
@@ -44,7 +44,6 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
     ? calcDiscountPercent(product.basePrice, product.promoPrice)
     : 0;
 
-  const isAltBtn = index % 2 === 1;
   const cutout = isCutoutImage(product.image);
 
   const handleOpen = useCallback(() => onOpen(product), [onOpen, product]);
@@ -64,14 +63,14 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.28,
-        delay: Math.min(index * 0.025, 0.18),
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.22,
+        delay: Math.min(index * 0.02, 0.14),
+        ease: [0.16, 1, 0.3, 1],
       }}
-      whileTap={{ scale: 0.985 }}
+      whileTap={{ scale: 0.975 }}
       onClick={handleOpen}
       role="button"
       tabIndex={0}
@@ -83,14 +82,14 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
       }}
       style={{
         contentVisibility: "auto",
-        containIntrinsicSize: "auto 290px",
+        containIntrinsicSize: "auto 296px",
       }}
-      className="group relative flex flex-col rounded-[24px] bg-white border border-ink/[0.06] p-2.5 sm:p-3 cursor-pointer shadow-card hover:-translate-y-0.5 transition-transform duration-200 focus-visible:outline-espresso"
+      className="group card-lift flex flex-col rounded-[21px] bg-canvas-elevated border border-line hover:border-sage/35 p-phi-2 cursor-pointer focus-visible:outline-sage"
     >
-      {/* Tinted Photo Frame */}
+      {/* Crisp Neutral Stone Studio Stage (Ref 3) */}
       <div
         style={{ backgroundColor: theme.tintBg }}
-        className="relative aspect-square w-full overflow-hidden rounded-[18px]"
+        className="relative aspect-square w-full overflow-hidden rounded-[13px]"
       >
         <LazyImage
           src={product.image}
@@ -98,25 +97,25 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
           fallbackSrc={FALLBACK_COFFEE_IMAGE}
           priority={index < 4}
           className={cn(
-            "transition-transform duration-500 ease-out group-hover:scale-105",
+            "transition-transform duration-300 ease-out group-hover:scale-105",
             cutout
-              ? "object-contain p-2.5 drop-shadow-[0_10px_14px_rgba(20,22,21,0.16)]"
+              ? "object-contain p-phi-2 drop-shadow-[0_10px_14px_rgba(13,15,13,0.18)]"
               : "object-cover"
           )}
         />
 
-        {/* Top Row: Badges + Favorite Heart */}
-        <div className="absolute top-2 inset-x-2 flex items-start justify-between gap-1">
+        {/* Top Row: Badges + Favorite (Golden Ratio 13px inset) */}
+        <div className="absolute top-phi-2 inset-x-phi-2 flex items-start justify-between gap-phi-1">
           <div className="flex flex-col items-start gap-1">
             {discountPct > 0 && (
-              <span className="rounded-full bg-danger text-white px-2 py-0.5 text-[10px] font-bold shadow-sm">
+              <span className="rounded-full bg-sage text-canvas px-2 py-0.5 font-mono text-[10px] font-bold shadow-sm">
                 -{discountPct}%
               </span>
             )}
             {product.isNew && (
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-obsidian text-gold-light px-2 py-0.5 text-[10px] font-bold shadow-sm">
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-canvas/90 text-sage px-2 py-0.5 font-mono text-[9.5px] font-semibold">
                 <Sparkles className="h-2.5 w-2.5" />
-                New
+                NEW
               </span>
             )}
           </div>
@@ -125,47 +124,42 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
             type="button"
             onClick={handleToggleFav}
             aria-label={isFav ? "Hapus dari favorit" : "Simpan ke favorit"}
-            className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm flex items-center justify-center hover:bg-white active:scale-75 transition-all"
+            className="h-8 w-8 rounded-full bg-canvas/75 backdrop-blur-md flex items-center justify-center hover:bg-canvas active:scale-90 transition-all"
           >
             <Heart
               className={cn(
-                "h-4 w-4 transition-colors",
-                isFav ? "fill-danger text-danger" : "text-ink-secondary"
+                "h-3.5 w-3.5 transition-colors",
+                isFav ? "fill-danger text-danger" : "text-ink"
               )}
             />
           </button>
         </div>
 
-        {/* Bottom-left rating chip */}
-        <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-md px-2 py-0.5 text-[10.5px] font-bold text-ink shadow-sm">
-          <Star className="h-2.5 w-2.5 fill-gold text-gold" />
+        {/* Bottom-left minimal rating (Golden Ratio 13px inset) */}
+        <span className="absolute bottom-phi-2 left-phi-2 inline-flex items-center gap-1 rounded-full bg-canvas/80 backdrop-blur-md px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
+          <Star className="h-2.5 w-2.5 fill-roast text-roast" />
           {rating}
         </span>
       </div>
 
-      {/* Info */}
-      <div className="flex flex-1 flex-col pt-3 px-1">
-        <p
-          style={{ color: theme.accentHex }}
-          className="text-[10.5px] font-bold tracking-wide truncate uppercase"
-        >
-          {product.brand}
-        </p>
-        <h3 className="mt-0.5 text-[14.5px] sm:text-[15.5px] font-bold text-ink leading-snug line-clamp-2 min-h-[2.4em]">
+      {/* Info — Golden Ratio Rhythm */}
+      <div className="flex flex-1 flex-col pt-phi-2 px-1 pb-1">
+        <BrandLogo brand={product.brand} size="xs" className="self-start" />
+        <h3 className="mt-phi-1 text-[14px] sm:text-[15px] font-bold tracking-[-0.015em] text-ink leading-snug line-clamp-2 min-h-[2.4em]">
           {product.name}
         </h3>
         <p className="mt-0.5 text-[11px] text-ink-tertiary truncate">
           {product.category}
         </p>
 
-        <div className="mt-auto pt-3 flex items-end justify-between gap-2">
+        <div className="mt-auto pt-phi-2 flex items-end justify-between gap-phi-1">
           <div className="min-w-0">
             {hasPromo && (
-              <p className="text-[11px] text-ink-tertiary line-through leading-none mb-0.5 tabular-nums">
+              <p className="font-mono text-[10.5px] text-ink-tertiary line-through leading-none mb-0.5 tabular-nums">
                 {formatRupiah(product.basePrice)}
               </p>
             )}
-            <p className="text-[15.5px] sm:text-[16.5px] font-extrabold text-ink leading-none tabular-nums">
+            <p className="font-mono text-[14.5px] sm:text-[15.5px] font-bold text-ink leading-none tabular-nums">
               {formatRupiah(sellPrice)}
             </p>
           </div>
@@ -177,14 +171,9 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
               handleOpen();
             }}
             aria-label={`Tambah ${product.name}`}
-            className={cn(
-              "h-9 w-9 sm:h-10 sm:w-10 rounded-full text-white flex items-center justify-center shrink-0 shadow-sm active:scale-90 transition-all",
-              isAltBtn
-                ? "bg-roast hover:bg-roast-light"
-                : "bg-espresso hover:bg-espresso-light"
-            )}
+            className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-ink text-canvas hover:bg-sage flex items-center justify-center shrink-0 active:scale-90 transition-all"
           >
-            <Plus className="h-4.5 w-4.5" strokeWidth={2.5} />
+            <Plus className="h-4 w-4" strokeWidth={2.5} />
           </button>
         </div>
       </div>

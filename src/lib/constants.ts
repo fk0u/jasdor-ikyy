@@ -26,9 +26,10 @@ export const DEFAULT_LARGE_PRICE_DELTA = 5000;
 export interface BrandTheme {
   name: BrandName;
   shortName: string;
+  logo: string;
   tagline: string;
   accentHex: string;
-  tintBg: string; // Soft pastel hero backdrop (inspired by Cuppio + Brewly)
+  tintBg: string; // Soft neutral stone hero backdrop
   tintBorder: string;
   tintBadgeBg: string;
   tintBadgeText: string;
@@ -40,48 +41,52 @@ export const BRANDS: BrandTheme[] = [
   {
     name: "Fore",
     shortName: "Fore",
+    logo: "/brands/fore-seeklogo.png",
     tagline: "Arabica modern & signature latte lembut",
-    accentHex: "#1B3B2E",
-    tintBg: "#E3EFE8",
-    tintBorder: "#C6DDD0",
-    tintBadgeBg: "#1B3B2E",
-    tintBadgeText: "#FAF6F0",
+    accentHex: "#B5D6B2",
+    tintBg: "#EFECE4",
+    tintBorder: "rgba(217, 225, 194, 0.22)",
+    tintBadgeBg: "#1B2E22",
+    tintBadgeText: "#D9E1C2",
     signature: "Bumi Latte · Aren Latte",
     rating: "4.9",
   },
   {
     name: "Kopi Kenangan",
     shortName: "Kenangan",
+    logo: "/brands/Kopi_Kenangan.svg",
     tagline: "Kopi susu gula aren ikonik favorit harian",
-    accentHex: "#8B4B24",
-    tintBg: "#F9E7D6",
-    tintBorder: "#EDD0B5",
-    tintBadgeBg: "#8B4B24",
-    tintBadgeText: "#FFFDF9",
+    accentHex: "#E8B67D",
+    tintBg: "#F3EDE4",
+    tintBorder: "rgba(232, 182, 125, 0.24)",
+    tintBadgeBg: "#2E2117",
+    tintBadgeText: "#F2CFA3",
     signature: "Kenangan Mantan · Thai Tea",
     rating: "4.8",
   },
   {
     name: "Janji Jiwa",
     shortName: "Janji Jiwa",
+    logo: "/brands/Janji_Jiwa_Logo.svg",
     tagline: "Classic kopi & toast hangat dari hati",
-    accentHex: "#214A78",
-    tintBg: "#E5EFF9",
-    tintBorder: "#C8DCF1",
-    tintBadgeBg: "#1E3A5F",
-    tintBadgeText: "#FAF6F0",
+    accentHex: "#9BC4EC",
+    tintBg: "#ECEFF2",
+    tintBorder: "rgba(155, 196, 236, 0.22)",
+    tintBadgeBg: "#192533",
+    tintBadgeText: "#B9D8F7",
     signature: "Es Kopi Susu · Jiwa Toast",
     rating: "4.8",
   },
   {
     name: "Tomoro Coffee",
     shortName: "Tomoro",
+    logo: "/brands/tomoro-coffee-seeklogo.svg",
     tagline: "100% Arabica panggang segar & frappe creamy",
-    accentHex: "#A86416",
-    tintBg: "#FBF0D4",
-    tintBorder: "#EEDBA7",
-    tintBadgeBg: "#8E5210",
-    tintBadgeText: "#FFFDF9",
+    accentHex: "#F0C571",
+    tintBg: "#F4EFE4",
+    tintBorder: "rgba(240, 197, 113, 0.24)",
+    tintBadgeBg: "#2D2516",
+    tintBadgeText: "#F5D99B",
     signature: "Tomoro Aren · Manuka Oat",
     rating: "4.9",
   },

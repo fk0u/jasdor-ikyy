@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Coffee, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Star } from "lucide-react";
 import {
   APP_NAME,
   APP_SUBTAGLINE,
   APP_TAGLINE,
   BRANDS,
 } from "@/lib/constants";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
-import { SwipeActionButton } from "@/components/ui/SwipeActionButton";
 import type { BrandName } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -39,130 +39,136 @@ export function BrandOnboarding() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] overflow-y-auto bg-cream"
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-[100] overflow-y-auto bg-canvas text-ink"
         >
           <AnimatePresence mode="wait">
             {step === 0 ? (
-              /* STEP 1: Full-Bleed Editorial Hero (Inspired by Brewly + Image 1) */
+              /* STEP 1: Moody Editorial Roastery Welcome (Inspired by Ref 2 Center) */
               <motion.div
                 key="hero-step"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0, x: -30 }}
-                transition={{ duration: 0.32 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.24 }}
                 className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden"
               >
-                {/* Full-bleed atmospheric coffee image on bottom/right */}
+                {/* Moody Specialty Coffee Photography + Diagonal Blinds Shadow */}
                 <div className="pointer-events-none absolute inset-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=1200&q=85"
-                    alt="Iced latte premium"
-                    className="h-full w-full object-cover object-center"
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85"
+                    alt="Specialty coffee preparation"
+                    className="h-full w-full object-cover object-center opacity-45 scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-cream via-cream/90 via-35% to-cream/15" />
-                  <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-cream via-cream/85 to-transparent" />
+                  <div className="absolute inset-0 roastery-shadows opacity-55" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-canvas/80 via-canvas/45 to-canvas" />
                 </div>
 
-                {/* Top Bar */}
-                <div className="relative z-10 mx-auto w-full max-w-lg px-6 pt-8 safe-top flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-10 w-10 rounded-full bg-espresso text-gold-light flex items-center justify-center shadow-sm">
-                      <Coffee className="h-5 w-5" strokeWidth={2} />
-                    </span>
-                    <div>
-                      <p className="font-serif text-[18px] font-bold text-ink leading-none">
-                        {APP_NAME}
-                      </p>
-                      <p className="text-[10.5px] uppercase tracking-[0.12em] text-roast font-semibold mt-0.5">
-                        {APP_TAGLINE}
-                      </p>
-                    </div>
+                {/* Top Minimal Bar — Golden Ratio Breathing Room */}
+                <div className="relative z-10 mx-auto w-full max-w-lg px-phi-3 pt-phi-4 safe-top flex items-center justify-between">
+                  <div>
+                    <p className="text-[14px] font-bold tracking-[-0.02em] text-ink">
+                      {APP_NAME}
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sage/80 mt-0.5">
+                      {APP_TAGLINE}
+                    </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleSelect("All")}
-                    className="rounded-full bg-white/80 backdrop-blur-md border border-ink/[0.08] px-4 py-1.5 text-[12.5px] font-semibold text-ink-secondary hover:text-ink transition-colors"
+                    className="rounded-full glass-pill px-4 py-1.5 text-[12px] font-medium text-ink-secondary hover:text-ink transition-colors"
                   >
                     Lewati
                   </button>
                 </div>
 
-                {/* Editorial Headline */}
-                <div className="relative z-10 mx-auto w-full max-w-lg px-6 mt-8 mb-auto">
+                {/* Center-Bottom Editorial Copy (Ref 2 Typography) */}
+                <div className="relative z-10 mx-auto w-full max-w-lg px-phi-3 mt-auto pb-phi-4 safe-bottom space-y-phi-3">
                   <motion.div
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.08, duration: 0.5 }}
+                    transition={{ delay: 0.06, duration: 0.35 }}
+                    className="space-y-4"
                   >
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-espresso/10 text-espresso px-3 py-1 text-[11px] font-semibold tracking-wide mb-4">
-                      <Sparkles className="h-3 w-3" />
-                      4 Brand Kopi Populer
-                    </span>
-                    <h1 className="font-serif text-[40px] sm:text-[50px] font-bold leading-[1.06] tracking-tight text-ink">
-                      Kopi Favorit,{" "}
-                      <span className="italic text-roast block">
-                        Tanpa Antre.
+                    <div className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink/90">
+                      <span className="font-mono font-bold">4.9</span>
+                      <Star className="h-3.5 w-3.5 fill-roast text-roast" />
+                      <span className="text-ink-secondary">
+                        4 Brand Kopi · Struk Asli Outlet
                       </span>
+                    </div>
+
+                    <h1 className="text-[42px] sm:text-[52px] font-bold leading-[1.02] tracking-[-0.04em] text-ink">
+                      Dipesan segar,
+                      <br />
+                      tanpa antre.
                     </h1>
-                    <p className="mt-4 text-[15px] text-ink-secondary max-w-sm leading-relaxed">
-                      {APP_SUBTAGLINE}. Pesan Fore, Kopi Kenangan, Janji Jiwa,
-                      dan Tomoro Coffee dalam hitungan detik.
+
+                    <p className="text-[14.5px] text-ink-secondary max-w-sm leading-relaxed">
+                      {APP_SUBTAGLINE}. Fore, Kopi Kenangan, Janji Jiwa, dan
+                      Tomoro Coffee dalam satu katalog bersih.
                     </p>
                   </motion.div>
-                </div>
 
-                {/* Bottom Action */}
-                <div className="relative z-10 mx-auto w-full max-w-lg px-6 pb-8 safe-bottom space-y-5">
-                  <SwipeActionButton
-                    label="Mulai Pesan Sekarang"
-                    variant="espresso"
-                    onAction={() => setStep(1)}
-                  />
+                  <div className="flex items-center gap-3 pt-1">
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => setStep(1)}
+                      className="flex-1 h-13 py-3.5 px-6 rounded-full bg-sage text-canvas text-[14.5px] font-semibold shadow-pill hover:bg-sage-hover transition-colors inline-flex items-center justify-center gap-2"
+                    >
+                      <span>Pilih Brand Favorit</span>
+                      <ArrowUpRight className="h-4.5 w-4.5" strokeWidth={2.2} />
+                    </motion.button>
+                  </div>
 
-                  <div className="flex items-center justify-center gap-2">
-                    <span className="h-2 w-7 rounded-full bg-espresso transition-all" />
-                    <span className="h-2 w-2 rounded-full bg-espresso/25 transition-all" />
+                  <div className="flex items-center justify-center gap-2 pt-1">
+                    <span className="h-1.5 w-7 rounded-full bg-sage" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
                   </div>
                 </div>
               </motion.div>
             ) : (
-              /* STEP 2: Brand Selection with Brand-Tinted Cards */
+              /* STEP 2: Minimalist Dark Specialty Brand Selector */
               <motion.div
                 key="brand-step"
-                initial={{ opacity: 0, x: 30 }}
+                initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.32 }}
-                className="relative min-h-[100dvh] mx-auto max-w-xl px-5 py-8 sm:py-12 flex flex-col justify-between safe-top safe-bottom"
+                transition={{ duration: 0.24 }}
+                className="relative min-h-[100dvh] mx-auto max-w-xl px-phi-3 py-phi-4 sm:py-phi-5 flex flex-col justify-between safe-top safe-bottom"
               >
                 <div className="flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => setStep(0)}
-                    className="rounded-full bg-white border border-ink/[0.08] px-4 py-1.5 text-[12.5px] font-semibold text-ink-secondary hover:text-ink"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-canvas-elevated border border-line px-3.5 py-1.5 text-[12.5px] font-medium text-ink-secondary hover:text-ink transition-colors"
                   >
-                    Kembali
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>Kembali</span>
                   </button>
                   <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-espresso/25" />
-                    <span className="h-2 w-7 rounded-full bg-espresso" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
+                    <span className="h-1.5 w-7 rounded-full bg-sage" />
                   </div>
                 </div>
 
                 <div className="my-6">
-                  <h2 className="font-serif text-[32px] sm:text-[38px] font-bold text-ink leading-[1.12]">
-                    Pilih Brand{" "}
-                    <span className="italic text-roast">Favoritmu</span>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sage">
+                    Personalisasi Katalog
+                  </p>
+                  <h2 className="mt-1.5 text-[32px] sm:text-[38px] font-bold text-ink leading-[1.08] tracking-[-0.035em]">
+                    Pilih roaster &amp; kedai favoritmu
                   </h2>
-                  <p className="mt-2 text-[14px] text-ink-secondary leading-relaxed">
-                    Kami akan memprioritaskan menu dari pilihanmu. Kamu tetap
-                    bisa menjelajahi semua brand kapan saja.
+                  <p className="mt-2 text-[13.5px] text-ink-secondary leading-relaxed">
+                    Kami tampilkan menu pilihanmu terlebih dahulu. Bisa diganti
+                    kapan saja.
                   </p>
 
-                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {BRANDS.map((brand, idx) => {
                       const isSelected = preferredBrand === brand.name;
                       return (
@@ -170,57 +176,47 @@ export function BrandOnboarding() {
                           key={brand.name}
                           type="button"
                           onClick={() => handleSelect(brand.name)}
-                          initial={{ opacity: 0, y: 16 }}
+                          initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.05, duration: 0.35 }}
-                          whileHover={{ y: -3 }}
+                          transition={{ delay: idx * 0.04, duration: 0.24 }}
                           whileTap={{ scale: 0.97 }}
-                          style={{
-                            backgroundColor: brand.tintBg,
-                            borderColor: isSelected
-                              ? brand.accentHex
-                              : brand.tintBorder,
-                          }}
                           className={cn(
-                            "group relative text-left rounded-[24px] p-5 border-2 transition-all shadow-soft overflow-hidden"
+                            "group card-lift text-left rounded-[22px] p-5 bg-canvas-elevated border transition-colors",
+                            isSelected
+                              ? "border-sage"
+                              : "border-line hover:border-sage/40"
                           )}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span
-                              style={{
-                                backgroundColor: brand.tintBadgeBg,
-                                color: brand.tintBadgeText,
-                              }}
-                              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
-                            >
-                              <Star className="h-2.5 w-2.5 fill-current" />
-                              {brand.rating}
-                            </span>
+                            <BrandLogo brand={brand.name} size="md" />
 
                             {isSelected ? (
-                              <span
-                                style={{ backgroundColor: brand.accentHex }}
-                                className="h-7 w-7 rounded-full text-white flex items-center justify-center"
-                              >
+                              <span className="h-8 w-8 rounded-full bg-sage text-canvas flex items-center justify-center shrink-0">
                                 <Check className="h-4 w-4" strokeWidth={2.6} />
                               </span>
                             ) : (
-                              <span className="h-7 w-7 rounded-full bg-white/80 text-ink flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                                <ArrowRight className="h-3.5 w-3.5" />
+                              <span className="h-8 w-8 rounded-full bg-canvas-subtle border border-line text-ink-secondary flex items-center justify-center shrink-0 group-hover:text-sage group-hover:border-sage/30 transition-colors">
+                                <ArrowUpRight className="h-4 w-4" />
                               </span>
                             )}
                           </div>
 
-                          <p className="mt-4 font-serif text-[22px] font-bold text-ink leading-tight">
-                            {brand.name}
-                          </p>
+                          <div className="mt-phi-3 flex items-center justify-between gap-2">
+                            <p className="text-[19px] font-bold tracking-[-0.02em] text-ink leading-tight">
+                              {brand.name}
+                            </p>
+                            <span
+                              style={{ color: brand.accentHex }}
+                              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold shrink-0"
+                            >
+                              <Star className="h-3 w-3 fill-current" />
+                              {brand.rating}
+                            </span>
+                          </div>
                           <p className="mt-1 text-[12px] text-ink-secondary leading-relaxed">
                             {brand.tagline}
                           </p>
-                          <p
-                            style={{ color: brand.accentHex }}
-                            className="mt-3 text-[11px] font-bold tracking-wide"
-                          >
+                          <p className="mt-3 font-mono text-[10.5px] text-ink-tertiary">
                             {brand.signature}
                           </p>
                         </motion.button>
@@ -229,15 +225,16 @@ export function BrandOnboarding() {
                   </div>
                 </div>
 
-                <div className="space-y-3">
-                  <button
+                <div>
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => handleSelect("All")}
-                    className="w-full h-14 rounded-full bg-obsidian text-cream-50 text-[14.5px] font-semibold shadow-dock hover:bg-espresso transition-colors inline-flex items-center justify-center gap-2"
+                    className="w-full h-13 py-3.5 rounded-full bg-sage text-canvas text-[14.5px] font-semibold shadow-pill hover:bg-sage-hover transition-colors inline-flex items-center justify-center gap-2"
                   >
                     <span>Tampilkan Semua Brand</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                    <ArrowUpRight className="h-4.5 w-4.5" strokeWidth={2.2} />
+                  </motion.button>
                 </div>
               </motion.div>
             )}
