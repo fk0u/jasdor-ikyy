@@ -5,7 +5,14 @@ import { motion, type HTMLMotionProps } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "outline";
+type ButtonVariant =
+  | "primary"
+  | "dark"
+  | "secondary"
+  | "ghost"
+  | "danger"
+  | "outline"
+  | "gold";
 type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 export interface ButtonProps
@@ -18,22 +25,26 @@ export interface ButtonProps
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-gold-gradient text-obsidian-950 font-semibold shadow-gold-sm hover:brightness-105 active:brightness-95 border border-gold-light/30",
+    "bg-espresso text-cream-50 font-semibold shadow-pill hover:bg-espresso-light",
+  dark:
+    "bg-obsidian text-cream-50 font-semibold shadow-soft hover:bg-obsidian-800",
+  gold:
+    "bg-gold text-obsidian font-semibold shadow-soft hover:bg-gold-light",
   secondary:
-    "bg-obsidian-700/90 text-ink hover:bg-obsidian-600/90 border border-white/[0.08]",
+    "bg-cream-200 text-ink font-medium hover:bg-cream-300 border border-ink/[0.06]",
   outline:
-    "bg-transparent text-ink border border-white/[0.14] hover:border-gold/50 hover:text-gold-light",
+    "bg-white/80 text-ink border border-ink/[0.14] hover:border-espresso/45 hover:text-espresso",
   ghost:
-    "bg-transparent text-ink-secondary hover:text-ink hover:bg-white/[0.06]",
+    "bg-transparent text-ink-secondary hover:text-ink hover:bg-ink/[0.05]",
   danger:
-    "bg-danger-bg text-danger border border-danger/25 hover:bg-danger/20",
+    "bg-danger-soft text-danger border border-danger/20 hover:bg-danger/15",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-xs rounded-[12px] gap-1.5",
-  md: "h-11 px-5 text-sm rounded-[14px] gap-2",
-  lg: "h-13 py-3.5 px-6 text-[15px] rounded-[16px] gap-2.5",
-  icon: "h-10 w-10 rounded-[12px] p-0 justify-center",
+  sm: "h-9 px-3.5 text-xs rounded-full gap-1.5",
+  md: "h-11 px-5 text-sm rounded-full gap-2",
+  lg: "h-13 py-3.5 px-6 text-[15px] rounded-full gap-2.5",
+  icon: "h-10 w-10 rounded-full p-0 justify-center",
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -52,7 +63,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <motion.button
         ref={ref}
-        whileTap={disabled || isLoading ? undefined : { scale: 0.97 }}
+        whileTap={disabled || isLoading ? undefined : { scale: 0.96 }}
         transition={{ type: "spring", stiffness: 520, damping: 32 }}
         disabled={disabled || isLoading}
         className={cn(

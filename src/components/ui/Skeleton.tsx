@@ -1,23 +1,19 @@
 import { cn } from "@/lib/utils";
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("rounded-[12px] shimmer-bg", className)} />;
+  return <div className={cn("rounded-[16px] shimmer-bg", className)} />;
 }
 
 export function ProductCardSkeleton() {
   return (
-    <div className="rounded-[18px] bg-obsidian-800/80 border border-white/[0.06] overflow-hidden p-3 space-y-3">
-      <Skeleton className="w-full aspect-square rounded-[14px]" />
-      <div className="space-y-2 px-0.5">
+    <div className="rounded-[24px] bg-white border border-ink/[0.06] p-3 space-y-3 shadow-soft">
+      <Skeleton className="w-full aspect-square rounded-[18px]" />
+      <div className="space-y-2 px-1">
         <Skeleton className="h-3 w-16 rounded-full" />
         <Skeleton className="h-4 w-4/5" />
-        <Skeleton className="h-3 w-full" />
         <div className="flex items-center justify-between pt-2">
-          <div className="space-y-1.5">
-            <Skeleton className="h-2.5 w-12" />
-            <Skeleton className="h-4 w-20" />
-          </div>
-          <Skeleton className="h-9 w-9 rounded-[12px]" />
+          <Skeleton className="h-5 w-20" />
+          <Skeleton className="h-9 w-9 rounded-full" />
         </div>
       </div>
     </div>

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import {
+  getSeedProducts,
+  readProducts,
   slugifyProductId,
   verifyAdminHeader,
   writeProducts,
@@ -20,8 +22,57 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const rawArray = Array.isArray(body) ? body : body?.products;
 
+    // Support resetting database back to bundled seed
+    if (body?.action === "reset") {
+      const seed = getSeedProducts();
+      const writeResult = await writeProducts(seed);
+      return NextResponse.json({
+        count: seed.length,
+        products: seed,
+        persisted: writeResult.persisted,
+        storageMode: writeResult.storageMode,
+        warning: writeResult.warning,
+      });
+    }
+
+    // Support bulk actions from upgraded Admin Dashboard
+    if (body?.action === "bulk" && Array.isArray(body?.ids)) {
+      const ids = new Set<string>(body.ids.map(String));
+      const mode = String(body.mode || "");
+      const current = await readProducts();
+      let nextList = current;
+
+      if (mode === "activate") {
+        nextList = current.map((p) =>
+          ids.has(p.id) ? { ...p, isActive: true } : p
+        );
+      } else if (mode === "deactivate") {
+        nextList = current.map((p) =>
+          ids.has(p.id) ? { ...p, isActive: false } : p
+        );
+      } else if (mode === "delete") {
+        nextList = current.filter((p) => !ids.has(p.id));
+      } else {
+        return NextResponse.json(
+          { error: "Aksi bulk tidak dikenali." },
+          { status: 400 }
+        );
+      }
+
+      const writeResult = await writeProducts(nextList);
+      return NextResponse.json({
+        count: ids.size,
+        products: nextList,
+        persisted: writeResult.persisted,
+        storageMode: writeResult.storageMode,
+        warning: writeResult.warning,
+      });
+    }
+
+    // Standard JSON import (replace or merge)
+    const rawArray = Array.isArray(body) ? body : body?.products;
+    const mergeMode = Boolean(body?.merge);
     const schema = z.array(productSchema).min(1, "File JSON tidak boleh kosong");
     const parsed = schema.safeParse(rawArray);
 
@@ -53,12 +104,23 @@ export async function POST(request: Request) {
       sortOrder: data.sortOrder ?? index + 1,
     }));
 
-    const writeResult = await writeProducts(normalized);
+    let finalList = normalized;
+    if (mergeMode) {
+      const existing = await readProducts();
+      const map = new Map(existing.map((p) => [p.id, p]));
+      for (const item of normalized) {
+        map.set(item.id, item);
+      }
+      finalList = Array.from(map.values());
+    }
+
+    const writeResult = await writeProducts(finalList);
 
     return NextResponse.json({
       count: normalized.length,
-      products: normalized,
+      products: finalList,
       persisted: writeResult.persisted,
+      storageMode: writeResult.storageMode,
       warning: writeResult.warning,
     });
   } catch (err) {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  getConfiguredStorageMode,
   readProducts,
   slugifyProductId,
   verifyAdminHeader,
@@ -12,7 +13,11 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const products = await readProducts();
-  return NextResponse.json(products);
+  return NextResponse.json(products, {
+    headers: {
+      "X-Storage-Mode": getConfiguredStorageMode(),
+    },
+  });
 }
 
 export async function POST(request: Request) {
@@ -42,7 +47,9 @@ export async function POST(request: Request) {
     const id = data.id || slugifyProductId(data.brand, data.name);
 
     const existing = products.some((p) => p.id === id);
-    const finalId = existing ? `${id}-${Date.now().toString(36).slice(-3)}` : id;
+    const finalId = existing
+      ? `${id}-${Date.now().toString(36).slice(-3)}`
+      : id;
 
     const newProduct: Product = {
       id: finalId,
@@ -70,6 +77,7 @@ export async function POST(request: Request) {
         product: newProduct,
         products: nextList,
         persisted: writeResult.persisted,
+        storageMode: writeResult.storageMode,
         warning: writeResult.warning,
       },
       { status: 201 }

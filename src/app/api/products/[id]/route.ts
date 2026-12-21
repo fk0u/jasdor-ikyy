@@ -73,6 +73,7 @@ export async function PUT(
       product: updated,
       products: nextList,
       persisted: writeResult.persisted,
+      storageMode: writeResult.storageMode,
       warning: writeResult.warning,
     });
   } catch (err) {
@@ -113,6 +114,7 @@ export async function DELETE(
       ok: true,
       products: nextList,
       persisted: writeResult.persisted,
+      storageMode: writeResult.storageMode,
       warning: writeResult.warning,
     });
   } catch (err) {

@@ -51,26 +51,26 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center justify-center px-4 py-10">
+    <div className="min-h-[100dvh] flex flex-col items-center justify-center px-4 py-10 bg-cream">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="w-full max-w-md rounded-[26px] glass-surface border border-white/[0.1] p-7 shadow-elevated"
+        className="w-full max-w-md rounded-[32px] bg-white border border-ink/[0.07] p-8 shadow-card"
       >
-        <div className="mx-auto mb-5 h-14 w-14 rounded-[18px] bg-obsidian-900 border border-gold/40 flex items-center justify-center shadow-gold-sm">
-          <ShieldCheck className="h-7 w-7 text-gold-light" strokeWidth={1.8} />
+        <div className="mx-auto mb-5 h-14 w-14 rounded-full bg-espresso text-gold-light flex items-center justify-center shadow-pill">
+          <ShieldCheck className="h-7 w-7" strokeWidth={1.9} />
         </div>
 
         <div className="text-center mb-6">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-gold uppercase">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-roast uppercase">
             {APP_NAME}
           </p>
-          <h1 className="mt-1 font-serif text-[26px] font-semibold text-ink">
+          <h1 className="mt-1 font-serif text-[28px] font-bold text-ink">
             Admin Dashboard
           </h1>
           <p className="mt-1.5 text-[13px] text-ink-secondary">
-            Masukkan password admin untuk mengelola katalog & harga promo.
+            Masuk untuk mengelola katalog, harga promo & file JSON.
           </p>
         </div>
 
@@ -78,9 +78,9 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="admin-password"
-              className="text-[13px] font-medium text-ink flex items-center gap-1.5"
+              className="text-[13px] font-semibold text-ink flex items-center gap-1.5"
             >
-              <Lock className="h-3.5 w-3.5 text-gold" />
+              <Lock className="h-3.5 w-3.5 text-espresso" />
               Password Admin
             </label>
             <div className="relative">
@@ -97,9 +97,7 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
               <button
                 type="button"
                 onClick={() => setShowPwd((v) => !v)}
-                aria-label={
-                  showPwd ? "Sembunyikan password" : "Lihat password"
-                }
+                aria-label={showPwd ? "Sembunyikan password" : "Lihat password"}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink transition-colors p-1"
               >
                 {showPwd ? (
@@ -122,10 +120,10 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
           </Button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-white/[0.08] text-center">
+        <div className="mt-6 pt-5 border-t border-ink/[0.06] text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-secondary hover:text-gold-light transition-colors"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-secondary hover:text-espresso transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Kembali ke Halaman Customer</span>

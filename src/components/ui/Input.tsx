@@ -12,10 +12,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         ref={ref}
         className={cn(
-          "w-full h-12 rounded-[14px] bg-obsidian-800/90 border px-4 text-[15px] text-ink placeholder:text-ink-tertiary transition-all duration-200 focus:outline-none",
+          "w-full h-12 rounded-[16px] bg-white border px-4 text-[14.5px] text-ink placeholder:text-ink-tertiary transition-all duration-200 focus:outline-none shadow-sm",
           error
-            ? "border-danger/60 focus:border-danger focus:ring-2 focus:ring-danger/20"
-            : "border-white/[0.09] focus:border-gold/60 focus:ring-2 focus:ring-gold/15",
+            ? "border-danger/60 focus:border-danger focus:ring-2 focus:ring-danger/15"
+            : "border-ink/[0.1] focus:border-espresso/55 focus:ring-2 focus:ring-espresso/10",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           className
         )}
@@ -37,10 +37,10 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         ref={ref}
         className={cn(
-          "w-full min-h-[92px] rounded-[14px] bg-obsidian-800/90 border px-4 py-3 text-[15px] text-ink placeholder:text-ink-tertiary transition-all duration-200 focus:outline-none resize-none",
+          "w-full min-h-[88px] rounded-[16px] bg-white border px-4 py-3 text-[14.5px] text-ink placeholder:text-ink-tertiary transition-all duration-200 focus:outline-none resize-none shadow-sm",
           error
-            ? "border-danger/60 focus:border-danger focus:ring-2 focus:ring-danger/20"
-            : "border-white/[0.09] focus:border-gold/60 focus:ring-2 focus:ring-gold/15",
+            ? "border-danger/60 focus:border-danger focus:ring-2 focus:ring-danger/15"
+            : "border-ink/[0.1] focus:border-espresso/55 focus:ring-2 focus:ring-espresso/10",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           className
         )}
@@ -62,10 +62,10 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       <select
         ref={ref}
         className={cn(
-          "w-full h-12 rounded-[14px] bg-obsidian-800/90 border px-4 text-[15px] text-ink transition-all duration-200 focus:outline-none appearance-none",
+          "w-full h-12 rounded-[16px] bg-white border px-4 text-[14.5px] text-ink transition-all duration-200 focus:outline-none shadow-sm",
           error
-            ? "border-danger/60 focus:border-danger focus:ring-2 focus:ring-danger/20"
-            : "border-white/[0.09] focus:border-gold/60 focus:ring-2 focus:ring-gold/15",
+            ? "border-danger/60 focus:border-danger focus:ring-2 focus:ring-danger/15"
+            : "border-ink/[0.1] focus:border-espresso/55 focus:ring-2 focus:ring-espresso/10",
           className
         )}
         {...props}

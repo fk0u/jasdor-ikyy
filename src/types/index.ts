@@ -89,3 +89,14 @@ export interface PromoBanner {
   accent: "gold" | "emerald" | "amber" | "slate";
   image: string;
 }
+
+export type NoticeVariant = "info" | "success" | "warning";
+
+export interface BrandNotice {
+  brand: BrandName;
+  title: string;
+  message: string;
+  variant: NoticeVariant;
+  isActive: boolean;
+  updatedAt?: string;
+}

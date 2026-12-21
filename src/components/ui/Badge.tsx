@@ -1,19 +1,29 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-type BadgeVariant = "gold" | "promo" | "new" | "success" | "danger" | "neutral";
+type BadgeVariant =
+  | "gold"
+  | "espresso"
+  | "roast"
+  | "promo"
+  | "new"
+  | "success"
+  | "danger"
+  | "neutral";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
 }
 
 const badgeStyles: Record<BadgeVariant, string> = {
-  gold: "bg-gold/15 text-gold-light border border-gold/30",
-  promo: "bg-danger-bg text-danger-soft border border-danger/25",
-  new: "bg-gold-gradient text-obsidian-950 font-semibold border border-gold-light/40",
-  success: "bg-success-bg text-success border border-success/25",
-  danger: "bg-danger-bg text-danger border border-danger/25",
-  neutral: "bg-white/[0.06] text-ink-secondary border border-white/[0.08]",
+  gold: "bg-gold-soft text-[#7B590F] border border-gold/30",
+  espresso: "bg-espresso text-cream-50",
+  roast: "bg-roast-soft text-roast border border-roast/20",
+  promo: "bg-danger text-white font-semibold",
+  new: "bg-obsidian text-cream-50 font-semibold",
+  success: "bg-success-soft text-success border border-success/20",
+  danger: "bg-danger-soft text-danger border border-danger/20",
+  neutral: "bg-cream-200 text-ink-secondary border border-ink/[0.06]",
 };
 
 export function Badge({
@@ -24,7 +34,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-wide leading-tight whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide leading-tight whitespace-nowrap",
         badgeStyles[variant],
         className
       )}

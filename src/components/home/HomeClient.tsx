@@ -1,24 +1,54 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { RefreshCw, ShieldCheck } from "lucide-react";
+import { RefreshCw, Sparkles, Tag, X } from "lucide-react";
 import type { Product } from "@/types";
 import { StickyHeader } from "@/components/layout/StickyHeader";
-import { FloatingCartBar } from "@/components/layout/FloatingCartBar";
+import { BottomNavDock } from "@/components/layout/BottomNavDock";
 import { PWAInstallBanner } from "@/components/layout/PWAInstallBanner";
-import { BrandOnboarding } from "@/components/onboarding/BrandOnboarding";
 import { PromoCarousel } from "@/components/home/PromoCarousel";
+import { FeaturedCarousel } from "@/components/home/FeaturedCarousel";
+import { TrustStrip } from "@/components/home/TrustStrip";
 import { SearchBar } from "@/components/home/SearchBar";
 import { BrandTabs } from "@/components/home/BrandTabs";
 import { CategoryTabs } from "@/components/home/CategoryTabs";
 import { ProductGrid } from "@/components/home/ProductGrid";
-import { ProductSheet } from "@/components/product/ProductSheet";
+import { TrustAndInfoSections } from "@/components/home/TrustAndInfoSections";
 import { useUIStore } from "@/store/useUIStore";
+
+// Lazy-loaded interactive sheets & overlays (reduces initial JS bundle!)
+const BrandOnboarding = dynamic(
+  () =>
+    import("@/components/onboarding/BrandOnboarding").then(
+      (m) => m.BrandOnboarding
+    ),
+  { ssr: false }
+);
+const ProductSheet = dynamic(
+  () =>
+    import("@/components/product/ProductSheet").then((m) => m.ProductSheet),
+  { ssr: false }
+);
+const OutletSheet = dynamic(
+  () => import("@/components/layout/OutletSheet").then((m) => m.OutletSheet),
+  { ssr: false }
+);
+const FilterSheet = dynamic(
+  () => import("@/components/layout/FilterSheet").then((m) => m.FilterSheet),
+  { ssr: false }
+);
+const ProfileSheet = dynamic(
+  () =>
+    import("@/components/layout/ProfileSheet").then((m) => m.ProfileSheet),
+  { ssr: false }
+);
+import { useCartStore } from "@/store/useCartStore";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useMounted } from "@/hooks/useMounted";
 import { APP_NAME, DEFAULT_CATEGORIES } from "@/lib/constants";
+import { calcDiscountPercent } from "@/lib/format";
 
 interface HomeClientProps {
   initialProducts: Product[];
@@ -37,10 +67,24 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
   const setCategory = useUIStore((s) => s.setCategory);
   const searchQuery = useUIStore((s) => s.searchQuery);
   const setSearchQuery = useUIStore((s) => s.setSearchQuery);
+  const sortBy = useUIStore((s) => s.sortBy);
+  const promoOnly = useUIStore((s) => s.promoOnly);
+  const setPromoOnly = useUIStore((s) => s.setPromoOnly);
+  const newOnly = useUIStore((s) => s.newOnly);
+  const setNewOnly = useUIStore((s) => s.setNewOnly);
+  const resetAdvancedFilters = useUIStore((s) => s.resetAdvancedFilters);
+  const favoriteIds = useUIStore((s) => s.favoriteIds);
+  const activeTab = useUIStore((s) => s.activeTab);
+  const setActiveTab = useUIStore((s) => s.setActiveTab);
+  const setFilterSheetOpen = useUIStore((s) => s.setFilterSheetOpen);
   const openProductSheet = useUIStore((s) => s.openProductSheet);
   const addToast = useUIStore((s) => s.addToast);
+  const lastName = useCartStore((s) => s.lastName);
 
-  const debouncedSearch = useDebounce(searchQuery, 220);
+  const debouncedSearch = useDebounce(searchQuery, 200);
+
+  const activeFilterCount =
+    (promoOnly ? 1 : 0) + (newOnly ? 1 : 0) + (sortBy !== "popular" ? 1 : 0);
 
   const refreshProducts = useCallback(async () => {
     setIsRefreshing(true);
@@ -65,25 +109,44 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
     }
   }, [addToast]);
 
-  // Sync fresh products on mount in case admin changed data/products.json
   useEffect(() => {
+    // Avoid blocking hydration with a duplicate fetch since SSR already passed fresh products.
+    // Revalidate quietly when browser is idle (or when user pulls to refresh).
+    if (typeof window === "undefined") return;
     let active = true;
-    fetch("/api/products", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && Array.isArray(data)) {
-          setProducts(data.filter((p: Product) => p.isActive));
-        }
-      })
-      .catch(() => {
-        // ignore offline errors
-      });
+    const revalidate = () => {
+      fetch("/api/products")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (active && Array.isArray(data)) {
+            setProducts(data.filter((p: Product) => p.isActive));
+          }
+        })
+        .catch(() => {
+          // ignore offline errors
+        });
+    };
+
+    const idleWin = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof idleWin.requestIdleCallback === "function") {
+      const id = idleWin.requestIdleCallback(revalidate, { timeout: 3500 });
+      return () => {
+        active = false;
+        idleWin.cancelIdleCallback?.(id);
+      };
+    }
+
+    const timer = window.setTimeout(revalidate, 2000);
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, []);
 
-  // Optional pull-to-refresh gesture on mobile
   const handleTouchStart = (e: React.TouchEvent) => {
     if (window.scrollY <= 0) {
       touchStartY.current = e.touches[0].clientY;
@@ -123,26 +186,76 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
     return ["Semua", ...ordered];
   }, [products, activeBrand]);
 
+  const featuredProducts = useMemo(() => {
+    const picks = products.filter((p) => p.isActive && (p.isNew || p.promoPrice));
+    return picks.slice(0, 6);
+  }, [products]);
+
   const filteredProducts = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase();
-    return products.filter((p) => {
+    const list = products.filter((p) => {
       if (!p.isActive) return false;
-      if (activeBrand !== "All" && p.brand !== activeBrand) return false;
-      if (selectedCategory !== "Semua" && p.category !== selectedCategory)
+      if (activeTab === "favorites" && !favoriteIds.includes(p.id))
         return false;
+      if (activeTab === "home") {
+        if (activeBrand !== "All" && p.brand !== activeBrand) return false;
+        if (selectedCategory !== "Semua" && p.category !== selectedCategory)
+          return false;
+      }
+      if (promoOnly && !(p.promoPrice && p.promoPrice < p.basePrice))
+        return false;
+      if (newOnly && !p.isNew) return false;
       if (q) {
-        const hay = `${p.name} ${p.brand} ${p.category} ${p.description ?? ""}`.toLowerCase();
+        const hay =
+          `${p.name} ${p.brand} ${p.category} ${p.description ?? ""}`.toLowerCase();
         return hay.includes(q);
       }
       return true;
     });
-  }, [products, activeBrand, selectedCategory, debouncedSearch]);
 
-  const handleResetFilters = () => {
+    const getEff = (p: Product) =>
+      p.promoPrice && p.promoPrice < p.basePrice ? p.promoPrice : p.basePrice;
+    const getDisc = (p: Product) =>
+      calcDiscountPercent(p.basePrice, p.promoPrice);
+
+    if (sortBy === "price-asc") {
+      return [...list].sort((a, b) => getEff(a) - getEff(b));
+    }
+    if (sortBy === "price-desc") {
+      return [...list].sort((a, b) => getEff(b) - getEff(a));
+    }
+    if (sortBy === "discount") {
+      return [...list].sort((a, b) => getDisc(b) - getDisc(a));
+    }
+    return list;
+  }, [
+    products,
+    activeTab,
+    favoriteIds,
+    activeBrand,
+    selectedCategory,
+    promoOnly,
+    newOnly,
+    debouncedSearch,
+    sortBy,
+  ]);
+
+  const handleResetFilters = useCallback(() => {
+    if (activeTab === "favorites") {
+      setActiveTab("home");
+    }
     setBrandFilter("All");
     setCategory("Semua");
     setSearchQuery("");
-  };
+    resetAdvancedFilters();
+  }, [
+    activeTab,
+    setActiveTab,
+    setBrandFilter,
+    setCategory,
+    setSearchQuery,
+    resetAdvancedFilters,
+  ]);
 
   return (
     <div
@@ -160,9 +273,9 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
           style={{ height: isRefreshing ? 44 : pullDistance }}
           className="flex items-center justify-center overflow-hidden transition-all"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-obsidian-800 border border-white/10 px-3 py-1 text-[11px] text-ink-secondary">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white border border-ink/[0.08] px-3 py-1 text-[11px] text-ink-secondary shadow-sm">
             <RefreshCw
-              className={`h-3.5 w-3.5 text-gold ${isRefreshing ? "animate-spin" : ""}`}
+              className={`h-3.5 w-3.5 text-espresso ${isRefreshing ? "animate-spin" : ""}`}
             />
             <span>
               {isRefreshing
@@ -178,79 +291,151 @@ export function HomeClient({ initialProducts }: HomeClientProps) {
       <motion.main
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 pt-4 pb-32 space-y-5"
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 pt-5 pb-36 space-y-6"
       >
         <PWAInstallBanner />
 
-        <PromoCarousel
-          onSelectBrand={(brand) => {
-            setBrandFilter(brand);
-            const el = document.getElementById("menu-section");
-            el?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
-        />
-
-        {/* Controls Section */}
-        <section id="menu-section" className="space-y-3.5 scroll-mt-20">
-          <SearchBar value={searchQuery} onChange={setSearchQuery} />
-          <BrandTabs selected={activeBrand} onChange={setBrandFilter} />
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <CategoryTabs
-              categories={categories}
-              selected={selectedCategory}
-              onChange={setCategory}
-            />
-            <p className="text-[12px] text-ink-tertiary shrink-0 hidden sm:block">
-              Menampilkan{" "}
-              <span className="text-ink font-medium">
-                {filteredProducts.length}
-              </span>{" "}
-              menu
+        {/* Editorial Hero Greeting (Brewly inspired) */}
+        <section className="space-y-4">
+          <div>
+            <p className="text-[12.5px] font-semibold text-ink-secondary">
+              {mounted && lastName ? `Halo, ${lastName}` : `Selamat datang di ${APP_NAME}`}
             </p>
+            <h1 className="mt-1 font-serif text-[32px] sm:text-[42px] font-bold leading-[1.08] tracking-tight text-ink">
+              {activeTab === "favorites" ? (
+                <>
+                  Menu <span className="italic text-roast">Favoritmu</span>
+                </>
+              ) : (
+                <>
+                  Temukan <span className="italic text-roast">Kopi Terbaik</span>
+                </>
+              )}
+            </h1>
           </div>
+
+          <SearchBar
+            value={searchQuery}
+            onChange={setSearchQuery}
+            onOpenFilter={() => setFilterSheetOpen(true)}
+            activeFilterCount={activeFilterCount}
+          />
+
+          {/* Active Advanced Filter Pills */}
+          {(promoOnly || newOnly || sortBy !== "popular") && (
+            <div className="flex flex-wrap items-center gap-2">
+              {promoOnly && (
+                <button
+                  type="button"
+                  onClick={() => setPromoOnly(false)}
+                  className="inline-flex items-center gap-1 rounded-full bg-roast text-white px-3 py-1 text-[11.5px] font-semibold"
+                >
+                  <Tag className="h-3 w-3" />
+                  <span>Promo</span>
+                  <X className="h-3 w-3 ml-0.5" />
+                </button>
+              )}
+              {newOnly && (
+                <button
+                  type="button"
+                  onClick={() => setNewOnly(false)}
+                  className="inline-flex items-center gap-1 rounded-full bg-espresso text-white px-3 py-1 text-[11.5px] font-semibold"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  <span>Menu Baru</span>
+                  <X className="h-3 w-3 ml-0.5" />
+                </button>
+              )}
+              {sortBy !== "popular" && (
+                <button
+                  type="button"
+                  onClick={resetAdvancedFilters}
+                  className="inline-flex items-center gap-1 rounded-full bg-cream-200 text-ink px-3 py-1 text-[11.5px] font-semibold"
+                >
+                  <span>
+                    Urut:{" "}
+                    {sortBy === "price-asc"
+                      ? "Termurah"
+                      : sortBy === "price-desc"
+                        ? "Termahal"
+                        : "Diskon Terbesar"}
+                  </span>
+                  <X className="h-3 w-3 ml-0.5" />
+                </button>
+              )}
+            </div>
+          )}
         </section>
 
-        {/* Menu Header (Mobile count) */}
-        <div className="flex items-center justify-between pt-1">
-          <div>
-            <h1 className="font-serif text-[22px] sm:text-[26px] font-semibold text-ink leading-tight">
-              {activeBrand === "All" ? "Pilihan Kopi Favorit" : activeBrand}
-            </h1>
-            <p className="text-[12px] text-ink-secondary mt-0.5">
-              Ketuk menu untuk kustomisasi ukuran, es, dan level gula
-            </p>
+        {activeTab === "home" && !debouncedSearch && (
+          <>
+            <TrustStrip />
+
+            <PromoCarousel
+              onSelectBrand={(brand) => {
+                setBrandFilter(brand);
+                document
+                  .getElementById("menu-section")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            />
+
+            <FeaturedCarousel
+              products={featuredProducts}
+              onSelectProduct={openProductSheet}
+            />
+          </>
+        )}
+
+        {/* Controls + Catalog */}
+        <section id="menu-section" className="space-y-4 scroll-mt-20">
+          {activeTab === "home" && (
+            <>
+              <BrandTabs selected={activeBrand} onChange={setBrandFilter} />
+              <CategoryTabs
+                categories={categories}
+                selected={selectedCategory}
+                onChange={setCategory}
+              />
+            </>
+          )}
+
+          <div className="flex items-end justify-between pt-1">
+            <div>
+              <h2 className="font-serif text-[22px] sm:text-[26px] font-bold text-ink leading-tight">
+                {activeTab === "favorites"
+                  ? "Tersimpan"
+                  : activeBrand === "All"
+                    ? "Semua Menu"
+                    : activeBrand}
+              </h2>
+              <p className="text-[12px] text-ink-secondary">
+                Ketuk kartu untuk kustomisasi ukuran, es, & gula
+              </p>
+            </div>
+            <span className="rounded-full bg-white border border-ink/[0.08] px-3 py-1 text-[11.5px] font-bold text-ink shadow-sm">
+              {filteredProducts.length} menu
+            </span>
           </div>
-          <span className="sm:hidden rounded-full bg-white/[0.06] border border-white/[0.08] px-2.5 py-1 text-[11px] text-ink-secondary font-medium">
-            {filteredProducts.length} menu
-          </span>
-        </div>
 
-        <ProductGrid
-          products={filteredProducts}
-          isLoading={!mounted}
-          onSelectProduct={openProductSheet}
-          onResetFilters={handleResetFilters}
-        />
+          <ProductGrid
+            products={filteredProducts}
+            isLoading={!mounted}
+            isFavoritesView={activeTab === "favorites"}
+            onSelectProduct={openProductSheet}
+            onResetFilters={handleResetFilters}
+          />
+        </section>
 
-        {/* Subtle Footer */}
-        <footer className="pt-8 pb-4 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-ink-tertiary">
-          <p>
-            © {new Date().getFullYear()} {APP_NAME}. Layanan jasa order cepat &
-            terpercaya.
-          </p>
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 text-ink-tertiary hover:text-gold-light transition-colors"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Admin Dashboard</span>
-          </Link>
-        </footer>
+        <TrustAndInfoSections />
       </motion.main>
 
-      <FloatingCartBar />
+      <BottomNavDock />
       <ProductSheet />
+      <OutletSheet />
+      <FilterSheet />
+      <ProfileSheet />
     </div>
   );
 }

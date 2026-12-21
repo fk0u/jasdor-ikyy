@@ -11,37 +11,53 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          DEFAULT: "#0A0A0A",
-          950: "#050505",
-          900: "#0A0A0A",
-          850: "#111111",
-          800: "#1C1C1E",
-          700: "#2C2C2E",
-          600: "#3A3A3C",
-          500: "#48484A",
+        // Warm Editorial Coffee Palette
+        cream: {
+          DEFAULT: "#FAF6F0",
+          50: "#FFFDF9",
+          100: "#FAF6F0",
+          200: "#F3ECE1",
+          300: "#E8DDD0",
+          400: "#D8C8B5",
+        },
+        espresso: {
+          DEFAULT: "#1B3B2E",
+          light: "#285543",
+          dark: "#12281F",
+          soft: "#E4EFE9",
+        },
+        roast: {
+          DEFAULT: "#8B4B24",
+          light: "#B06838",
+          soft: "#F7E9DE",
         },
         gold: {
-          DEFAULT: "#D4AF37",
-          light: "#E6C968",
-          muted: "#C9A227",
-          dark: "#9F7E19",
-          subtle: "rgba(212, 175, 55, 0.14)",
+          DEFAULT: "#D4A642",
+          light: "#EBC86E",
+          muted: "#BA8E2C",
+          soft: "#FBF1D7",
+        },
+        obsidian: {
+          DEFAULT: "#111312",
+          950: "#0A0B0A",
+          900: "#111312",
+          850: "#181B19",
+          800: "#222624",
+          700: "#2E3330",
         },
         ink: {
-          DEFAULT: "#F5F5F7",
-          secondary: "#A1A1A6",
-          tertiary: "#6E6E73",
+          DEFAULT: "#141615",
+          secondary: "#5B5F5C",
+          tertiary: "#8B8F8C",
+          inverse: "#FAF6F0",
         },
         success: {
-          DEFAULT: "#4ADE80",
-          soft: "#6EE7B7",
-          bg: "rgba(74, 222, 128, 0.12)",
+          DEFAULT: "#16A34A",
+          soft: "#DCFCE7",
         },
         danger: {
-          DEFAULT: "#F87171",
-          soft: "#FCA5A5",
-          bg: "rgba(248, 113, 113, 0.12)",
+          DEFAULT: "#DC2626",
+          soft: "#FEE2E2",
         },
       },
       fontFamily: {
@@ -51,42 +67,30 @@ const config: Config = {
           "-apple-system",
           "BlinkMacSystemFont",
           "SF Pro Display",
-          "SF Pro Text",
           "system-ui",
           "sans-serif",
         ],
       },
       borderRadius: {
         ios: "14px",
-        card: "18px",
-        sheet: "24px",
+        card: "22px",
+        sheet: "32px",
       },
       boxShadow: {
-        glass: "0 8px 32px rgba(0, 0, 0, 0.45)",
-        gold: "0 8px 24px rgba(212, 175, 55, 0.22)",
-        "gold-sm": "0 4px 12px rgba(212, 175, 55, 0.18)",
-        card: "0 4px 20px rgba(0, 0, 0, 0.35)",
-        elevated: "0 20px 60px rgba(0, 0, 0, 0.65)",
-      },
-      backgroundImage: {
-        "gold-gradient":
-          "linear-gradient(135deg, #E8CE72 0%, #D4AF37 50%, #B8911E 100%)",
-        "surface-gradient":
-          "linear-gradient(180deg, rgba(44, 44, 46, 0.4) 0%, rgba(28, 28, 30, 0.9) 100%)",
+        soft: "0 6px 24px rgba(20, 22, 21, 0.06)",
+        card: "0 10px 30px rgba(27, 36, 30, 0.07)",
+        float: "0 18px 44px rgba(17, 19, 18, 0.22)",
+        dock: "0 16px 48px rgba(10, 11, 10, 0.34)",
+        pill: "0 8px 22px rgba(27, 59, 46, 0.25)",
       },
       keyframes: {
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-4px)" },
-        },
       },
       animation: {
         shimmer: "shimmer 1.8s linear infinite",
-        float: "float 4s ease-in-out infinite",
       },
     },
   },

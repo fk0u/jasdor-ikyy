@@ -114,14 +114,14 @@ export function ProductFormModal({
           role="dialog"
           aria-modal="true"
           aria-label={editingProduct ? "Edit Produk" : "Tambah Produk"}
-          className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4"
         >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-obsidian/55 backdrop-blur-sm"
           />
 
           <motion.div
@@ -129,22 +129,22 @@ export function ProductFormModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="relative w-full sm:max-w-xl max-h-[92dvh] flex flex-col rounded-t-[26px] sm:rounded-[24px] bg-obsidian-850 border border-white/[0.1] shadow-elevated overflow-hidden"
+            className="relative w-full sm:max-w-xl max-h-[92dvh] flex flex-col rounded-t-[32px] sm:rounded-[28px] bg-cream-50 shadow-dock overflow-hidden"
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-ink/[0.06] bg-white">
               <div>
-                <h2 className="font-serif text-[20px] font-semibold text-ink">
+                <h2 className="font-serif text-[22px] font-bold text-ink">
                   {editingProduct ? "Edit Produk" : "Tambah Produk Baru"}
                 </h2>
-                <p className="text-[12px] text-ink-tertiary">
-                  Perubahan langsung diterapkan ke katalog menu.
+                <p className="text-[12px] text-ink-secondary">
+                  Perubahan langsung tampil di katalog customer.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup form"
-                className="h-9 w-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-ink-secondary hover:text-ink"
+                className="h-9 w-9 rounded-full bg-cream-200 flex items-center justify-center text-ink-secondary hover:text-ink"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -152,12 +152,11 @@ export function ProductFormModal({
 
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="flex-1 overflow-y-auto px-5 py-5 space-y-4"
+              className="flex-1 overflow-y-auto px-6 py-5 space-y-4"
             >
-              {/* Brand & Category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1.5">
-                  <label className="text-[12.5px] font-medium text-ink">
+                  <label className="text-[12.5px] font-semibold text-ink">
                     Brand
                   </label>
                   <Select error={errors.brand?.message} {...register("brand")}>
@@ -170,7 +169,7 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[12.5px] font-medium text-ink">
+                  <label className="text-[12.5px] font-semibold text-ink">
                     Kategori
                   </label>
                   <Input
@@ -192,9 +191,8 @@ export function ProductFormModal({
                 </div>
               </div>
 
-              {/* Name */}
               <div className="space-y-1.5">
-                <label className="text-[12.5px] font-medium text-ink">
+                <label className="text-[12.5px] font-semibold text-ink">
                   Nama Produk
                 </label>
                 <Input
@@ -209,9 +207,8 @@ export function ProductFormModal({
                 )}
               </div>
 
-              {/* Description */}
               <div className="space-y-1.5">
-                <label className="text-[12.5px] font-medium text-ink">
+                <label className="text-[12.5px] font-semibold text-ink">
                   Deskripsi Singkat
                 </label>
                 <Textarea
@@ -221,13 +218,12 @@ export function ProductFormModal({
                 />
               </div>
 
-              {/* Image URL + Preview */}
               <div className="space-y-1.5">
-                <label className="text-[12.5px] font-medium text-ink">
+                <label className="text-[12.5px] font-semibold text-ink">
                   URL Gambar Produk
                 </label>
                 <div className="flex gap-3 items-start">
-                  <div className="h-12 w-12 rounded-[12px] overflow-hidden bg-obsidian-800 border border-white/[0.1] shrink-0 flex items-center justify-center">
+                  <div className="h-12 w-12 rounded-[14px] overflow-hidden bg-cream-200 border border-ink/[0.08] shrink-0 flex items-center justify-center">
                     {previewUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -258,10 +254,9 @@ export function ProductFormModal({
                 </div>
               </div>
 
-              {/* Prices */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-[12.5px] font-medium text-ink">
+                  <label className="text-[12.5px] font-semibold text-ink">
                     Harga Asli (Rp)
                   </label>
                   <Input
@@ -279,7 +274,7 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[12.5px] font-medium text-ink">
+                  <label className="text-[12.5px] font-semibold text-ink">
                     Harga Promo (Rp)
                   </label>
                   <Input
@@ -298,7 +293,7 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[12.5px] font-medium text-ink">
+                  <label className="text-[12.5px] font-semibold text-ink">
                     Tambah Large (Rp)
                   </label>
                   <Input
@@ -310,10 +305,9 @@ export function ProductFormModal({
                 </div>
               </div>
 
-              {/* Sizes + Sort Order */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
                 <div className="space-y-1.5">
-                  <label className="text-[12.5px] font-medium text-ink">
+                  <label className="text-[12.5px] font-semibold text-ink">
                     Ukuran Tersedia
                   </label>
                   <Controller
@@ -337,10 +331,10 @@ export function ProductFormModal({
                                 type="button"
                                 onClick={() => toggle(s)}
                                 className={cn(
-                                  "flex-1 h-11 rounded-[12px] border text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition-all",
+                                  "flex-1 h-11 rounded-full border text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all",
                                   active
-                                    ? "bg-gold/15 border-gold/50 text-gold-light"
-                                    : "bg-obsidian-800 border-white/[0.08] text-ink-secondary"
+                                    ? "bg-espresso border-espresso text-cream-50"
+                                    : "bg-white border-ink/[0.1] text-ink-secondary"
                                 )}
                               >
                                 {active && <Check className="h-3.5 w-3.5" />}
@@ -360,18 +354,13 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[12.5px] font-medium text-ink">
-                    Urutan Tampil (sortOrder)
+                  <label className="text-[12.5px] font-semibold text-ink">
+                    Urutan Tampil
                   </label>
-                  <Input
-                    type="number"
-                    min={0}
-                    {...register("sortOrder")}
-                  />
+                  <Input type="number" min={0} {...register("sortOrder")} />
                 </div>
               </div>
 
-              {/* Toggles */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                 {[
                   { name: "isActive" as const, label: "Aktif" },
@@ -388,16 +377,16 @@ export function ProductFormModal({
                         type="button"
                         onClick={() => field.onChange(!field.value)}
                         className={cn(
-                          "h-11 rounded-[12px] border px-2.5 text-[12px] font-medium inline-flex items-center justify-center gap-1.5 transition-all",
+                          "h-10 rounded-full border px-2.5 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all",
                           field.value
-                            ? "bg-gold/14 border-gold/45 text-gold-light"
-                            : "bg-obsidian-800 border-white/[0.08] text-ink-tertiary"
+                            ? "bg-obsidian border-obsidian text-cream-50"
+                            : "bg-white border-ink/[0.1] text-ink-tertiary"
                         )}
                       >
                         <span
                           className={cn(
                             "h-2 w-2 rounded-full",
-                            field.value ? "bg-gold" : "bg-white/20"
+                            field.value ? "bg-gold" : "bg-ink/20"
                           )}
                         />
                         {toggle.label}
@@ -407,7 +396,7 @@ export function ProductFormModal({
                 ))}
               </div>
 
-              <div className="pt-3 flex items-center justify-end gap-2.5 border-t border-white/[0.08]">
+              <div className="pt-4 flex items-center justify-end gap-2.5 border-t border-ink/[0.07]">
                 <Button type="button" variant="secondary" onClick={onClose}>
                   Batal
                 </Button>

@@ -60,10 +60,13 @@ export const productSchema = z
     image: z
       .string()
       .trim()
-      .url("Masukkan URL gambar yang valid (https://...)")
+      .min(1, "Masukkan URL atau path gambar yang valid")
       .refine(
-        (url) => url.startsWith("https://") || url.startsWith("http://"),
-        "URL harus diawali http:// atau https://"
+        (url) =>
+          url.startsWith("https://") ||
+          url.startsWith("http://") ||
+          url.startsWith("/images/"),
+        "Gunakan URL https://... atau path lokal /images/..."
       ),
     basePrice: z.coerce
       .number()

@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import {
-  Check,
+  ArrowLeft,
   Flame,
+  Heart,
   Minus,
   Plus,
+  Share2,
+  ShoppingBag,
   Snowflake,
   Sparkles,
-  X,
+  Star,
 } from "lucide-react";
 import type {
   IceLevelOption,
@@ -22,17 +25,35 @@ import {
   FALLBACK_COFFEE_IMAGE,
   ICE_LEVEL_OPTIONS,
   SUGAR_LEVEL_OPTIONS,
+  getBrandTheme,
+  getProductRating,
+  isCutoutImage,
 } from "@/lib/constants";
-import { calcDiscountPercent, calcProductUnitPrices, formatRupiah } from "@/lib/format";
+import {
+  calcDiscountPercent,
+  calcProductUnitPrices,
+  formatRupiah,
+} from "@/lib/format";
 import { useUIStore } from "@/store/useUIStore";
 import { useCartStore } from "@/store/useCartStore";
-import { Badge } from "@/components/ui/Badge";
+import { useMounted } from "@/hooks/useMounted";
+import { LazyImage } from "@/components/ui/LazyImage";
 import { cn } from "@/lib/utils";
 
+const SUGAR_FILL: Record<SugarLevelOption, number> = {
+  "No Sugar": 10,
+  "Less Sugar": 42,
+  Normal: 72,
+  Extra: 100,
+};
+
 export function ProductSheet() {
+  const mounted = useMounted();
   const product = useUIStore((s) => s.activeProduct);
   const closeSheet = useUIStore((s) => s.closeProductSheet);
   const addToast = useUIStore((s) => s.addToast);
+  const favoriteIds = useUIStore((s) => s.favoriteIds);
+  const toggleFavorite = useUIStore((s) => s.toggleFavorite);
   const addItem = useCartStore((s) => s.addItem);
 
   const [size, setSize] = useState<SizeOption>("Regular");
@@ -40,7 +61,6 @@ export function ProductSheet() {
   const [iceLevel, setIceLevel] = useState<IceLevelOption>("Normal");
   const [sugarLevel, setSugarLevel] = useState<SugarLevelOption>("Normal");
   const [qty, setQty] = useState(1);
-  const [imgSrc, setImgSrc] = useState(FALLBACK_COFFEE_IMAGE);
 
   useEffect(() => {
     if (!product) return;
@@ -49,10 +69,8 @@ export function ProductSheet() {
     setIceLevel("Normal");
     setSugarLevel("Normal");
     setQty(1);
-    setImgSrc(product.image);
   }, [product]);
 
-  // Lock background scroll & support Escape key
   useEffect(() => {
     if (!product) return;
     const prevOverflow = document.body.style.overflow;
@@ -72,8 +90,31 @@ export function ProductSheet() {
     _event: MouseEvent | TouchEvent | PointerEvent,
     info: PanInfo
   ) => {
-    if (info.offset.y > 110 || info.velocity.y > 500) {
+    if (info.offset.y > 110 || info.velocity.y > 520) {
       closeSheet();
+    }
+  };
+
+  const handleShare = async () => {
+    if (!product) return;
+    const shareText = `${product.name} (${product.brand}) — pesan cepat lewat IKYY JASDOR!`;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: product.name,
+          text: shareText,
+          url: window.location.href,
+        });
+      } else {
+        await navigator.clipboard.writeText(`${shareText} ${window.location.href}`);
+        addToast({
+          title: "Link menu disalin",
+          description: "Siap dibagikan ke teman ngopimu.",
+          variant: "gold",
+        });
+      }
+    } catch {
+      // User dismissed share sheet
     }
   };
 
@@ -101,14 +142,17 @@ export function ProductSheet() {
     ].filter(Boolean);
 
     addToast({
-      title: `Ditambahkan: ${product.name}`,
+      title: `Masuk ke pesanan: ${product.name}`,
       description: summaryParts.join(" · "),
-      variant: "gold",
+      variant: "success",
     });
 
     closeSheet();
   };
 
+  const theme = product ? getBrandTheme(product.brand) : null;
+  const rating = product ? getProductRating(product.id) : "4.9";
+  const isFav = mounted && product ? favoriteIds.includes(product.id) : false;
   const largeDelta = product?.largePriceDelta ?? DEFAULT_LARGE_PRICE_DELTA;
   const pricing = product
     ? calcProductUnitPrices(product, size)
@@ -120,17 +164,19 @@ export function ProductSheet() {
   const discountPct = pricing.hasPromo
     ? calcDiscountPercent(pricing.normalPrice, pricing.effectivePrice)
     : 0;
-  const showIceSection = Boolean(product?.hasTemperature && temperature === "Ice");
+  const showIceSection = Boolean(
+    product?.hasTemperature && temperature === "Ice"
+  );
   const showSugarSection = product ? product.hasSugarLevel !== false : false;
 
   return (
     <AnimatePresence>
-      {product && (
+      {product && theme && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Kustomisasi ${product.name}`}
-          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center"
+          aria-label={`Detail ${product.name}`}
+          className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center"
         >
           {/* Backdrop */}
           <motion.div
@@ -139,123 +185,211 @@ export function ProductSheet() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24 }}
             onClick={closeSheet}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-obsidian/60 backdrop-blur-sm"
           />
 
           {/* Sheet / Modal */}
           <motion.div
-            initial={{ y: "100%", opacity: 0.8 }}
+            initial={{ y: "100%", opacity: 0.92 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0.6 }}
+            exit={{ y: "100%", opacity: 0.8 }}
             transition={{ type: "spring", stiffness: 360, damping: 34 }}
             drag="y"
             dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.45 }}
+            dragElastic={{ top: 0, bottom: 0.4 }}
             onDragEnd={handleDragEnd}
-            className="relative w-full sm:max-w-lg max-h-[92dvh] flex flex-col rounded-t-[28px] sm:rounded-[26px] bg-obsidian-850 border-t sm:border border-white/[0.1] shadow-elevated overflow-hidden"
+            style={{ backgroundColor: theme.tintBg }}
+            className="relative w-full sm:max-w-[490px] max-h-[94dvh] flex flex-col rounded-t-[36px] sm:rounded-[32px] shadow-dock overflow-hidden"
           >
-            {/* Drag handle (mobile) */}
-            <div className="sm:hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-10 h-1 rounded-full bg-white/35" />
+            {/* Floating Top Actions (Back / Favorite / Share) */}
+            <div className="absolute top-4 inset-x-4 z-20 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={closeSheet}
+                aria-label="Kembali"
+                className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md shadow-soft flex items-center justify-center text-ink hover:bg-white transition-colors"
+              >
+                <ArrowLeft className="h-5 w-5" strokeWidth={2.2} />
+              </button>
 
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={closeSheet}
-              aria-label="Tutup kustomisasi"
-              className="absolute top-3.5 right-3.5 z-20 h-9 w-9 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center text-ink hover:bg-black/80 transition-colors"
-            >
-              <X className="h-4.5 w-4.5" />
-            </button>
-
-            {/* Scrollable Content */}
-            <div className="overflow-y-auto flex-1 overscroll-contain">
-              {/* Hero Image */}
-              <div className="relative h-60 sm:h-64 w-full bg-obsidian-800">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imgSrc}
-                  alt={product.name}
-                  onError={() => {
-                    if (imgSrc !== FALLBACK_COFFEE_IMAGE) {
-                      setImgSrc(FALLBACK_COFFEE_IMAGE);
-                    }
+              <div className="flex items-center gap-2">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.76 }}
+                  onClick={() => {
+                    const added = toggleFavorite(product.id);
+                    addToast({
+                      title: added
+                        ? "Disimpan ke Favorit"
+                        : "Dihapus dari Favorit",
+                      description: product.name,
+                      variant: added ? "gold" : "info",
+                    });
                   }}
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian-850 via-obsidian-850/20 to-black/25" />
+                  aria-label={isFav ? "Hapus favorit" : "Simpan favorit"}
+                  className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md shadow-soft flex items-center justify-center text-ink hover:bg-white transition-colors"
+                >
+                  <Heart
+                    className={cn(
+                      "h-5 w-5 transition-colors",
+                      isFav ? "fill-danger text-danger" : "text-ink"
+                    )}
+                  />
+                </motion.button>
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  aria-label="Bagikan menu"
+                  className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md shadow-soft flex items-center justify-center text-ink hover:bg-white transition-colors"
+                >
+                  <Share2 className="h-4.5 w-4.5" strokeWidth={2} />
+                </button>
+              </div>
+            </div>
 
-                <div className="absolute bottom-3 left-5 flex flex-wrap items-center gap-1.5">
-                  <Badge variant="gold">{product.brand}</Badge>
+            {/* Scrollable Body */}
+            <div className="overflow-y-auto flex-1 overscroll-contain">
+              {/* Brand-Tinted Hero Photo Backdrop (Brewly + Cuppio inspired) */}
+              <div
+                style={{ backgroundColor: theme.tintBg }}
+                className="relative h-[268px] sm:h-[288px] w-full flex items-center justify-center pt-6 pb-8 px-6"
+              >
+                {/* Soft decorative ring */}
+                <div className="absolute h-52 w-52 rounded-full bg-white/45 blur-xl" />
+
+                <motion.div
+                  initial={{ scale: 0.88, opacity: 0, y: 14 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                  className="relative h-52 w-52 sm:h-56 sm:w-56 rounded-[34px] overflow-hidden border-[5px] border-white/90 shadow-float bg-white"
+                >
+                  <LazyImage
+                    src={product.image}
+                    alt={product.name}
+                    fallbackSrc={FALLBACK_COFFEE_IMAGE}
+                    priority
+                    className={
+                      isCutoutImage(product.image)
+                        ? "object-contain p-4 drop-shadow-[0_14px_20px_rgba(20,22,21,0.18)]"
+                        : "object-cover"
+                    }
+                  />
+                </motion.div>
+
+                {/* Vertical floating badge stack on left */}
+                <div className="absolute left-5 bottom-12 flex flex-col gap-1.5">
                   {discountPct > 0 && (
-                    <Badge variant="promo">Hemat {discountPct}%</Badge>
+                    <span className="rounded-full bg-danger text-white px-2.5 py-1 text-[11px] font-bold shadow-sm">
+                      -{discountPct}%
+                    </span>
                   )}
                   {product.isNew && (
-                    <Badge variant="new">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-obsidian text-gold-light px-2.5 py-1 text-[10.5px] font-bold shadow-sm">
                       <Sparkles className="h-2.5 w-2.5" />
                       New
-                    </Badge>
+                    </span>
                   )}
                 </div>
               </div>
 
-              <div className="px-5 pt-4 pb-6 space-y-6">
-                {/* Title & Description */}
-                <div>
-                  <h2 className="font-serif text-[26px] font-semibold leading-tight text-ink">
-                    {product.name}
-                  </h2>
+              {/* Curved Crisp White Panel */}
+              <div className="relative -mt-6 rounded-t-[36px] bg-white px-6 pt-7 pb-6 space-y-6 shadow-[0_-12px_32px_rgba(20,22,21,0.06)]">
+                <div className="mx-auto -mt-4 mb-2 w-10 h-1 rounded-full bg-ink/10 sm:hidden" />
+
+                {/* Title + Price Row */}
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <p
+                        style={{ color: theme.accentHex }}
+                        className="text-[11px] font-bold uppercase tracking-wider"
+                      >
+                        {product.brand} · {product.category}
+                      </p>
+                      <h2 className="mt-0.5 font-serif text-[26px] font-bold leading-tight text-ink">
+                        {product.name}
+                      </h2>
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <p className="text-[22px] font-extrabold text-ink leading-none tabular-nums">
+                        {formatRupiah(pricing.effectivePrice)}
+                      </p>
+                      {pricing.hasPromo && (
+                        <p className="mt-1 text-[12px] text-ink-tertiary line-through tabular-nums">
+                          {formatRupiah(pricing.normalPrice)}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Rating + Savings */}
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2.5 py-0.5 text-[12px] font-bold text-[#7B590F]">
+                      <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+                      {rating}
+                    </span>
+                    {pricing.hasPromo && (
+                      <span className="rounded-full bg-success-soft text-success px-2.5 py-0.5 text-[11.5px] font-semibold">
+                        Hemat {formatRupiah(totalUnitSavings)}
+                      </span>
+                    )}
+                  </div>
+
                   {product.description && (
-                    <p className="mt-1.5 text-[13.5px] text-ink-secondary leading-relaxed">
+                    <p className="pt-1 text-[13.5px] text-ink-secondary leading-relaxed">
                       {product.description}
                     </p>
                   )}
-                  <div className="mt-3 flex items-baseline gap-2.5">
-                    <span className="text-[22px] font-bold text-gold-light">
-                      {formatRupiah(pricing.effectivePrice)}
-                    </span>
-                    {pricing.hasPromo && (
-                      <>
-                        <span className="text-[14px] text-ink-tertiary line-through">
-                          {formatRupiah(pricing.normalPrice)}
-                        </span>
-                        <span className="text-[12px] font-medium text-success">
-                          Hemat {formatRupiah(totalUnitSavings)}
-                        </span>
-                      </>
-                    )}
-                  </div>
                 </div>
 
-                <div className="h-px bg-white/[0.07]" />
-
-                {/* Size Selector */}
+                {/* Size Selector (Brewly/Cuppio Pill Cards with ml) */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <p className="text-[13px] font-semibold text-ink">
+                    <p className="text-[13.5px] font-bold text-ink">
                       Ukuran Cup
                     </p>
-                    <span className="text-[11px] text-ink-tertiary">Wajib</span>
+                    <span className="text-[11px] font-semibold text-ink-tertiary">
+                      Wajib dipilih
+                    </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 gap-3">
                     {product.availableSizes.map((opt) => {
                       const active = size === opt;
+                      const isFood = product.category === "Food";
                       return (
                         <button
                           key={opt}
                           type="button"
                           onClick={() => setSize(opt)}
                           className={cn(
-                            "relative h-12 rounded-[14px] border px-4 flex items-center justify-between text-[14px] font-medium transition-all",
+                            "rounded-[20px] px-4 py-3 border-2 flex items-center justify-between transition-all",
                             active
-                              ? "bg-gold/14 border-gold/60 text-gold-light shadow-gold-sm"
-                              : "bg-obsidian-800 border-white/[0.08] text-ink-secondary hover:text-ink"
+                              ? "bg-espresso border-espresso text-cream-50 shadow-pill"
+                              : "bg-cream-100 border-transparent text-ink hover:border-espresso/25"
                           )}
                         >
-                          <span className="flex items-center gap-2">
-                            {active && <Check className="h-4 w-4 shrink-0" />}
-                            {opt}
-                          </span>
-                          <span className="text-[12px] text-ink-tertiary">
+                          <div className="text-left">
+                            <p className="text-[14px] font-bold leading-tight">
+                              {opt}
+                            </p>
+                            {!isFood && (
+                              <p
+                                className={cn(
+                                  "text-[11px] mt-0.5",
+                                  active ? "text-white/70" : "text-ink-tertiary"
+                                )}
+                              >
+                                {opt === "Large" ? "473 ml" : "355 ml"}
+                              </p>
+                            )}
+                          </div>
+                          <span
+                            className={cn(
+                              "text-[11.5px] font-bold tabular-nums",
+                              active ? "text-gold-light" : "text-roast"
+                            )}
+                          >
                             {opt === "Large" && largeDelta > 0
                               ? `+${formatRupiah(largeDelta)}`
                               : "Standar"}
@@ -269,10 +403,10 @@ export function ProductSheet() {
                 {/* Temperature Selector */}
                 {product.hasTemperature && (
                   <div className="space-y-2.5">
-                    <p className="text-[13px] font-semibold text-ink">
+                    <p className="text-[13.5px] font-bold text-ink">
                       Temperatur
                     </p>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-3">
                       {(["Ice", "Hot"] as TemperatureOption[]).map((opt) => {
                         const active = temperature === opt;
                         const Icon = opt === "Ice" ? Snowflake : Flame;
@@ -282,10 +416,10 @@ export function ProductSheet() {
                             type="button"
                             onClick={() => setTemperature(opt)}
                             className={cn(
-                              "h-12 rounded-[14px] border px-4 flex items-center justify-center gap-2 text-[14px] font-medium transition-all",
+                              "h-12 rounded-full border-2 flex items-center justify-center gap-2 text-[14px] font-semibold transition-all",
                               active
-                                ? "bg-gold/14 border-gold/60 text-gold-light shadow-gold-sm"
-                                : "bg-obsidian-800 border-white/[0.08] text-ink-secondary hover:text-ink"
+                                ? "bg-obsidian border-obsidian text-cream-50 shadow-soft"
+                                : "bg-cream-100 border-transparent text-ink-secondary hover:text-ink"
                             )}
                           >
                             <Icon className="h-4 w-4" />
@@ -308,7 +442,7 @@ export function ProductSheet() {
                       className="overflow-hidden"
                     >
                       <div className="space-y-2.5">
-                        <p className="text-[13px] font-semibold text-ink">
+                        <p className="text-[13.5px] font-bold text-ink">
                           Level Es
                         </p>
                         <div className="grid grid-cols-3 gap-2">
@@ -320,10 +454,10 @@ export function ProductSheet() {
                                 type="button"
                                 onClick={() => setIceLevel(opt)}
                                 className={cn(
-                                  "h-11 rounded-[13px] border text-[13px] font-medium transition-all",
+                                  "h-11 rounded-full border text-[13px] font-semibold transition-all",
                                   active
-                                    ? "bg-gold/14 border-gold/60 text-gold-light"
-                                    : "bg-obsidian-800 border-white/[0.08] text-ink-secondary hover:text-ink"
+                                    ? "bg-espresso border-espresso text-cream-50 shadow-sm"
+                                    : "bg-cream-100 border-transparent text-ink-secondary hover:text-ink"
                                 )}
                               >
                                 {opt}
@@ -336,12 +470,27 @@ export function ProductSheet() {
                   )}
                 </AnimatePresence>
 
-                {/* Sugar Level */}
+                {/* Sugar Level with Animated Sweetness Bar */}
                 {showSugarSection && (
                   <div className="space-y-2.5">
-                    <p className="text-[13px] font-semibold text-ink">
-                      Level Gula
-                    </p>
+                    <div className="flex items-center justify-between">
+                      <p className="text-[13.5px] font-bold text-ink">
+                        Level Gula
+                      </p>
+                      <span className="text-[11.5px] font-semibold text-roast">
+                        {sugarLevel}
+                      </span>
+                    </div>
+
+                    {/* Visual sweetness bar */}
+                    <div className="h-1.5 w-full rounded-full bg-cream-200 overflow-hidden">
+                      <motion.div
+                        animate={{ width: `${SUGAR_FILL[sugarLevel]}%` }}
+                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                        className="h-full rounded-full bg-gradient-to-r from-espresso via-gold to-roast"
+                      />
+                    </div>
+
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {SUGAR_LEVEL_OPTIONS.map((opt) => {
                         const active = sugarLevel === opt;
@@ -351,10 +500,10 @@ export function ProductSheet() {
                             type="button"
                             onClick={() => setSugarLevel(opt)}
                             className={cn(
-                              "h-11 rounded-[13px] border px-2 text-[12.5px] font-medium transition-all whitespace-nowrap",
+                              "h-10 rounded-full border px-2 text-[12px] font-semibold transition-all whitespace-nowrap",
                               active
-                                ? "bg-gold/14 border-gold/60 text-gold-light"
-                                : "bg-obsidian-800 border-white/[0.08] text-ink-secondary hover:text-ink"
+                                ? "bg-roast border-roast text-white shadow-sm"
+                                : "bg-cream-100 border-transparent text-ink-secondary hover:text-ink"
                             )}
                           >
                             {opt}
@@ -367,41 +516,44 @@ export function ProductSheet() {
               </div>
             </div>
 
-            {/* Sticky Footer Actions */}
-            <div className="border-t border-white/[0.08] bg-obsidian-900/95 backdrop-blur-xl px-5 py-4 safe-bottom flex items-center gap-3">
+            {/* Bottom Action Bar (Brewly inspired) */}
+            <div className="bg-white border-t border-ink/[0.06] px-5 py-4 safe-bottom flex items-center gap-3">
               {/* Qty Stepper */}
-              <div className="h-12 rounded-[14px] bg-obsidian-800 border border-white/[0.1] px-1.5 flex items-center gap-2 shrink-0">
+              <div className="h-13 rounded-full bg-cream-200 p-1 flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Kurangi jumlah"
                   disabled={qty <= 1}
-                  className="h-9 w-9 rounded-[10px] flex items-center justify-center text-ink hover:bg-white/[0.08] disabled:opacity-35 transition-colors"
+                  className="h-10 w-10 rounded-full bg-white text-ink shadow-sm flex items-center justify-center disabled:opacity-40 hover:bg-cream-50 transition-colors"
                 >
-                  <Minus className="h-4 w-4" />
+                  <Minus className="h-4 w-4" strokeWidth={2.4} />
                 </button>
-                <span className="w-6 text-center text-[15px] font-bold text-ink tabular-nums">
+                <span className="w-6 text-center text-[16px] font-extrabold text-ink tabular-nums">
                   {qty}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(99, q + 1))}
                   aria-label="Tambah jumlah"
-                  className="h-9 w-9 rounded-[10px] flex items-center justify-center text-ink hover:bg-white/[0.08] transition-colors"
+                  className="h-10 w-10 rounded-full bg-white text-ink shadow-sm flex items-center justify-center hover:bg-cream-50 transition-colors"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4" strokeWidth={2.4} />
                 </button>
               </div>
 
               {/* Add to Order Button */}
               <motion.button
                 type="button"
-                whileTap={{ scale: 0.97 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={handleAdd}
-                className="flex-1 h-12 rounded-[14px] bg-gold-gradient text-obsidian-950 font-semibold text-[14px] px-4 shadow-gold-sm hover:brightness-105 transition-all flex items-center justify-between gap-2"
+                className="flex-1 h-12 rounded-full bg-espresso text-cream-50 font-semibold text-[14px] px-5 shadow-pill hover:bg-espresso-light transition-colors flex items-center justify-between gap-2"
               >
-                <span className="truncate">Tambah ke Pesanan</span>
-                <span className="font-bold tabular-nums shrink-0">
+                <span className="inline-flex items-center gap-2 truncate">
+                  <ShoppingBag className="h-4 w-4 text-gold-light shrink-0" />
+                  <span className="truncate">Tambah Order</span>
+                </span>
+                <span className="font-bold tabular-nums shrink-0 text-gold-light">
                   {formatRupiah(pricing.effectivePrice * qty)}
                 </span>
               </motion.button>

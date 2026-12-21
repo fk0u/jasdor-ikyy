@@ -18,54 +18,100 @@ export const DEFAULT_ADMIN_PASSWORD =
   process.env.ADMIN_PASSWORD || "ikyyjasdor2025";
 
 /** Biaya Layanan & Tambahan */
-export const SERVICE_FEE = 1000; // Biaya Jasa flat per order
-export const DELIVERY_FEE = 12000; // Biaya Delivery (+Rp12.000)
-export const BAG_FEE = 8000; // Biaya Tas (+Rp8.000), hanya jika Delivery aktif
+export const SERVICE_FEE = 1000;
+export const DELIVERY_FEE = 12000;
+export const BAG_FEE = 8000;
 export const DEFAULT_LARGE_PRICE_DELTA = 5000;
 
-export const BRANDS: {
+export interface BrandTheme {
   name: BrandName;
   shortName: string;
   tagline: string;
   accentHex: string;
+  tintBg: string; // Soft pastel hero backdrop (inspired by Cuppio + Brewly)
+  tintBorder: string;
+  tintBadgeBg: string;
+  tintBadgeText: string;
   signature: string;
-}[] = [
+  rating: string;
+}
+
+export const BRANDS: BrandTheme[] = [
   {
     name: "Fore",
     shortName: "Fore",
     tagline: "Arabica modern & signature latte lembut",
-    accentHex: "#4ADE80",
+    accentHex: "#1B3B2E",
+    tintBg: "#E3EFE8",
+    tintBorder: "#C6DDD0",
+    tintBadgeBg: "#1B3B2E",
+    tintBadgeText: "#FAF6F0",
     signature: "Bumi Latte · Aren Latte",
+    rating: "4.9",
   },
   {
     name: "Kopi Kenangan",
     shortName: "Kenangan",
     tagline: "Kopi susu gula aren ikonik favorit harian",
-    accentHex: "#F59E0B",
+    accentHex: "#8B4B24",
+    tintBg: "#F9E7D6",
+    tintBorder: "#EDD0B5",
+    tintBadgeBg: "#8B4B24",
+    tintBadgeText: "#FFFDF9",
     signature: "Kenangan Mantan · Thai Tea",
+    rating: "4.8",
   },
   {
     name: "Janji Jiwa",
     shortName: "Janji Jiwa",
     tagline: "Classic kopi & toast hangat dari hati",
-    accentHex: "#E5E7EB",
+    accentHex: "#214A78",
+    tintBg: "#E5EFF9",
+    tintBorder: "#C8DCF1",
+    tintBadgeBg: "#1E3A5F",
+    tintBadgeText: "#FAF6F0",
     signature: "Es Kopi Susu · Jiwa Toast",
+    rating: "4.8",
   },
   {
     name: "Tomoro Coffee",
     shortName: "Tomoro",
     tagline: "100% Arabica panggang segar & frappe creamy",
-    accentHex: "#FB923C",
+    accentHex: "#A86416",
+    tintBg: "#FBF0D4",
+    tintBorder: "#EEDBA7",
+    tintBadgeBg: "#8E5210",
+    tintBadgeText: "#FFFDF9",
     signature: "Tomoro Aren · Manuka Oat",
+    rating: "4.9",
   },
 ];
+
+export function getBrandTheme(brand: BrandName): BrandTheme {
+  return BRANDS.find((b) => b.name === brand) ?? BRANDS[0];
+}
 
 export const DEFAULT_CATEGORIES = [
   "Coffee",
   "Non-Coffee",
   "Frappe",
+  "Oatside",
+  "1 Liter",
+  "Toast",
+  "Bake",
   "Food",
+  "Snack",
+  "Rice & Noodle",
 ];
+
+/** PNG cutout (background transparan) vs foto studio penuh */
+export function isCutoutImage(src: string): boolean {
+  return (
+    src.startsWith("/images/kopi-kenangan/") ||
+    src.startsWith("/images/janji-jiwa/") ||
+    src.startsWith("/images/tomoro/")
+  );
+}
 
 export const TEMPERATURE_OPTIONS: {
   value: TemperatureOption;
@@ -98,48 +144,51 @@ export const PROMO_BANNERS: PromoBanner[] = [
   {
     id: "promo-fore-bumi",
     badge: "SIGNATURE HEMAT",
-    title: "Bumi Latte & Aren Series",
-    subtitle: "Diskon s/d 22% khusus pemesanan lewat IKYY JASDOR hari ini.",
-    ctaLabel: "Lihat Menu Fore",
+    title: "Bumi Latte & Aren",
+    subtitle: "Diskon s/d 22% khusus jastip lewat IKYY JASDOR hari ini.",
+    ctaLabel: "Lihat Fore",
     brandFilter: "Fore",
     accent: "gold",
-    image:
-      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/fore/fore-bumi-latte.webp",
   },
   {
     id: "promo-kenangan",
     badge: "BEST SELLER",
-    title: "Kopi Kenangan Mantan",
-    subtitle: "Pesan cepat tanpa antre, biaya jasa cuma Rp1.000 per order.",
+    title: "Kenangan Mantan",
+    subtitle: "Tanpa antre, biaya jasa cuma Rp1.000 per order.",
     ctaLabel: "Pesan Sekarang",
     brandFilter: "Kopi Kenangan",
     accent: "amber",
-    image:
-      "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/kopi-kenangan/kopi-kenangan-kopi-kenangan-mantan.webp",
   },
   {
     id: "promo-tomoro",
     badge: "ARABICA EDITION",
-    title: "Tomoro Coffee & Frappe",
-    subtitle: "Pilih level gula, es, dan ukuran favoritmu sebelum checkout.",
-    ctaLabel: "Jelajahi Tomoro",
+    title: "Tomoro & Frappe",
+    subtitle: "Atur level es, gula, & ukuran cup sesuai seleramu.",
+    ctaLabel: "Jelajahi",
     brandFilter: "Tomoro Coffee",
     accent: "emerald",
-    image:
-      "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/tomoro/tomoro-coffee-peach-americano.webp",
   },
   {
     id: "promo-janjijiwa",
     badge: "COMBO SANTAI",
-    title: "Janji Jiwa & Jiwa Toast",
-    subtitle: "Kopi hangat plus roti panggang renyah siap temani aktivitasmu.",
-    ctaLabel: "Lihat Janji Jiwa",
+    title: "Janji Jiwa & Toast",
+    subtitle: "Kopi hangat dan roti panggang renyah siap temani harimu.",
+    ctaLabel: "Lihat Menu",
     brandFilter: "Janji Jiwa",
     accent: "slate",
-    image:
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/janji-jiwa/janji-jiwa-signature-kopi-susu.webp",
   },
 ];
 
 export const FALLBACK_COFFEE_IMAGE =
   "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80";
+
+/** Deterministic subtle rating per product ID for rich visual cards */
+export function getProductRating(id: string): string {
+  const sum = id.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const tenths = [7, 8, 9, 8, 9, 7, 9, 8];
+  return `4.${tenths[sum % tenths.length]}`;
+}

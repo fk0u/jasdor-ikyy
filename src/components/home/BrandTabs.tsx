@@ -36,23 +36,23 @@ export function BrandTabs({ selected, onChange }: BrandTabsProps) {
             aria-selected={isActive}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "relative shrink-0 h-10 px-4 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap inline-flex items-center gap-2 border",
+              "relative shrink-0 h-10 px-4 rounded-full text-[13px] font-semibold transition-colors whitespace-nowrap inline-flex items-center gap-2 border",
               isActive
-                ? "text-obsidian-950 border-transparent font-semibold"
-                : "text-ink-secondary border-white/[0.08] bg-obsidian-800/70 hover:text-ink hover:border-white/[0.16]"
+                ? "text-cream-50 border-transparent"
+                : "text-ink-secondary border-ink/[0.08] bg-white hover:text-ink hover:border-ink/20 shadow-sm"
             )}
           >
             {isActive && (
               <motion.span
                 layoutId="activeBrandPill"
                 transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                className="absolute inset-0 rounded-full bg-gold-gradient shadow-gold-sm"
+                className="absolute inset-0 rounded-full bg-obsidian shadow-soft"
               />
             )}
             <span className="relative z-10 inline-flex items-center gap-2">
               {tab.dot && !isActive && (
                 <span
-                  className="h-1.5 w-1.5 rounded-full"
+                  className="h-2 w-2 rounded-full"
                   style={{ backgroundColor: tab.dot }}
                 />
               )}

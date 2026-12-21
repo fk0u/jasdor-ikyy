@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,6 +11,7 @@ import {
   Copy,
   Eye,
   MessageCircle,
+  ShieldCheck,
   ShoppingBag,
   Store,
   Trash2,
@@ -20,30 +21,24 @@ import {
 import { useCartStore } from "@/store/useCartStore";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
-import {
-  BAG_FEE,
-  DELIVERY_FEE,
-  POPULAR_OUTLETS,
-} from "@/lib/constants";
+import { BAG_FEE, DELIVERY_FEE, POPULAR_OUTLETS } from "@/lib/constants";
 import { calcOrderPricing, formatRupiah } from "@/lib/format";
 import {
   checkoutSchema,
   type CheckoutSchemaInput,
   type CheckoutSchemaOutput,
 } from "@/lib/validation";
-import {
-  buildWhatsAppUrl,
-  generateWhatsAppMessage,
-} from "@/lib/whatsapp";
-import { StickyHeader } from "@/components/layout/StickyHeader";
+import { buildWhatsAppUrl, generateWhatsAppMessage } from "@/lib/whatsapp";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CheckoutSummary } from "@/components/cart/CheckoutSummary";
+import { SwipeActionButton } from "@/components/ui/SwipeActionButton";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
 import { cn } from "@/lib/utils";
 
 export default function CartPage() {
   const mounted = useMounted();
+  const formRef = useRef<HTMLFormElement>(null);
   const items = useCartStore((s) => s.items);
   const lastName = useCartStore((s) => s.lastName);
   const lastOutlet = useCartStore((s) => s.lastOutlet);
@@ -52,6 +47,7 @@ export default function CartPage() {
   const removeItem = useCartStore((s) => s.removeItem);
   const clearCart = useCartStore((s) => s.clearCart);
   const setLastCustomer = useCartStore((s) => s.setLastCustomer);
+  const selectedOutlet = useUIStore((s) => s.selectedOutlet);
   const addToast = useUIStore((s) => s.addToast);
 
   const [showPreview, setShowPreview] = useState(false);
@@ -75,24 +71,22 @@ export default function CartPage() {
     },
   });
 
-  // Restore last customer info after hydration
   useEffect(() => {
     if (!mounted) return;
     reset({
       customerName: lastName || "",
       whatsapp: lastWhatsapp || "",
-      outlet: lastOutlet || "",
+      outlet: lastOutlet || selectedOutlet || "Big Mall Samarinda",
       notes: "",
       isDelivery: false,
       includeBag: false,
     });
-  }, [mounted, lastName, lastOutlet, lastWhatsapp, reset]);
+  }, [mounted, lastName, lastOutlet, lastWhatsapp, selectedOutlet, reset]);
 
   const isDelivery = watch("isDelivery") ?? false;
   const includeBag = watch("includeBag") ?? false;
   const watchedValues = watch();
 
-  // Auto-uncheck includeBag if delivery is unchecked
   useEffect(() => {
     if (!isDelivery && includeBag) {
       setValue("includeBag", false, { shouldValidate: true });
@@ -148,7 +142,6 @@ export default function CartPage() {
 
     const message = generateWhatsAppMessage(items, data, finalPricing);
     const waUrl = buildWhatsAppUrl(message);
-
     window.open(waUrl, "_blank", "noopener,noreferrer");
 
     addToast({
@@ -167,79 +160,65 @@ export default function CartPage() {
         variant: "gold",
       });
     } catch {
-      addToast({
-        title: "Gagal menyalin pesan",
-        variant: "error",
-      });
+      addToast({ title: "Gagal menyalin pesan", variant: "error" });
     }
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col">
-      <StickyHeader showBrandSwitcher={false} />
-
-      <main className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 pt-5 pb-16 safe-bottom">
-        {/* Back Link */}
-        <div className="flex items-center justify-between gap-3 mb-5">
+    <div className="min-h-[100dvh] flex flex-col bg-cream">
+      {/* Crisp Ivory Top Header */}
+      <header className="sticky top-0 z-40 glass-light border-b border-ink/[0.05] safe-top">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[13.5px] font-medium text-ink-secondary hover:text-gold-light transition-colors"
+            aria-label="Kembali ke menu"
+            className="h-10 w-10 rounded-full bg-white border border-ink/[0.08] shadow-sm flex items-center justify-center text-ink hover:border-espresso/35 transition-colors"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Kembali ke Menu</span>
+            <ArrowLeft className="h-5 w-5" strokeWidth={2.2} />
           </Link>
 
-          {mounted && items.length > 0 && (
+          <h1 className="font-serif text-[21px] font-bold text-ink">
+            Keranjang Order
+          </h1>
+
+          {mounted && items.length > 0 ? (
             <button
               type="button"
               onClick={() => {
                 clearCart();
-                addToast({
-                  title: "Keranjang dikosongkan",
-                  variant: "info",
-                });
+                addToast({ title: "Keranjang dikosongkan", variant: "info" });
               }}
-              className="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-tertiary hover:text-danger transition-colors"
+              aria-label="Kosongkan keranjang"
+              className="h-10 w-10 rounded-full bg-white border border-ink/[0.08] shadow-sm flex items-center justify-center text-ink-secondary hover:text-danger transition-colors"
             >
-              <Trash2 className="h-3.5 w-3.5" />
-              <span>Hapus Semua</span>
+              <Trash2 className="h-4.5 w-4.5" />
             </button>
+          ) : (
+            <div className="h-10 w-10" />
           )}
         </div>
+      </header>
 
-        <div className="mb-6">
-          <h1 className="font-serif text-[28px] sm:text-[34px] font-semibold leading-tight text-ink">
-            Pesanan Kamu
-          </h1>
-          <p className="mt-1 text-[13.5px] text-ink-secondary">
-            Periksa detail item & lengkapi data sebelum mengirim via WhatsApp.
-          </p>
-        </div>
-
-        {/* Loading / Hydration */}
+      <main className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 pt-5 pb-14 safe-bottom">
         {!mounted ? (
-          <div className="rounded-[22px] bg-obsidian-800/70 border border-white/[0.07] p-8 text-center text-ink-secondary text-sm">
+          <div className="rounded-[28px] bg-white border border-ink/[0.06] p-10 text-center text-ink-secondary text-sm shadow-soft">
             Memuat pesanan...
           </div>
         ) : items.length === 0 ? (
-          /* Empty State */
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-[26px] bg-obsidian-800/70 border border-white/[0.08] px-6 py-16 text-center flex flex-col items-center"
+            className="rounded-[32px] bg-white border border-ink/[0.06] px-6 py-16 text-center flex flex-col items-center shadow-card"
           >
-            <div className="h-16 w-16 rounded-[20px] bg-gold/12 border border-gold/30 flex items-center justify-center mb-5">
-              <ShoppingBag
-                className="h-8 w-8 text-gold-light"
-                strokeWidth={1.6}
-              />
+            <div className="h-16 w-16 rounded-full bg-cream-200 flex items-center justify-center mb-5">
+              <ShoppingBag className="h-8 w-8 text-espresso" strokeWidth={1.8} />
             </div>
-            <h2 className="font-serif text-[24px] font-semibold text-ink">
+            <h2 className="font-serif text-[26px] font-bold text-ink">
               Keranjang masih kosong
             </h2>
             <p className="mt-2 text-[14px] text-ink-secondary max-w-sm leading-relaxed">
-              Pilih kopi favorit dari Fore, Kopi Kenangan, Janji Jiwa, atau
-              Tomoro Coffee untuk mulai memesan.
+              Yuk pilih kopi favoritmu dari Fore, Kopi Kenangan, Janji Jiwa,
+              atau Tomoro Coffee.
             </p>
             <Link href="/" className="mt-6">
               <Button size="lg">
@@ -248,56 +227,34 @@ export default function CartPage() {
             </Link>
           </motion.div>
         ) : (
-          /* Filled Cart Layout */
           <form
+            ref={formRef}
             onSubmit={handleSubmit(onSubmit)}
             noValidate
             className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
           >
-            {/* Left Column: Items + Customer Form */}
-            <div className="lg:col-span-7 space-y-6">
-              {/* Items List */}
-              <section className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-[14px] font-semibold text-ink">
-                    Daftar Menu ({pricing.totalItems} item)
-                  </h2>
-                  <Link
-                    href="/"
-                    className="text-[12.5px] font-medium text-gold-light hover:underline"
-                  >
-                    + Tambah Lagi
-                  </Link>
+            {/* LEFT: Clean Ivory Form Card */}
+            <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
+              <section className="rounded-[28px] bg-white border border-ink/[0.06] p-5 sm:p-6 shadow-card space-y-5">
+                <div className="flex items-center gap-2.5 pb-3 border-b border-ink/[0.06]">
+                  <span className="h-9 w-9 rounded-full bg-espresso-soft text-espresso flex items-center justify-center">
+                    <Store className="h-4.5 w-4.5" />
+                  </span>
+                  <div>
+                    <h2 className="text-[15.5px] font-bold text-ink">
+                      Detail Pemesanan
+                    </h2>
+                    <p className="text-[11.5px] text-ink-secondary">
+                      Lengkapi data agar order diproses lebih cepat
+                    </p>
+                  </div>
                 </div>
 
-                <div className="space-y-3">
-                  <AnimatePresence initial={false}>
-                    {items.map((item) => (
-                      <CartItemRow
-                        key={item.cartKey}
-                        item={item}
-                        onUpdateQty={updateQuantity}
-                        onRemove={removeItem}
-                      />
-                    ))}
-                  </AnimatePresence>
-                </div>
-              </section>
-
-              {/* Form Data Pemesan */}
-              <section className="rounded-[22px] bg-obsidian-800/80 border border-white/[0.08] p-5 space-y-5">
-                <div className="flex items-center gap-2 pb-3 border-b border-white/[0.07]">
-                  <Store className="h-4.5 w-4.5 text-gold-light" />
-                  <h2 className="text-[15px] font-semibold text-ink">
-                    Detail Pemesanan
-                  </h2>
-                </div>
-
-                {/* Nama Lengkap */}
+                {/* Nama */}
                 <div className="space-y-1.5">
                   <label
                     htmlFor="customerName"
-                    className="text-[13px] font-medium text-ink"
+                    className="text-[13px] font-semibold text-ink"
                   >
                     Nama Lengkap <span className="text-danger">*</span>
                   </label>
@@ -319,7 +276,7 @@ export default function CartPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="whatsapp"
-                    className="text-[13px] font-medium text-ink"
+                    className="text-[13px] font-semibold text-ink"
                   >
                     Nomor WhatsApp{" "}
                     <span className="text-ink-tertiary font-normal">
@@ -346,7 +303,7 @@ export default function CartPage() {
                 <div className="space-y-2">
                   <label
                     htmlFor="outlet"
-                    className="text-[13px] font-medium text-ink"
+                    className="text-[13px] font-semibold text-ink"
                   >
                     Outlet / Cabang Tujuan{" "}
                     <span className="text-danger">*</span>
@@ -370,10 +327,10 @@ export default function CartPage() {
                             })
                           }
                           className={cn(
-                            "rounded-full px-2.5 py-1 text-[11px] font-medium border transition-colors",
+                            "rounded-full px-3 py-1 text-[11px] font-semibold border transition-colors",
                             active
-                              ? "bg-gold/15 border-gold/45 text-gold-light"
-                              : "bg-white/[0.04] border-white/[0.08] text-ink-secondary hover:text-ink hover:border-white/[0.16]"
+                              ? "bg-espresso border-espresso text-cream-50"
+                              : "bg-cream-100 border-ink/[0.06] text-ink-secondary hover:text-ink"
                           )}
                         >
                           {outlet}
@@ -392,7 +349,7 @@ export default function CartPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="notes"
-                    className="text-[13px] font-medium text-ink"
+                    className="text-[13px] font-semibold text-ink"
                   >
                     Catatan{" "}
                     <span className="text-ink-tertiary font-normal">
@@ -401,31 +358,25 @@ export default function CartPage() {
                   </label>
                   <Textarea
                     id="notes"
-                    placeholder="Contoh: Titip di lobi utama, minta sedotan tambahan..."
+                    placeholder="Contoh: Titip di lobi utama, sedotan tambahan..."
                     error={errors.notes?.message}
                     {...register("notes")}
                   />
-                  {errors.notes && (
-                    <p className="text-[12px] text-danger">
-                      {errors.notes.message}
-                    </p>
-                  )}
                 </div>
 
-                {/* Delivery & Bag Checkboxes */}
-                <div className="pt-2 space-y-2.5">
-                  <p className="text-[13px] font-medium text-ink inline-flex items-center gap-1.5">
-                    <Truck className="h-4 w-4 text-gold-light" />
+                {/* Delivery & Tas */}
+                <div className="pt-1 space-y-2.5">
+                  <p className="text-[13px] font-semibold text-ink inline-flex items-center gap-1.5">
+                    <Truck className="h-4 w-4 text-espresso" />
                     Opsi Pengantaran
                   </p>
 
-                  {/* Delivery */}
                   <label
                     className={cn(
-                      "flex items-center justify-between gap-3 rounded-[15px] border p-3.5 cursor-pointer transition-all",
+                      "flex items-center justify-between gap-3 rounded-[18px] border-2 p-3.5 cursor-pointer transition-all",
                       isDelivery
-                        ? "bg-gold/12 border-gold/45"
-                        : "bg-obsidian-900/70 border-white/[0.08] hover:border-white/[0.16]"
+                        ? "bg-espresso-soft border-espresso"
+                        : "bg-cream-100 border-transparent hover:border-espresso/25"
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -438,8 +389,8 @@ export default function CartPage() {
                         className={cn(
                           "h-5 w-5 rounded-[6px] border flex items-center justify-center shrink-0 transition-colors",
                           isDelivery
-                            ? "bg-gold-gradient border-gold text-obsidian-950"
-                            : "bg-obsidian-800 border-white/25"
+                            ? "bg-espresso border-espresso text-white"
+                            : "bg-white border-ink/25"
                         )}
                       >
                         {isDelivery && (
@@ -447,7 +398,7 @@ export default function CartPage() {
                         )}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-semibold text-ink">
+                        <p className="text-[13.5px] font-bold text-ink">
                           Delivery
                         </p>
                         <p className="text-[11.5px] text-ink-secondary">
@@ -455,20 +406,19 @@ export default function CartPage() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-[13px] font-semibold text-gold-light shrink-0 tabular-nums">
+                    <span className="text-[13px] font-bold text-espresso shrink-0 tabular-nums">
                       +{formatRupiah(DELIVERY_FEE)}
                     </span>
                   </label>
 
-                  {/* Bag (only active if Delivery checked) */}
                   <label
                     className={cn(
-                      "flex items-center justify-between gap-3 rounded-[15px] border p-3.5 transition-all",
+                      "flex items-center justify-between gap-3 rounded-[18px] border-2 p-3.5 transition-all",
                       !isDelivery
-                        ? "opacity-45 cursor-not-allowed bg-obsidian-900/40 border-white/[0.05]"
+                        ? "opacity-45 cursor-not-allowed bg-cream-100/70 border-transparent"
                         : includeBag
-                          ? "cursor-pointer bg-gold/12 border-gold/45"
-                          : "cursor-pointer bg-obsidian-900/70 border-white/[0.08] hover:border-white/[0.16]"
+                          ? "cursor-pointer bg-roast-soft border-roast"
+                          : "cursor-pointer bg-cream-100 border-transparent hover:border-roast/30"
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -482,8 +432,8 @@ export default function CartPage() {
                         className={cn(
                           "h-5 w-5 rounded-[6px] border flex items-center justify-center shrink-0 transition-colors",
                           isDelivery && includeBag
-                            ? "bg-gold-gradient border-gold text-obsidian-950"
-                            : "bg-obsidian-800 border-white/25"
+                            ? "bg-roast border-roast text-white"
+                            : "bg-white border-ink/25"
                         )}
                       >
                         {isDelivery && includeBag && (
@@ -491,7 +441,7 @@ export default function CartPage() {
                         )}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-semibold text-ink">
+                        <p className="text-[13.5px] font-bold text-ink">
                           Tambahan Tas
                         </p>
                         <p className="text-[11.5px] text-ink-secondary">
@@ -501,7 +451,7 @@ export default function CartPage() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-[13px] font-semibold text-gold-light shrink-0 tabular-nums">
+                    <span className="text-[13px] font-bold text-roast shrink-0 tabular-nums">
                       +{formatRupiah(BAG_FEE)}
                     </span>
                   </label>
@@ -509,37 +459,77 @@ export default function CartPage() {
               </section>
             </div>
 
-            {/* Right Column: Payment Summary & Submit */}
-            <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
-              <CheckoutSummary pricing={pricing} />
+            {/* RIGHT: Dramatic Curved Obsidian Cart Panel (Inspired by Reference Image 3 Left!) */}
+            <div className="lg:col-span-6 order-1 lg:order-2 lg:sticky lg:top-24">
+              <div className="rounded-[34px] bg-obsidian text-cream-50 p-5 sm:p-6 shadow-dock space-y-5">
+                <div className="mx-auto -mt-1 w-10 h-1 rounded-full bg-white/20" />
 
-              <div className="space-y-2.5">
-                <Button
-                  type="submit"
-                  size="lg"
-                  isLoading={isSubmitting}
-                  className="w-full h-14 text-[15px]"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  <span>Kirim Order via WhatsApp</span>
-                </Button>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.12em] text-gold-light font-bold">
+                      Ringkasan Pesanan
+                    </p>
+                    <h2 className="font-serif text-[22px] font-bold leading-tight">
+                      {pricing.totalItems} Item Dipilih
+                    </h2>
+                  </div>
+                  <Link
+                    href="/"
+                    className="rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-1.5 text-[12px] font-semibold text-cream-50 transition-colors"
+                  >
+                    + Tambah
+                  </Link>
+                </div>
 
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="md"
-                  onClick={() => setShowPreview(true)}
-                  className="w-full"
-                >
-                  <Eye className="h-4 w-4 text-gold" />
-                  <span>Pratinjau Format Pesan</span>
-                </Button>
+                {/* Items */}
+                <div className="max-h-[360px] overflow-y-auto pr-1">
+                  <AnimatePresence initial={false}>
+                    {items.map((item) => (
+                      <CartItemRow
+                        key={item.cartKey}
+                        item={item}
+                        onUpdateQty={updateQuantity}
+                        onRemove={removeItem}
+                      />
+                    ))}
+                  </AnimatePresence>
+                </div>
+
+                {/* Crisp White Receipt Card nested inside Dark Panel */}
+                <CheckoutSummary pricing={pricing} />
+
+                {/* Tactile Swipe-to-Checkout Pill Button */}
+                <div className="space-y-3 pt-1">
+                  <div className="rounded-[16px] bg-white/[0.06] border border-white/10 px-3.5 py-2.5 flex items-start gap-2.5">
+                    <ShieldCheck className="h-4.5 w-4.5 text-emerald-300 shrink-0 mt-0.5" />
+                    <p className="text-[11.5px] text-white/75 leading-relaxed">
+                      <span className="font-semibold text-cream-50">
+                        Aman & Transparan:
+                      </span>{" "}
+                      Stok dan total akhir dikonfirmasi dulu di WhatsApp resmi
+                      (+62 856-5484-8429) sebelum transfer. Foto struk asli
+                      outlet selalu disertakan.
+                    </p>
+                  </div>
+
+                  <SwipeActionButton
+                    label="Kirim Order WhatsApp"
+                    variant="white"
+                    isLoading={isSubmitting}
+                    icon={<MessageCircle className="h-5 w-5" />}
+                    onAction={() => formRef.current?.requestSubmit()}
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPreview(true)}
+                    className="w-full h-11 rounded-full bg-white/10 hover:bg-white/15 text-cream-50 text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <Eye className="h-4 w-4 text-gold-light" />
+                    <span>Pratinjau Format Pesan</span>
+                  </button>
+                </div>
               </div>
-
-              <p className="text-center text-[11.5px] text-ink-tertiary leading-relaxed px-2">
-                Dengan menekan kirim, WhatsApp akan terbuka dengan ringkasan
-                pesanan lengkap yang siap dikirim ke Kak Ikyy.
-              </p>
             </div>
           </form>
         )}
@@ -552,39 +542,39 @@ export default function CartPage() {
             role="dialog"
             aria-modal="true"
             aria-label="Pratinjau pesan WhatsApp"
-            className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center p-0 sm:p-4"
+            className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4"
           >
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowPreview(false)}
-              className="absolute inset-0 bg-black/75 backdrop-blur-md"
+              className="absolute inset-0 bg-obsidian/60 backdrop-blur-sm"
             />
             <motion.div
               initial={{ y: 40, opacity: 0, scale: 0.96 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 40, opacity: 0, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 400, damping: 32 }}
-              className="relative w-full sm:max-w-lg max-h-[85dvh] flex flex-col rounded-t-[26px] sm:rounded-[24px] bg-obsidian-850 border border-white/[0.1] shadow-elevated overflow-hidden"
+              className="relative w-full sm:max-w-lg max-h-[85dvh] flex flex-col rounded-t-[30px] sm:rounded-[28px] bg-white shadow-dock overflow-hidden"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
-                <h3 className="text-[15px] font-semibold text-ink">
-                  Pratinjau Pesan WhatsApp
+              <div className="flex items-center justify-between px-6 py-4 border-b border-ink/[0.06]">
+                <h3 className="font-serif text-[20px] font-bold text-ink">
+                  Pratinjau WhatsApp
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowPreview(false)}
                   aria-label="Tutup pratinjau"
-                  className="h-8 w-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-ink-secondary hover:text-ink"
+                  className="h-9 w-9 rounded-full bg-cream-200 flex items-center justify-center text-ink-secondary hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <pre className="flex-1 overflow-y-auto p-5 text-[12.5px] leading-relaxed font-mono text-ink whitespace-pre-wrap bg-obsidian-950/60">
+              <pre className="flex-1 overflow-y-auto p-5 text-[12.5px] leading-relaxed font-mono text-ink whitespace-pre-wrap bg-cream-100">
                 {previewMessage}
               </pre>
-              <div className="p-4 border-t border-white/[0.08] flex gap-2.5 safe-bottom">
+              <div className="p-4 border-t border-ink/[0.06] flex gap-2.5 safe-bottom bg-white">
                 <Button
                   type="button"
                   variant="secondary"

@@ -1,341 +1,5007 @@
 [
   {
-    "id": "fore-bumi-latte",
-    "brand": "Fore",
+    "id": "kopi-kenangan-bluebericano",
+    "brand": "Kopi Kenangan",
     "category": "Coffee",
-    "name": "Bumi Latte",
-    "description": "Espresso Arabica khas Fore berpadu susu segar lembut dan gula aren karamel aromatik yang manis seimbang.",
-    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 26000,
-    "promoPrice": 22000,
+    "name": "Bluebericano",
+    "image": "/images/kopi-kenangan/kopi-kenangan-bluebericano.webp",
+    "basePrice": 19000,
+    "promoPrice": 15000,
     "largePriceDelta": 5000,
     "isActive": true,
     "isNew": true,
-    "availableSizes": ["Regular", "Large"],
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
     "hasTemperature": true,
     "hasSugarLevel": true,
     "sortOrder": 1
   },
   {
-    "id": "fore-butterscotch-sea-salt",
-    "brand": "Fore",
+    "id": "kopi-kenangan-strawbericano",
+    "brand": "Kopi Kenangan",
     "category": "Coffee",
-    "name": "Butterscotch Sea Salt Latte",
-    "description": "Paduan gurih sea salt cream di atas latte butterscotch silky dengan karakter manis-asin modern.",
-    "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 33000,
-    "promoPrice": 28000,
+    "name": "Strawbericano",
+    "image": "/images/kopi-kenangan/kopi-kenangan-strawbericano.webp",
+    "basePrice": 19000,
+    "promoPrice": 15000,
     "largePriceDelta": 5000,
     "isActive": true,
     "isNew": true,
-    "availableSizes": ["Regular", "Large"],
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
     "hasTemperature": true,
     "hasSugarLevel": true,
     "sortOrder": 2
   },
   {
-    "id": "fore-aren-latte",
+    "id": "kopi-kenangan-creamy-cheesecake-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Creamy Cheesecake Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-creamy-cheesecake-latte.webp",
+    "basePrice": 22000,
+    "promoPrice": 17500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 3
+  },
+  {
+    "id": "kopi-kenangan-strawberry-cheesecake-frappe",
+    "brand": "Kopi Kenangan",
+    "category": "Frappe",
+    "name": "Strawberry Cheesecake Frappe",
+    "image": "/images/kopi-kenangan/kopi-kenangan-strawberry-cheesecake-frappe.webp",
+    "basePrice": 26000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 4
+  },
+  {
+    "id": "kopi-kenangan-blueberry-cheesecake-frappe",
+    "brand": "Kopi Kenangan",
+    "category": "Frappe",
+    "name": "Blueberry Cheesecake Frappe",
+    "image": "/images/kopi-kenangan/kopi-kenangan-blueberry-cheesecake-frappe.webp",
+    "basePrice": 26000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 5
+  },
+  {
+    "id": "kopi-kenangan-strawberry-cheesecake",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Strawberry Cheesecake",
+    "image": "/images/kopi-kenangan/kopi-kenangan-strawberry-cheesecake.webp",
+    "basePrice": 22500,
+    "promoPrice": 18500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 6
+  },
+  {
+    "id": "kopi-kenangan-cookies-n-cream-cheesecake",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Cookies n'cream Cheesecake",
+    "image": "/images/kopi-kenangan/kopi-kenangan-cookies-n-cream-cheesecake.webp",
+    "basePrice": 22500,
+    "promoPrice": 18500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 7
+  },
+  {
+    "id": "kopi-kenangan-cheese-cream-long-bread",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Cheese Cream Long Bread",
+    "image": "/images/kopi-kenangan/kopi-kenangan-cheese-cream-long-bread.webp",
+    "basePrice": 17500,
+    "promoPrice": 13500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 8
+  },
+  {
+    "id": "kopi-kenangan-vanilla-cream-long-bread",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Vanilla Cream Long Bread",
+    "image": "/images/kopi-kenangan/kopi-kenangan-vanilla-cream-long-bread.webp",
+    "basePrice": 16500,
+    "promoPrice": 13500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 9
+  },
+  {
+    "id": "kopi-kenangan-chocolate-cream-long-bread",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Chocolate Cream Long Bread",
+    "image": "/images/kopi-kenangan/kopi-kenangan-chocolate-cream-long-bread.webp",
+    "basePrice": 17500,
+    "promoPrice": 13500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "isNew": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 10
+  },
+  {
+    "id": "kopi-kenangan-kopi-kenangan-mantan",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Kopi Kenangan Mantan",
+    "image": "/images/kopi-kenangan/kopi-kenangan-kopi-kenangan-mantan.webp",
+    "basePrice": 19000,
+    "promoPrice": 15000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 11
+  },
+  {
+    "id": "kopi-kenangan-americano",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Americano",
+    "image": "/images/kopi-kenangan/kopi-kenangan-americano.webp",
+    "basePrice": 17000,
+    "promoPrice": 14500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 12
+  },
+  {
+    "id": "kopi-kenangan-spanish-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Spanish Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-spanish-latte.webp",
+    "basePrice": 20000,
+    "promoPrice": 15000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 13
+  },
+  {
+    "id": "kopi-kenangan-kopi-susu-black-aren",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Kopi Susu Black Aren",
+    "image": "/images/kopi-kenangan/kopi-kenangan-kopi-susu-black-aren.webp",
+    "basePrice": 22000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 14
+  },
+  {
+    "id": "kopi-kenangan-matcha-espresso",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Matcha Espresso",
+    "image": "/images/kopi-kenangan/kopi-kenangan-matcha-espresso.webp",
+    "basePrice": 27000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 15
+  },
+  {
+    "id": "kopi-kenangan-creamy-aren-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Creamy Aren Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-creamy-aren-latte.webp",
+    "basePrice": 23000,
+    "promoPrice": 16500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 16
+  },
+  {
+    "id": "kopi-kenangan-butterscotch-aren-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Butterscotch Aren Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-butterscotch-aren-latte.webp",
+    "basePrice": 21000,
+    "promoPrice": 15500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 17
+  },
+  {
+    "id": "kopi-kenangan-mocha-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Mocha Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-mocha-latte.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 18
+  },
+  {
+    "id": "kopi-kenangan-vanilla-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Vanilla Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-vanilla-latte.webp",
+    "basePrice": 27000,
+    "promoPrice": 18500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 19
+  },
+  {
+    "id": "kopi-kenangan-butterscotch-sea-salt-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Butterscotch Sea Salt Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-butterscotch-sea-salt-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 20
+  },
+  {
+    "id": "kopi-kenangan-avocado-coffee",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Avocado Coffee",
+    "image": "/images/kopi-kenangan/kopi-kenangan-avocado-coffee.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 21
+  },
+  {
+    "id": "kopi-kenangan-cappuccino",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Cappuccino",
+    "image": "/images/kopi-kenangan/kopi-kenangan-cappuccino.webp",
+    "basePrice": 23000,
+    "promoPrice": 16500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 22
+  },
+  {
+    "id": "kopi-kenangan-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-latte.webp",
+    "basePrice": 23000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 23
+  },
+  {
+    "id": "kopi-kenangan-cafe-malt-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Cafe Malt Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-cafe-malt-latte.webp",
+    "basePrice": 24000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 24
+  },
+  {
+    "id": "kopi-kenangan-caramel-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Caramel Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-caramel-latte.webp",
+    "basePrice": 27000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 25
+  },
+  {
+    "id": "kopi-kenangan-dua-shot-iced-shaken",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Dua Shot Iced Shaken",
+    "image": "/images/kopi-kenangan/kopi-kenangan-dua-shot-iced-shaken.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 26
+  },
+  {
+    "id": "kopi-kenangan-caramel-macchiato",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Caramel Macchiato",
+    "image": "/images/kopi-kenangan/kopi-kenangan-caramel-macchiato.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 27
+  },
+  {
+    "id": "kopi-kenangan-hazelnut-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Hazelnut Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-hazelnut-latte.webp",
+    "basePrice": 27000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 28
+  },
+  {
+    "id": "kopi-kenangan-og-aren-speculoos-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "OG Aren Speculoos Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-og-aren-speculoos-latte.webp",
+    "basePrice": 21000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 29
+  },
+  {
+    "id": "kopi-kenangan-pistachio-aren-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Coffee",
+    "name": "Pistachio Aren Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-pistachio-aren-latte.webp",
+    "basePrice": 20000,
+    "promoPrice": 15500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 30
+  },
+  {
+    "id": "kopi-kenangan-avocado-caramel",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Avocado Caramel",
+    "image": "/images/kopi-kenangan/kopi-kenangan-avocado-caramel.webp",
+    "basePrice": 26000,
+    "promoPrice": 20000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 31
+  },
+  {
+    "id": "kopi-kenangan-avocado-milk",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Avocado Milk",
+    "image": "/images/kopi-kenangan/kopi-kenangan-avocado-milk.webp",
+    "basePrice": 25000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 32
+  },
+  {
+    "id": "kopi-kenangan-caramel-dutch-choco",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Caramel Dutch Choco",
+    "image": "/images/kopi-kenangan/kopi-kenangan-caramel-dutch-choco.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 33
+  },
+  {
+    "id": "kopi-kenangan-dutch-chocolate",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Dutch Chocolate",
+    "image": "/images/kopi-kenangan/kopi-kenangan-dutch-chocolate.webp",
+    "basePrice": 27000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 34
+  },
+  {
+    "id": "kopi-kenangan-hazelnut-dutch-choco",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Hazelnut Dutch Choco",
+    "image": "/images/kopi-kenangan/kopi-kenangan-hazelnut-dutch-choco.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 35
+  },
+  {
+    "id": "kopi-kenangan-lemon-black-tea",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Lemon Black Tea",
+    "image": "/images/kopi-kenangan/kopi-kenangan-lemon-black-tea.webp",
+    "basePrice": 18000,
+    "promoPrice": 14000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 36
+  },
+  {
+    "id": "kopi-kenangan-milk-oreo-crumble",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Milk Oreo Crumble",
+    "image": "/images/kopi-kenangan/kopi-kenangan-milk-oreo-crumble.webp",
+    "basePrice": 27500,
+    "promoPrice": 18500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 37
+  },
+  {
+    "id": "kopi-kenangan-kenangan-milk-tea",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Kenangan Milk Tea",
+    "image": "/images/kopi-kenangan/kopi-kenangan-kenangan-milk-tea.webp",
+    "basePrice": 22500,
+    "promoPrice": 16500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 38
+  },
+  {
+    "id": "kopi-kenangan-milo-dinosaurus",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Milo Dinosaurus",
+    "image": "/images/kopi-kenangan/kopi-kenangan-milo-dinosaurus.webp",
+    "basePrice": 24500,
+    "promoPrice": 17500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 39
+  },
+  {
+    "id": "kopi-kenangan-babyccino",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Babyccino",
+    "image": "/images/kopi-kenangan/kopi-kenangan-babyccino.webp",
+    "basePrice": 20500,
+    "promoPrice": 15500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 40
+  },
+  {
+    "id": "kopi-kenangan-oreo-shake",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Oreo Shake",
+    "image": "/images/kopi-kenangan/kopi-kenangan-oreo-shake.webp",
+    "basePrice": 27000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 41
+  },
+  {
+    "id": "kopi-kenangan-raspberry-hibiscus",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Raspberry Hibiscus",
+    "image": "/images/kopi-kenangan/kopi-kenangan-raspberry-hibiscus.webp",
+    "basePrice": 21500,
+    "promoPrice": 15500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 42
+  },
+  {
+    "id": "kopi-kenangan-fresh-lemonade-large",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Fresh Lemonade ( Large )",
+    "image": "/images/kopi-kenangan/kopi-kenangan-fresh-lemonade-large.webp",
+    "basePrice": 19000,
+    "promoPrice": 15500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 43
+  },
+  {
+    "id": "kopi-kenangan-hazelnut-choco-milk-tea",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Hazelnut Choco Milk Tea",
+    "image": "/images/kopi-kenangan/kopi-kenangan-hazelnut-choco-milk-tea.webp",
+    "basePrice": 23500,
+    "promoPrice": 16500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 44
+  },
+  {
+    "id": "kopi-kenangan-matcha-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Matcha Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-matcha-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 45
+  },
+  {
+    "id": "kopi-kenangan-susu-grass-jelly",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Susu Grass Jelly",
+    "image": "/images/kopi-kenangan/kopi-kenangan-susu-grass-jelly.webp",
+    "basePrice": 25000,
+    "promoPrice": 17500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 46
+  },
+  {
+    "id": "kopi-kenangan-butterscotch-sea-salt-crumble",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Butterscotch Sea Salt Crumble",
+    "image": "/images/kopi-kenangan/kopi-kenangan-butterscotch-sea-salt-crumble.webp",
+    "basePrice": 23000,
+    "promoPrice": 16500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 47
+  },
+  {
+    "id": "kopi-kenangan-og-thai-tea-large",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Og Thai Tea ( large )",
+    "image": "/images/kopi-kenangan/kopi-kenangan-og-thai-tea-large.webp",
+    "basePrice": 25000,
+    "promoPrice": 17500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 48
+  },
+  {
+    "id": "kopi-kenangan-thai-tea-loaded-large",
+    "brand": "Kopi Kenangan",
+    "category": "Non-Coffee",
+    "name": "Thai Tea Loaded ( Large )",
+    "image": "/images/kopi-kenangan/kopi-kenangan-thai-tea-loaded-large.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 49
+  },
+  {
+    "id": "kopi-kenangan-butterscotch-kenangan-frappe",
+    "brand": "Kopi Kenangan",
+    "category": "Frappe",
+    "name": "Butterscotch Kenangan Frappe",
+    "image": "/images/kopi-kenangan/kopi-kenangan-butterscotch-kenangan-frappe.webp",
+    "basePrice": 31000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 50
+  },
+  {
+    "id": "kopi-kenangan-matcha-kenangan-frappe",
+    "brand": "Kopi Kenangan",
+    "category": "Frappe",
+    "name": "Matcha Kenangan Frappe",
+    "image": "/images/kopi-kenangan/kopi-kenangan-matcha-kenangan-frappe.webp",
+    "basePrice": 33000,
+    "promoPrice": 22000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 51
+  },
+  {
+    "id": "kopi-kenangan-kopi-kenangan-mantan-frappe",
+    "brand": "Kopi Kenangan",
+    "category": "Frappe",
+    "name": "Kopi Kenangan Mantan Frappe",
+    "image": "/images/kopi-kenangan/kopi-kenangan-kopi-kenangan-mantan-frappe.webp",
+    "basePrice": 28000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 52
+  },
+  {
+    "id": "kopi-kenangan-vanilla-kenangan-frappe",
+    "brand": "Kopi Kenangan",
+    "category": "Frappe",
+    "name": "Vanilla Kenangan Frappe",
+    "image": "/images/kopi-kenangan/kopi-kenangan-vanilla-kenangan-frappe.webp",
+    "basePrice": 26000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 53
+  },
+  {
+    "id": "kopi-kenangan-dutch-choco-kenangan-frappe",
+    "brand": "Kopi Kenangan",
+    "category": "Frappe",
+    "name": "Dutch Choco Kenangan Frappe",
+    "image": "/images/kopi-kenangan/kopi-kenangan-dutch-choco-kenangan-frappe.webp",
+    "basePrice": 30000,
+    "promoPrice": 20000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 54
+  },
+  {
+    "id": "kopi-kenangan-oatside-matcha-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Oatside",
+    "name": "Oatside Matcha Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-oatside-matcha-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 55
+  },
+  {
+    "id": "kopi-kenangan-oatside-kopi-kenangan-mantan",
+    "brand": "Kopi Kenangan",
+    "category": "Oatside",
+    "name": "Oatside Kopi Kenangan Mantan",
+    "image": "/images/kopi-kenangan/kopi-kenangan-oatside-kopi-kenangan-mantan.webp",
+    "basePrice": 23000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 56
+  },
+  {
+    "id": "kopi-kenangan-oatside-latte",
+    "brand": "Kopi Kenangan",
+    "category": "Oatside",
+    "name": "Oatside Latte",
+    "image": "/images/kopi-kenangan/kopi-kenangan-oatside-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 20000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 57
+  },
+  {
+    "id": "kopi-kenangan-classic-peanut-butter",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Classic Peanut Butter",
+    "image": "/images/kopi-kenangan/kopi-kenangan-classic-peanut-butter.webp",
+    "basePrice": 20500,
+    "promoPrice": 16500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 58
+  },
+  {
+    "id": "kopi-kenangan-choco-peanut-butter",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Choco Peanut Butter",
+    "image": "/images/kopi-kenangan/kopi-kenangan-choco-peanut-butter.webp",
+    "basePrice": 22500,
+    "promoPrice": 17500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 59
+  },
+  {
+    "id": "kopi-kenangan-strawberry-peanut-butter",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Strawberry Peanut Butter",
+    "image": "/images/kopi-kenangan/kopi-kenangan-strawberry-peanut-butter.webp",
+    "basePrice": 22500,
+    "promoPrice": 17500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 60
+  },
+  {
+    "id": "kopi-kenangan-beef-cheese-jalapeno",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Beef & Cheese jalapeno",
+    "image": "/images/kopi-kenangan/kopi-kenangan-beef-cheese-jalapeno.webp",
+    "basePrice": 23500,
+    "promoPrice": 17500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 61
+  },
+  {
+    "id": "kopi-kenangan-tripple-cheese-begel",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Tripple Cheese Begel",
+    "image": "/images/kopi-kenangan/kopi-kenangan-tripple-cheese-begel.webp",
+    "basePrice": 21500,
+    "promoPrice": 16500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 62
+  },
+  {
+    "id": "kopi-kenangan-double-choco-begel",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Double Choco Begel",
+    "image": "/images/kopi-kenangan/kopi-kenangan-double-choco-begel.webp",
+    "basePrice": 21500,
+    "promoPrice": 16500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 63
+  },
+  {
+    "id": "kopi-kenangan-strawberry-choux-puff",
+    "brand": "Kopi Kenangan",
+    "category": "Bake",
+    "name": "Strawberry Choux Puff",
+    "image": "/images/kopi-kenangan/kopi-kenangan-strawberry-choux-puff.webp",
+    "basePrice": 15000,
+    "promoPrice": 13000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 64
+  },
+  {
+    "id": "kopi-kenangan-vanilla-choux-puff",
+    "brand": "Kopi Kenangan",
+    "category": "Bake",
+    "name": "Vanilla Choux Puff",
+    "image": "/images/kopi-kenangan/kopi-kenangan-vanilla-choux-puff.webp",
+    "basePrice": 14000,
+    "promoPrice": 12000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 65
+  },
+  {
+    "id": "kopi-kenangan-chocolate-choux-puff",
+    "brand": "Kopi Kenangan",
+    "category": "Bake",
+    "name": "Chocolate Choux Puff",
+    "image": "/images/kopi-kenangan/kopi-kenangan-chocolate-choux-puff.webp",
+    "basePrice": 14500,
+    "promoPrice": 12500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 66
+  },
+  {
+    "id": "kopi-kenangan-salt-bread-original",
+    "brand": "Kopi Kenangan",
+    "category": "Bake",
+    "name": "Salt Bread Original",
+    "image": "/images/kopi-kenangan/kopi-kenangan-salt-bread-original.webp",
+    "basePrice": 14500,
+    "promoPrice": 12500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 67
+  },
+  {
+    "id": "kopi-kenangan-salt-bread-beef-and-cheese",
+    "brand": "Kopi Kenangan",
+    "category": "Bake",
+    "name": "Salt Bread Beef and Cheese",
+    "image": "/images/kopi-kenangan/kopi-kenangan-salt-bread-beef-and-cheese.webp",
+    "basePrice": 17500,
+    "promoPrice": 13500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 68
+  },
+  {
+    "id": "kopi-kenangan-sandwich-smoked-beef-cheese",
+    "brand": "Kopi Kenangan",
+    "category": "Bake",
+    "name": "Sandwich Smoked Beef & Cheese",
+    "image": "/images/kopi-kenangan/kopi-kenangan-sandwich-smoked-beef-cheese.webp",
+    "basePrice": 26000,
+    "promoPrice": 18000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 69
+  },
+  {
+    "id": "kopi-kenangan-donut-almond",
+    "brand": "Kopi Kenangan",
+    "category": "Bake",
+    "name": "Donut Almond",
+    "image": "/images/kopi-kenangan/kopi-kenangan-donut-almond.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 70
+  },
+  {
+    "id": "kopi-kenangan-bambang-choco-cheese",
+    "brand": "Kopi Kenangan",
+    "category": "Toast",
+    "name": "Bambang Choco Cheese",
+    "image": "/images/kopi-kenangan/kopi-kenangan-bambang-choco-cheese.webp",
+    "basePrice": 18000,
+    "promoPrice": 14000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 71
+  },
+  {
+    "id": "kopi-kenangan-adam-ayam-toast",
+    "brand": "Kopi Kenangan",
+    "category": "Toast",
+    "name": "Adam Ayam Toast",
+    "image": "/images/kopi-kenangan/kopi-kenangan-adam-ayam-toast.webp",
+    "basePrice": 20000,
+    "promoPrice": 15000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 72
+  },
+  {
+    "id": "kopi-kenangan-wahyu-sapi-toast",
+    "brand": "Kopi Kenangan",
+    "category": "Toast",
+    "name": "Wahyu Sapi Toast",
+    "image": "/images/kopi-kenangan/kopi-kenangan-wahyu-sapi-toast.webp",
+    "basePrice": 20000,
+    "promoPrice": 15000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 73
+  },
+  {
+    "id": "kopi-kenangan-butter-croissant",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Butter Croissant",
+    "image": "/images/kopi-kenangan/kopi-kenangan-butter-croissant.webp",
+    "basePrice": 16500,
+    "promoPrice": 13500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 74
+  },
+  {
+    "id": "kopi-kenangan-chocolate-croissant",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Chocolate Croissant",
+    "image": "/images/kopi-kenangan/kopi-kenangan-chocolate-croissant.webp",
+    "basePrice": 20500,
+    "promoPrice": 15500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 75
+  },
+  {
+    "id": "kopi-kenangan-roti-coklat-klasik",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Roti Coklat Klasik",
+    "image": "/images/kopi-kenangan/kopi-kenangan-roti-coklat-klasik.webp",
+    "basePrice": 10500,
+    "promoPrice": 8500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 76
+  },
+  {
+    "id": "kopi-kenangan-roti-susu-manis",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Roti Susu Manis",
+    "image": "/images/kopi-kenangan/kopi-kenangan-roti-susu-manis.webp",
+    "basePrice": 14500,
+    "promoPrice": 11500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 77
+  },
+  {
+    "id": "kopi-kenangan-roti-keju-manis",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Roti Keju Manis",
+    "image": "/images/kopi-kenangan/kopi-kenangan-roti-keju-manis.webp",
+    "basePrice": 14500,
+    "promoPrice": 11500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 78
+  },
+  {
+    "id": "kopi-kenangan-roti-srikaya",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Roti Srikaya",
+    "image": "/images/kopi-kenangan/kopi-kenangan-roti-srikaya.webp",
+    "basePrice": 17500,
+    "promoPrice": 13500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 79
+  },
+  {
+    "id": "kopi-kenangan-join-the-dark-side-cookie",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Join The Dark Side Cookie",
+    "image": "/images/kopi-kenangan/kopi-kenangan-join-the-dark-side-cookie.webp",
+    "basePrice": 21500,
+    "promoPrice": 16500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 80
+  },
+  {
+    "id": "kopi-kenangan-choco-chip-cookies",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Choco Chip Cookies",
+    "image": "/images/kopi-kenangan/kopi-kenangan-choco-chip-cookies.webp",
+    "basePrice": 15500,
+    "promoPrice": 12500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 81
+  },
+  {
+    "id": "kopi-kenangan-friend-chip-cookie",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Friend Chip Cookie",
+    "image": "/images/kopi-kenangan/kopi-kenangan-friend-chip-cookie.webp",
+    "basePrice": 18500,
+    "promoPrice": 15500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 82
+  },
+  {
+    "id": "kopi-kenangan-salt-bread-choco-butter",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Salt Bread Choco Butter",
+    "image": "/images/kopi-kenangan/kopi-kenangan-salt-bread-choco-butter.webp",
+    "basePrice": 12500,
+    "promoPrice": 11500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 83
+  },
+  {
+    "id": "kopi-kenangan-salt-bread-sausage",
+    "brand": "Kopi Kenangan",
+    "category": "Food",
+    "name": "Salt Bread Sausage",
+    "image": "/images/kopi-kenangan/kopi-kenangan-salt-bread-sausage.webp",
+    "basePrice": 17500,
+    "promoPrice": 13500,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 84
+  },
+  {
+    "id": "janji-jiwa-borneo-latte-large",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Borneo Latte ( Large )",
+    "image": "/images/janji-jiwa/janji-jiwa-borneo-latte-large.webp",
+    "basePrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 85
+  },
+  {
+    "id": "janji-jiwa-americano",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Americano",
+    "image": "/images/janji-jiwa/janji-jiwa-americano.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 86
+  },
+  {
+    "id": "janji-jiwa-signature-kopi-susu",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Signature Kopi Susu",
+    "image": "/images/janji-jiwa/janji-jiwa-signature-kopi-susu.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 87
+  },
+  {
+    "id": "janji-jiwa-iced-double-shaken-espresso",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Iced Double Shaken Espresso",
+    "image": "/images/janji-jiwa/janji-jiwa-iced-double-shaken-espresso.webp",
+    "basePrice": 29000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 88
+  },
+  {
+    "id": "janji-jiwa-vanilla-latte",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Vanilla Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-vanilla-latte.webp",
+    "basePrice": 32000,
+    "promoPrice": 20000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 89
+  },
+  {
+    "id": "janji-jiwa-hazelnut-latte",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Hazelnut Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-hazelnut-latte.webp",
+    "basePrice": 32000,
+    "promoPrice": 20000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 90
+  },
+  {
+    "id": "janji-jiwa-latte",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-latte.webp",
+    "basePrice": 27000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 91
+  },
+  {
+    "id": "janji-jiwa-caramel-latte",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Caramel Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-caramel-latte.webp",
+    "basePrice": 32000,
+    "promoPrice": 20000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 92
+  },
+  {
+    "id": "janji-jiwa-caramel-macchiato",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Caramel Macchiato",
+    "image": "/images/janji-jiwa/janji-jiwa-caramel-macchiato.webp",
+    "basePrice": 34000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 93
+  },
+  {
+    "id": "janji-jiwa-mocha",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Mocha",
+    "image": "/images/janji-jiwa/janji-jiwa-mocha.webp",
+    "basePrice": 33000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 94
+  },
+  {
+    "id": "janji-jiwa-milo-mocha-macchiato",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Milo Mocha Macchiato",
+    "image": "/images/janji-jiwa/janji-jiwa-milo-mocha-macchiato.webp",
+    "basePrice": 34000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 95
+  },
+  {
+    "id": "janji-jiwa-cappuccino",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "cappuccino",
+    "image": "/images/janji-jiwa/janji-jiwa-cappuccino.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 96
+  },
+  {
+    "id": "janji-jiwa-espresso",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Espresso",
+    "image": "/images/janji-jiwa/janji-jiwa-espresso.webp",
+    "basePrice": 18000,
+    "promoPrice": 13000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 97
+  },
+  {
+    "id": "janji-jiwa-honey-oat-matcha-large",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Honey Oat Matcha ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-honey-oat-matcha-large.webp",
+    "basePrice": 44000,
+    "promoPrice": 26000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 98
+  },
+  {
+    "id": "janji-jiwa-dirty-matcha-latte-large",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Dirty Matcha Latte ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-dirty-matcha-latte-large.webp",
+    "basePrice": 46000,
+    "promoPrice": 27000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 99
+  },
+  {
+    "id": "janji-jiwa-premium-matcha-latte-large",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Premium Matcha Latte ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-premium-matcha-latte-large.webp",
+    "basePrice": 44000,
+    "promoPrice": 26000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 100
+  },
+  {
+    "id": "janji-jiwa-salted-brown-matcha-large",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Salted Brown Matcha ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-salted-brown-matcha-large.webp",
+    "basePrice": 44000,
+    "promoPrice": 26000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 101
+  },
+  {
+    "id": "janji-jiwa-mango-americano",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Mango Americano",
+    "image": "/images/janji-jiwa/janji-jiwa-mango-americano.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 102
+  },
+  {
+    "id": "janji-jiwa-mont-blanc",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Mont Blanc",
+    "image": "/images/janji-jiwa/janji-jiwa-mont-blanc.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 103
+  },
+  {
+    "id": "janji-jiwa-pear-shaken-americano",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Pear Shaken Americano",
+    "image": "/images/janji-jiwa/janji-jiwa-pear-shaken-americano.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 104
+  },
+  {
+    "id": "janji-jiwa-black-forest-americano",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Black Forest Americano",
+    "image": "/images/janji-jiwa/janji-jiwa-black-forest-americano.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 105
+  },
+  {
+    "id": "janji-jiwa-honey-americano",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Honey Americano",
+    "image": "/images/janji-jiwa/janji-jiwa-honey-americano.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 106
+  },
+  {
+    "id": "janji-jiwa-berry-brew",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Berry Brew",
+    "image": "/images/janji-jiwa/janji-jiwa-berry-brew.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 107
+  },
+  {
+    "id": "janji-jiwa-blue-batak-latte",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Blue Batak Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-blue-batak-latte.webp",
+    "basePrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 108
+  },
+  {
+    "id": "janji-jiwa-blue-batak-butter-latte",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Blue Batak Butter Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-blue-batak-butter-latte.webp",
+    "basePrice": 23000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 109
+  },
+  {
+    "id": "janji-jiwa-blue-batak-long-black",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Blue Batak Long Black",
+    "image": "/images/janji-jiwa/janji-jiwa-blue-batak-long-black.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 110
+  },
+  {
+    "id": "janji-jiwa-blue-batak-himalayan-latte",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Blue Batak Himalayan Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-blue-batak-himalayan-latte.webp",
+    "basePrice": 23000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 111
+  },
+  {
+    "id": "janji-jiwa-hibiscus-mix-berry",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Hibiscus Mix Berry",
+    "image": "/images/janji-jiwa/janji-jiwa-hibiscus-mix-berry.webp",
+    "basePrice": 22000,
+    "promoPrice": 15000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 112
+  },
+  {
+    "id": "janji-jiwa-jasmine-fresh-mint",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Jasmine Fresh Mint",
+    "image": "/images/janji-jiwa/janji-jiwa-jasmine-fresh-mint.webp",
+    "basePrice": 22000,
+    "promoPrice": 15000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 113
+  },
+  {
+    "id": "janji-jiwa-earl-grey-tea",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Earl Grey Tea",
+    "image": "/images/janji-jiwa/janji-jiwa-earl-grey-tea.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 114
+  },
+  {
+    "id": "janji-jiwa-peach-tea-with-coco-jelly",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Peach Tea With Coco Jelly",
+    "image": "/images/janji-jiwa/janji-jiwa-peach-tea-with-coco-jelly.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 115
+  },
+  {
+    "id": "janji-jiwa-lychee-tea-with-coco-jelly",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Lychee Tea with Coco Jelly",
+    "image": "/images/janji-jiwa/janji-jiwa-lychee-tea-with-coco-jelly.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 116
+  },
+  {
+    "id": "janji-jiwa-thai-milk-tea",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Thai Milk Tea",
+    "image": "/images/janji-jiwa/janji-jiwa-thai-milk-tea.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 117
+  },
+  {
+    "id": "janji-jiwa-lemon-tea-with-coco-jelly",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Lemon Tea With Coco Jelly",
+    "image": "/images/janji-jiwa/janji-jiwa-lemon-tea-with-coco-jelly.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 118
+  },
+  {
+    "id": "janji-jiwa-earl-grey-milk-tea",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Earl Grey Milk Tea",
+    "image": "/images/janji-jiwa/janji-jiwa-earl-grey-milk-tea.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 119
+  },
+  {
+    "id": "janji-jiwa-ube-matcha",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Ube Matcha",
+    "image": "/images/janji-jiwa/janji-jiwa-ube-matcha.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 120
+  },
+  {
+    "id": "janji-jiwa-ube-coconut-cloud",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Ube Coconut Cloud",
+    "image": "/images/janji-jiwa/janji-jiwa-ube-coconut-cloud.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 121
+  },
+  {
+    "id": "janji-jiwa-matcha-latte",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Matcha Latte",
+    "image": "/images/janji-jiwa/janji-jiwa-matcha-latte.webp",
+    "basePrice": 33000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 122
+  },
+  {
+    "id": "janji-jiwa-classic-chocolate",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Classic Chocolate",
+    "image": "/images/janji-jiwa/janji-jiwa-classic-chocolate.webp",
+    "basePrice": 25000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 123
+  },
+  {
+    "id": "janji-jiwa-hazelnut-choco",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Hazelnut Choco",
+    "image": "/images/janji-jiwa/janji-jiwa-hazelnut-choco.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 124
+  },
+  {
+    "id": "janji-jiwa-royale-milk",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Royale Milk",
+    "image": "/images/janji-jiwa/janji-jiwa-royale-milk.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 125
+  },
+  {
+    "id": "janji-jiwa-milo-macchiato",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Milo Macchiato",
+    "image": "/images/janji-jiwa/janji-jiwa-milo-macchiato.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 126
+  },
+  {
+    "id": "janji-jiwa-creamy-berry-pop",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Creamy Berry Pop",
+    "image": "/images/janji-jiwa/janji-jiwa-creamy-berry-pop.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 127
+  },
+  {
+    "id": "janji-jiwa-java-mocha-breeze-large",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Java Mocha Breeze ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-java-mocha-breeze-large.webp",
+    "basePrice": 40000,
+    "promoPrice": 24000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 128
+  },
+  {
+    "id": "janji-jiwa-matcha-breeze-large",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Matcha Breeze ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-matcha-breeze-large.webp",
+    "basePrice": 45000,
+    "promoPrice": 27000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 129
+  },
+  {
+    "id": "janji-jiwa-double-choco-breeze-large",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Double Choco Breeze ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-double-choco-breeze-large.webp",
+    "basePrice": 40000,
+    "promoPrice": 24000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 130
+  },
+  {
+    "id": "janji-jiwa-sea-salt-caramel-breeze-large",
+    "brand": "Janji Jiwa",
+    "category": "Non-Coffee",
+    "name": "Sea Salt Caramel Breeze ( large )",
+    "image": "/images/janji-jiwa/janji-jiwa-sea-salt-caramel-breeze-large.webp",
+    "basePrice": 40000,
+    "promoPrice": 24000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 131
+  },
+  {
+    "id": "janji-jiwa-honey-gochujang-chicken",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Honey Gochujang Chicken",
+    "image": "/images/janji-jiwa/janji-jiwa-honey-gochujang-chicken.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 132
+  },
+  {
+    "id": "janji-jiwa-spicy-bulgak-chicken",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Spicy Bulgak Chicken",
+    "image": "/images/janji-jiwa/janji-jiwa-spicy-bulgak-chicken.webp",
+    "basePrice": 35000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 133
+  },
+  {
+    "id": "janji-jiwa-goma-chicken-toast",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Goma Chicken Toast",
+    "image": "/images/janji-jiwa/janji-jiwa-goma-chicken-toast.webp",
+    "basePrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 134
+  },
+  {
+    "id": "janji-jiwa-menchi-beef-katsu-toast",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Menchi Beef Katsu Toast",
+    "image": "/images/janji-jiwa/janji-jiwa-menchi-beef-katsu-toast.webp",
+    "basePrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 135
+  },
+  {
+    "id": "janji-jiwa-egg-n-cheese",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Egg n Cheese",
+    "image": "/images/janji-jiwa/janji-jiwa-egg-n-cheese.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 136
+  },
+  {
+    "id": "janji-jiwa-creamy-egg-truffle",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Creamy Egg Truffle",
+    "image": "/images/janji-jiwa/janji-jiwa-creamy-egg-truffle.webp",
+    "basePrice": 25000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 137
+  },
+  {
+    "id": "janji-jiwa-crispy-chicken-mayo",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Crispy Chicken Mayo",
+    "image": "/images/janji-jiwa/janji-jiwa-crispy-chicken-mayo.webp",
+    "basePrice": 36000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 138
+  },
+  {
+    "id": "janji-jiwa-cheezy-crispy-chicken",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Cheezy Crispy Chicken",
+    "image": "/images/janji-jiwa/janji-jiwa-cheezy-crispy-chicken.webp",
+    "basePrice": 36000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 139
+  },
+  {
+    "id": "janji-jiwa-crispy-spicy-chicken",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Crispy Spicy Chicken",
+    "image": "/images/janji-jiwa/janji-jiwa-crispy-spicy-chicken.webp",
+    "basePrice": 36000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 140
+  },
+  {
+    "id": "janji-jiwa-smoked-beef-n-cheese",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Smoked Beef n Cheese",
+    "image": "/images/janji-jiwa/janji-jiwa-smoked-beef-n-cheese.webp",
+    "basePrice": 37000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 141
+  },
+  {
+    "id": "janji-jiwa-spicy-bulgogi",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Spicy Bulgogi",
+    "image": "/images/janji-jiwa/janji-jiwa-spicy-bulgogi.webp",
+    "basePrice": 37000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 142
+  },
+  {
+    "id": "janji-jiwa-ultimate-cheesy-beef",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Ultimate Cheesy Beef",
+    "image": "/images/janji-jiwa/janji-jiwa-ultimate-cheesy-beef.webp",
+    "basePrice": 37000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 143
+  },
+  {
+    "id": "janji-jiwa-beef-truffle-mayo",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Beef Truffle Mayo",
+    "image": "/images/janji-jiwa/janji-jiwa-beef-truffle-mayo.webp",
+    "basePrice": 37000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 144
+  },
+  {
+    "id": "janji-jiwa-stuffed-egg-chicken-toast",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Stuffed Egg Chicken Toast",
+    "image": "/images/janji-jiwa/janji-jiwa-stuffed-egg-chicken-toast.webp",
+    "basePrice": 38000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 145
+  },
+  {
+    "id": "janji-jiwa-crunchy-choco",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Crunchy Choco",
+    "image": "/images/janji-jiwa/janji-jiwa-crunchy-choco.webp",
+    "basePrice": 37000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 146
+  },
+  {
+    "id": "janji-jiwa-plain-toast-with-nastar",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Plain Toast With Nastar",
+    "image": "/images/janji-jiwa/janji-jiwa-plain-toast-with-nastar.webp",
+    "basePrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 147
+  },
+  {
+    "id": "janji-jiwa-plain-toast-with-choco-crunchy",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Plain Toast With Choco Crunchy",
+    "image": "/images/janji-jiwa/janji-jiwa-plain-toast-with-choco-crunchy.webp",
+    "basePrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 148
+  },
+  {
+    "id": "janji-jiwa-plain-toast-with-kaya-spread",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Plain Toast With Kaya Spread",
+    "image": "/images/janji-jiwa/janji-jiwa-plain-toast-with-kaya-spread.webp",
+    "basePrice": 16000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 149
+  },
+  {
+    "id": "janji-jiwa-plain-toast-with-strawberry",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Plain Toast With Strawberry",
+    "image": "/images/janji-jiwa/janji-jiwa-plain-toast-with-strawberry.webp",
+    "basePrice": 16000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 150
+  },
+  {
+    "id": "janji-jiwa-plain-toast-with-blueberry",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Plain Toast With Blueberry",
+    "image": "/images/janji-jiwa/janji-jiwa-plain-toast-with-blueberry.webp",
+    "basePrice": 16000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 151
+  },
+  {
+    "id": "janji-jiwa-plain-toast-with-peanut-butter",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Plain Toast With Peanut Butter",
+    "image": "/images/janji-jiwa/janji-jiwa-plain-toast-with-peanut-butter.webp",
+    "basePrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 152
+  },
+  {
+    "id": "janji-jiwa-crunchy-choco-cheese",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Crunchy Choco Cheese",
+    "image": "/images/janji-jiwa/janji-jiwa-crunchy-choco-cheese.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 153
+  },
+  {
+    "id": "janji-jiwa-kaya-butter-asian-toast",
+    "brand": "Janji Jiwa",
+    "category": "Toast",
+    "name": "Kaya Butter Asian Toast",
+    "image": "/images/janji-jiwa/janji-jiwa-kaya-butter-asian-toast.webp",
+    "basePrice": 18000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 154
+  },
+  {
+    "id": "janji-jiwa-tom-yum-noodle",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Tom Yum Noodle",
+    "image": "/images/janji-jiwa/janji-jiwa-tom-yum-noodle.webp",
+    "basePrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 155
+  },
+  {
+    "id": "janji-jiwa-curry-noodle",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Curry Noodle",
+    "image": "/images/janji-jiwa/janji-jiwa-curry-noodle.webp",
+    "basePrice": 38000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 156
+  },
+  {
+    "id": "janji-jiwa-mushroom-chicken-noodle",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Mushroom Chicken Noodle",
+    "image": "/images/janji-jiwa/janji-jiwa-mushroom-chicken-noodle.webp",
+    "basePrice": 42000,
+    "promoPrice": 25000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 157
+  },
+  {
+    "id": "janji-jiwa-truffle-mushroom-chicken-rice",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Truffle Mushroom Chicken Rice",
+    "image": "/images/janji-jiwa/janji-jiwa-truffle-mushroom-chicken-rice.webp",
+    "basePrice": 44000,
+    "promoPrice": 26000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 158
+  },
+  {
+    "id": "janji-jiwa-smoked-kalong-noodle",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Smoked Kalong Noodle",
+    "image": "/images/janji-jiwa/janji-jiwa-smoked-kalong-noodle.webp",
+    "basePrice": 44000,
+    "promoPrice": 26000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 159
+  },
+  {
+    "id": "janji-jiwa-fried-wonton-3pcs",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Fried Wonton (3pcs)",
+    "image": "/images/janji-jiwa/janji-jiwa-fried-wonton-3pcs.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 160
+  },
+  {
+    "id": "janji-jiwa-fried-wonton-5pcs",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Fried Wonton (5pcs)",
+    "image": "/images/janji-jiwa/janji-jiwa-fried-wonton-5pcs.webp",
+    "basePrice": 25000,
+    "promoPrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 161
+  },
+  {
+    "id": "janji-jiwa-chicken-pad-kra-pao-rice",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Chicken Pad Kra Pao Rice",
+    "image": "/images/janji-jiwa/janji-jiwa-chicken-pad-kra-pao-rice.webp",
+    "basePrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 162
+  },
+  {
+    "id": "janji-jiwa-salted-egg-chicken-rice",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Salted Egg Chicken Rice",
+    "image": "/images/janji-jiwa/janji-jiwa-salted-egg-chicken-rice.webp",
+    "basePrice": 36000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 163
+  },
+  {
+    "id": "janji-jiwa-red-sambal-chicken-rice",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Red Sambal Chicken Rice",
+    "image": "/images/janji-jiwa/janji-jiwa-red-sambal-chicken-rice.webp",
+    "basePrice": 36000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 164
+  },
+  {
+    "id": "janji-jiwa-crispy-chicken-skin-rice",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Crispy Chicken Skin Rice",
+    "image": "/images/janji-jiwa/janji-jiwa-crispy-chicken-skin-rice.webp",
+    "basePrice": 36000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 165
+  },
+  {
+    "id": "janji-jiwa-indonesian-garlic-rice",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Indonesian Garlic Rice",
+    "image": "/images/janji-jiwa/janji-jiwa-indonesian-garlic-rice.webp",
+    "basePrice": 38000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 166
+  },
+  {
+    "id": "janji-jiwa-smoked-cakalang-rice",
+    "brand": "Janji Jiwa",
+    "category": "Rice & Noodle",
+    "name": "Smoked Cakalang Rice",
+    "image": "/images/janji-jiwa/janji-jiwa-smoked-cakalang-rice.webp",
+    "basePrice": 36000,
+    "promoPrice": 22000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 167
+  },
+  {
+    "id": "janji-jiwa-fried-fish-cake",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Fried Fish Cake",
+    "image": "/images/janji-jiwa/janji-jiwa-fried-fish-cake.webp",
+    "basePrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 168
+  },
+  {
+    "id": "janji-jiwa-french-fries",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "French Fries",
+    "image": "/images/janji-jiwa/janji-jiwa-french-fries.webp",
+    "basePrice": 25000,
+    "promoPrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 169
+  },
+  {
+    "id": "janji-jiwa-crispy-chicken-nugget",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Crispy Chicken Nugget",
+    "image": "/images/janji-jiwa/janji-jiwa-crispy-chicken-nugget.webp",
+    "basePrice": 25000,
+    "promoPrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 170
+  },
+  {
+    "id": "janji-jiwa-authentic-batagor",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Authentic Batagor",
+    "image": "/images/janji-jiwa/janji-jiwa-authentic-batagor.webp",
+    "basePrice": 32000,
+    "promoPrice": 20000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 171
+  },
+  {
+    "id": "janji-jiwa-fusion-snack-platter",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Fusion Snack Platter",
+    "image": "/images/janji-jiwa/janji-jiwa-fusion-snack-platter.webp",
+    "basePrice": 50000,
+    "promoPrice": 29000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 172
+  },
+  {
+    "id": "janji-jiwa-fusion-snack-platter-popcorn",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Fusion Snack Platter - Popcorn",
+    "image": "/images/janji-jiwa/janji-jiwa-fusion-snack-platter-popcorn.webp",
+    "basePrice": 29000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 173
+  },
+  {
+    "id": "janji-jiwa-savory-snack-platter",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Savory Snack Platter",
+    "image": "/images/janji-jiwa/janji-jiwa-savory-snack-platter.webp",
+    "basePrice": 50000,
+    "promoPrice": 29000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 174
+  },
+  {
+    "id": "janji-jiwa-sundanese-cireng",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Sundanese Cireng",
+    "image": "/images/janji-jiwa/janji-jiwa-sundanese-cireng.webp",
+    "basePrice": 25000,
+    "promoPrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 175
+  },
+  {
+    "id": "janji-jiwa-walk-tofu-fritters",
+    "brand": "Janji Jiwa",
+    "category": "Snack",
+    "name": "Walk Tofu Fritters",
+    "image": "/images/janji-jiwa/janji-jiwa-walk-tofu-fritters.webp",
+    "basePrice": 25000,
+    "promoPrice": 17000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 176
+  },
+  {
+    "id": "janji-jiwa-signature-kopi-susu-1l",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Signature Kopi Susu 1L",
+    "image": "/images/janji-jiwa/janji-jiwa-signature-kopi-susu.webp",
+    "basePrice": 105000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 177
+  },
+  {
+    "id": "janji-jiwa-mango-americano-1l",
+    "brand": "Janji Jiwa",
+    "category": "Coffee",
+    "name": "Mango Americano 1L",
+    "image": "/images/janji-jiwa/janji-jiwa-mango-americano.webp",
+    "basePrice": 83000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 178
+  },
+  {
+    "id": "tomoro-coffee-peach-americano",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Peach Americano",
+    "image": "/images/tomoro/tomoro-coffee-peach-americano.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 179
+  },
+  {
+    "id": "tomoro-coffee-hojicha-oat-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Hojicha oat latte",
+    "image": "/images/tomoro/tomoro-coffee-hojicha-oat-latte.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 180
+  },
+  {
+    "id": "tomoro-coffee-cappuccino",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Cappuccino",
+    "image": "/images/tomoro/tomoro-coffee-cappuccino.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 181
+  },
+  {
+    "id": "tomoro-coffee-peach-coconut-frappe",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Peach Coconut Frappe",
+    "image": "/images/tomoro/tomoro-coffee-peach-coconut-frappe.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 182
+  },
+  {
+    "id": "tomoro-coffee-spanish-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Spanish Latte",
+    "image": "/images/tomoro/tomoro-coffee-spanish-latte.webp",
+    "basePrice": 25000,
+    "promoPrice": 16500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 183
+  },
+  {
+    "id": "tomoro-coffee-spanish-aren-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Spanish Aren Latte",
+    "image": "/images/tomoro/tomoro-coffee-spanish-aren-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 184
+  },
+  {
+    "id": "tomoro-coffee-sea-salt-cloud-caramel-macchiato",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Sea Salt Cloud Caramel Macchiato",
+    "image": "/images/tomoro/tomoro-coffee-sea-salt-cloud-caramel-macchiato.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 185
+  },
+  {
+    "id": "tomoro-coffee-caramel-macchiato",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "caramel macchiato",
+    "image": "/images/tomoro/tomoro-coffee-caramel-macchiato.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 186
+  },
+  {
+    "id": "tomoro-coffee-sea-salt-cloud-chocolate",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Sea Salt Cloud Chocolate",
+    "image": "/images/tomoro/tomoro-coffee-sea-salt-cloud-chocolate.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 187
+  },
+  {
+    "id": "tomoro-coffee-peach-jasmine-tea",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Peach Jasmine Tea",
+    "image": "/images/tomoro/tomoro-coffee-peach-jasmine-tea.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 188
+  },
+  {
+    "id": "tomoro-coffee-caffe-mocha",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Caffe Mocha",
+    "image": "/images/tomoro/tomoro-coffee-caffe-mocha.webp",
+    "basePrice": 25000,
+    "promoPrice": 16500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 189
+  },
+  {
+    "id": "tomoro-coffee-tomoro-aren-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "TOMORO Aren Latte",
+    "image": "/images/tomoro/tomoro-coffee-tomoro-aren-latte.webp",
+    "basePrice": 21000,
+    "promoPrice": 14500,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 190
+  },
+  {
+    "id": "tomoro-coffee-cheese-cloud-chocolate",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Cheese Cloud Chocolate",
+    "image": "/images/tomoro/tomoro-coffee-cheese-cloud-chocolate.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 191
+  },
+  {
+    "id": "tomoro-coffee-coconut-aren-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Coconut Aren Latte",
+    "image": "/images/tomoro/tomoro-coffee-coconut-aren-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 192
+  },
+  {
+    "id": "tomoro-coffee-caffe-americano",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Caffe Americano",
+    "image": "/images/tomoro/tomoro-coffee-caffe-americano.webp",
+    "basePrice": 18000,
+    "promoPrice": 13000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 193
+  },
+  {
+    "id": "tomoro-coffee-caramel-cheese-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Caramel Cheese Latte",
+    "image": "/images/tomoro/tomoro-coffee-caramel-cheese-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 194
+  },
+  {
+    "id": "tomoro-coffee-tomoro-oat-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "TOMORO Oat Latte",
+    "image": "/images/tomoro/tomoro-coffee-tomoro-oat-latte.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 195
+  },
+  {
+    "id": "tomoro-coffee-cheese-cloud-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Cheese Cloud Latte",
+    "image": "/images/tomoro/tomoro-coffee-cheese-cloud-latte.webp",
+    "basePrice": 26000,
+    "promoPrice": 17000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 196
+  },
+  {
+    "id": "tomoro-coffee-chocolate",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Chocolate",
+    "image": "/images/tomoro/tomoro-coffee-chocolate.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 197
+  },
+  {
+    "id": "tomoro-coffee-breve-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Breve Latte",
+    "image": "/images/tomoro/tomoro-coffee-breve-latte.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 198
+  },
+  {
+    "id": "tomoro-coffee-chocolate-frappe",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Chocolate Frappe",
+    "image": "/images/tomoro/tomoro-coffee-chocolate-frappe.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 199
+  },
+  {
+    "id": "tomoro-coffee-sea-salt-cloud-matcha-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Sea Salt Cloud Matcha Latte",
+    "image": "/images/tomoro/tomoro-coffee-sea-salt-cloud-matcha-latte.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 200
+  },
+  {
+    "id": "tomoro-coffee-matcha-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Matcha Latte",
+    "image": "/images/tomoro/tomoro-coffee-matcha-latte.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 201
+  },
+  {
+    "id": "tomoro-coffee-strawberry-matcha-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Strawberry Matcha Latte",
+    "image": "/images/tomoro/tomoro-coffee-strawberry-matcha-latte.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 202
+  },
+  {
+    "id": "tomoro-coffee-strawberry-americano",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Strawberry Americano",
+    "image": "/images/tomoro/tomoro-coffee-strawberry-americano.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 203
+  },
+  {
+    "id": "tomoro-coffee-strawberry-jasmine-tea",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Strawberry Jasmine Tea",
+    "image": "/images/tomoro/tomoro-coffee-strawberry-jasmine-tea.webp",
+    "basePrice": 20000,
+    "promoPrice": 14000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 204
+  },
+  {
+    "id": "tomoro-coffee-matcha-jasmine-milk-tea",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Matcha jasmine milk tea",
+    "image": "/images/tomoro/tomoro-coffee-matcha-jasmine-milk-tea.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 205
+  },
+  {
+    "id": "tomoro-coffee-kopi-susu-aren",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Kopi Susu Aren",
+    "image": "/images/tomoro/tomoro-coffee-kopi-susu-aren.webp",
+    "basePrice": 18000,
+    "promoPrice": 13000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 206
+  },
+  {
+    "id": "tomoro-coffee-matcha-frappe",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Matcha Frappe",
+    "image": "/images/tomoro/tomoro-coffee-matcha-frappe.webp",
+    "basePrice": 28000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 207
+  },
+  {
+    "id": "tomoro-coffee-tomoro-coconut-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "TOMORO Coconut Latte",
+    "image": "/images/tomoro/tomoro-coffee-tomoro-coconut-latte.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 208
+  },
+  {
+    "id": "tomoro-coffee-choco-oat-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Choco Oat Latte",
+    "image": "/images/tomoro/tomoro-coffee-choco-oat-latte.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 209
+  },
+  {
+    "id": "tomoro-coffee-caffe-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Coffee",
+    "name": "Caffe Latte",
+    "image": "/images/tomoro/tomoro-coffee-caffe-latte.webp",
+    "basePrice": 24000,
+    "promoPrice": 16000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 210
+  },
+  {
+    "id": "tomoro-coffee-matcha-oat-latte",
+    "brand": "Tomoro Coffee",
+    "category": "Non-Coffee",
+    "name": "Matcha Oat Latte",
+    "image": "/images/tomoro/tomoro-coffee-matcha-oat-latte.webp",
+    "basePrice": 30000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 211
+  },
+  {
+    "id": "fore-espresso-hot",
     "brand": "Fore",
     "category": "Coffee",
-    "name": "Fore Aren Latte",
-    "description": "Kopi susu gula aren premium dengan aroma roasted nutty yang halus dan aftertaste clean.",
-    "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80",
+    "name": "Espresso ( Hot )",
+    "image": "/images/fore/fore-espresso-hot.webp",
+    "basePrice": 21000,
+    "promoPrice": 18000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 212
+  },
+  {
+    "id": "fore-americano",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Americano",
+    "image": "/images/fore/fore-americano.webp",
+    "basePrice": 22000,
+    "promoPrice": 19000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 213
+  },
+  {
+    "id": "fore-kopi-dari-tani",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Kopi Dari Tani",
+    "image": "/images/fore/fore-kopi-dari-tani.webp",
+    "basePrice": 25000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 214
+  },
+  {
+    "id": "fore-bumi-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Bumi Latte",
+    "image": "/images/fore/fore-bumi-latte.webp",
+    "basePrice": 25000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 215
+  },
+  {
+    "id": "fore-salted-spanish-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Salted Spanish Latte",
+    "image": "/images/fore/fore-salted-spanish-latte.webp",
+    "basePrice": 27000,
+    "promoPrice": 23000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 216
+  },
+  {
+    "id": "fore-sunrise-mont-black",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Sunrise Mont-Black",
+    "image": "/images/fore/fore-sunrise-mont-black.webp",
     "basePrice": 29000,
     "promoPrice": 24000,
     "largePriceDelta": 5000,
     "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
     "hasTemperature": true,
     "hasSugarLevel": true,
-    "sortOrder": 3
+    "sortOrder": 217
+  },
+  {
+    "id": "fore-starrycano",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Starrycano",
+    "image": "/images/fore/fore-starrycano.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 218
+  },
+  {
+    "id": "fore-aren-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Aren Latte",
+    "image": "/images/fore/fore-aren-latte.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 219
+  },
+  {
+    "id": "fore-pandan-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Pandan Latte",
+    "image": "/images/fore/fore-pandan-latte.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 220
+  },
+  {
+    "id": "fore-cappuccino",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Cappuccino",
+    "image": "/images/fore/fore-cappuccino.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 221
+  },
+  {
+    "id": "fore-caff-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Caffè Latte",
+    "image": "/images/fore/fore-caff-latte.webp",
+    "basePrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 222
+  },
+  {
+    "id": "fore-manuka-americano",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Manuka Americano",
+    "image": "/images/fore/fore-manuka-americano.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 223
+  },
+  {
+    "id": "fore-triple-peach-americano",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Triple Peach Americano",
+    "image": "/images/fore/fore-triple-peach-americano.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 224
+  },
+  {
+    "id": "fore-cheese-macchiato",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Cheese Macchiato",
+    "image": "/images/fore/fore-cheese-macchiato.webp",
+    "basePrice": 31000,
+    "promoPrice": 26000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 225
+  },
+  {
+    "id": "fore-dirty-matchapresso",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Dirty Matchapresso",
+    "image": "/images/fore/fore-dirty-matchapresso.webp",
+    "basePrice": 31000,
+    "promoPrice": 26000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 226
+  },
+  {
+    "id": "fore-berry-manuka-americano",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Berry Manuka Americano",
+    "image": "/images/fore/fore-berry-manuka-americano.webp",
+    "basePrice": 31000,
+    "promoPrice": 26000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 227
+  },
+  {
+    "id": "fore-berry-choco-cheese",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Berry Choco Cheese",
+    "image": "/images/fore/fore-berry-choco-cheese.webp",
+    "basePrice": 33000,
+    "promoPrice": 27000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 228
+  },
+  {
+    "id": "fore-butterscotch-sea-salt-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Butterscotch Sea Salt Latte",
+    "image": "/images/fore/fore-butterscotch-sea-salt-latte.webp",
+    "basePrice": 33000,
+    "promoPrice": 27000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 229
+  },
+  {
+    "id": "fore-buttercream-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Buttercream Latte",
+    "image": "/images/fore/fore-buttercream-latte.webp",
+    "basePrice": 33000,
+    "promoPrice": 27000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 230
+  },
+  {
+    "id": "fore-caramel-praline-macchiato",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Caramel Praline Macchiato",
+    "image": "/images/fore/fore-caramel-praline-macchiato.webp",
+    "basePrice": 34000,
+    "promoPrice": 28000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 231
+  },
+  {
+    "id": "fore-caramel-praline-coffee-ice-blended",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Caramel Praline Coffee Ice Blended",
+    "image": "/images/fore/fore-caramel-praline-coffee-ice-blended.webp",
+    "basePrice": 34000,
+    "promoPrice": 28000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 232
+  },
+  {
+    "id": "fore-double-iced-shaken-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Double Iced Shaken Latte",
+    "image": "/images/fore/fore-double-iced-shaken-latte.webp",
+    "basePrice": 35000,
+    "promoPrice": 29000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 233
+  },
+  {
+    "id": "fore-buttercream-tiramisu-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Buttercream Tiramisu Latte",
+    "image": "/images/fore/fore-buttercream-tiramisu-latte.webp",
+    "basePrice": 36000,
+    "promoPrice": 29000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 234
+  },
+  {
+    "id": "fore-nutty-oat-latte",
+    "brand": "Fore",
+    "category": "Coffee",
+    "name": "Nutty Oat Latte",
+    "image": "/images/fore/fore-nutty-oat-latte.webp",
+    "basePrice": 39000,
+    "promoPrice": 32000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 235
+  },
+  {
+    "id": "fore-classic-milo",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Classic Milo",
+    "image": "/images/fore/fore-classic-milo.webp",
+    "basePrice": 25000,
+    "promoPrice": 21000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 236
+  },
+  {
+    "id": "fore-hibiscus-lychee-peach-yakult",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Hibiscus Lychee Peach Yakult",
+    "image": "/images/fore/fore-hibiscus-lychee-peach-yakult.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 237
+  },
+  {
+    "id": "fore-coco-peach-fusion",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Coco Peach Fusion",
+    "image": "/images/fore/fore-coco-peach-fusion.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 238
+  },
+  {
+    "id": "fore-english-breakfast",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "English Breakfast",
+    "image": "/images/fore/fore-english-breakfast.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 239
+  },
+  {
+    "id": "fore-green-tea-jasmine",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Green Tea Jasmine",
+    "image": "/images/fore/fore-green-tea-jasmine.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 240
+  },
+  {
+    "id": "fore-pure-chamomile",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Pure Chamomile",
+    "image": "https://images.unsplash.com/photo-1556679344-c7306c1976bc?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 241
+  },
+  {
+    "id": "fore-green-tea-mint",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Green Tea Mint",
+    "image": "/images/fore/fore-green-tea-mint.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 242
+  },
+  {
+    "id": "fore-biscuit-milky-choco",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Biscuit Milky Choco",
+    "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 243
+  },
+  {
+    "id": "fore-choco-cookie-shake",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Choco Cookie Shake",
+    "image": "/images/fore/fore-choco-cookie-shake.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 244
+  },
+  {
+    "id": "fore-butterscotch-milk-crumble",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Butterscotch Milk Crumble",
+    "image": "/images/fore/fore-butterscotch-milk-crumble.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 245
+  },
+  {
+    "id": "fore-vanilla-o-crumbs",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Vanilla O' Crumbs",
+    "image": "/images/fore/fore-vanilla-o-crumbs.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 246
+  },
+  {
+    "id": "fore-choco-caramel-cloud",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Choco Caramel Cloud",
+    "image": "/images/fore/fore-choco-caramel-cloud.webp",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 247
+  },
+  {
+    "id": "fore-sunny-citrus-jasmine",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Sunny Citrus Jasmine",
+    "image": "/images/fore/fore-sunny-citrus-jasmine.webp",
+    "basePrice": 31000,
+    "promoPrice": 26000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 248
+  },
+  {
+    "id": "fore-matcha-butter-salt-cream",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Matcha Butter Salt Cream",
+    "image": "/images/fore/fore-matcha-butter-salt-cream.webp",
+    "basePrice": 33000,
+    "promoPrice": 27000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 249
+  },
+  {
+    "id": "fore-dark-chocolate",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Dark Chocolate",
+    "image": "/images/fore/fore-dark-chocolate.webp",
+    "basePrice": 33000,
+    "promoPrice": 27000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 250
+  },
+  {
+    "id": "fore-chocolate-ice-blended",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Chocolate Ice Blended",
+    "image": "/images/fore/fore-chocolate-ice-blended.webp",
+    "basePrice": 33000,
+    "promoPrice": 27000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 251
   },
   {
     "id": "fore-matcha-green-tea",
     "brand": "Fore",
     "category": "Non-Coffee",
     "name": "Matcha Green Tea",
-    "description": "Matcha ceremonial Uji berpadu susu creamy untuk rasa earthy yang menenangkan tanpa pahit berlebihan.",
-    "image": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 33000,
-    "promoPrice": 27000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 4
-  },
-  {
-    "id": "fore-dark-chocolate",
-    "brand": "Fore",
-    "category": "Non-Coffee",
-    "name": "Classic Dark Chocolate",
-    "description": "Cokelat hitam pekat berkualitas tinggi yang lembut dan kaya rasa, nikmat dingin maupun hangat.",
-    "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 31000,
-    "promoPrice": 26000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 5
-  },
-  {
-    "id": "fore-caramel-praline-frappe",
-    "brand": "Fore",
-    "category": "Frappe",
-    "name": "Caramel Praline Frappe",
-    "description": "Ice-blended espresso lembut dengan saus karamel praline panggang dan tekstur creamy menyegarkan.",
-    "image": "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 36000,
-    "promoPrice": 30000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": true,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": false,
-    "hasSugarLevel": true,
-    "sortOrder": 6
-  },
-  {
-    "id": "kk-kenangan-mantan",
-    "brand": "Kopi Kenangan",
-    "category": "Coffee",
-    "name": "Kopi Kenangan Mantan",
-    "description": "Es kopi susu gula aren legendaris dengan perpaduan espresso kuat dan manis gula aren khas Nusantara.",
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 22000,
-    "promoPrice": 18000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 7
-  },
-  {
-    "id": "kk-kopi-susu-black-aren",
-    "brand": "Kopi Kenangan",
-    "category": "Coffee",
-    "name": "Kopi Susu Black Aren",
-    "description": "Espresso blend pekat dengan karakter bold berpadu gula aren hitam karamel dan susu fresh.",
-    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 25000,
-    "promoPrice": 20000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": true,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 8
-  },
-  {
-    "id": "kk-thai-tea",
-    "brand": "Kopi Kenangan",
-    "category": "Non-Coffee",
-    "name": "Thai Tea Kenangan",
-    "description": "Racikan teh Thailand autentik beraroma rempah ringan dengan susu evaporasi creamy yang menyegarkan.",
-    "image": "https://images.unsplash.com/photo-1556679344-c7306c1976bc?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 23000,
-    "promoPrice": 19000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 9
-  },
-  {
-    "id": "kk-cookies-cream-frappe",
-    "brand": "Kopi Kenangan",
-    "category": "Frappe",
-    "name": "Cookies & Cream Frappe",
-    "description": "Perpaduan susu vanilla ice-blended dan remahan biskuit cokelat renyah, favorit segala suasana.",
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 29000,
-    "promoPrice": 24000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": false,
-    "hasSugarLevel": true,
-    "sortOrder": 10
-  },
-  {
-    "id": "kk-butter-croissant",
-    "brand": "Kopi Kenangan",
-    "category": "Food",
-    "name": "French Butter Croissant",
-    "description": "Pastry berlapis renyah di luar dan lembut beraroma mentega Prancis di dalam. Pas menemani kopi pagi.",
-    "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 24000,
-    "promoPrice": 19000,
-    "largePriceDelta": 0,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular"],
-    "hasTemperature": false,
-    "hasSugarLevel": false,
-    "sortOrder": 11
-  },
-  {
-    "id": "jj-es-kopi-susu",
-    "brand": "Janji Jiwa",
-    "category": "Coffee",
-    "name": "Es Kopi Susu",
-    "description": "Signature klasik Janji Jiwa: espresso seimbang, susu lembut, dan sentuhan manis gula aren.",
-    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 23000,
-    "promoPrice": 18000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 12
-  },
-  {
-    "id": "jj-kopi-soklat",
-    "brand": "Janji Jiwa",
-    "category": "Coffee",
-    "name": "Es Kopi Soklat",
-    "description": "Kombinasi cokelat pekat dan espresso shot hangat dengan tekstur velvety yang memanjakan.",
-    "image": "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 26000,
-    "promoPrice": 21000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 13
-  },
-  {
-    "id": "jj-matcha-oat",
-    "brand": "Janji Jiwa",
-    "category": "Non-Coffee",
-    "name": "Matcha Oat Milk",
-    "description": "Green tea matcha autentik dipadukan dengan oat milk ringan yang creamy dan ramah pencernaan.",
-    "image": "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 30000,
-    "promoPrice": 25000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": true,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 14
-  },
-  {
-    "id": "jj-toast-egg-cheese",
-    "brand": "Janji Jiwa",
-    "category": "Food",
-    "name": "Jiwa Toast Egg & Cheese",
-    "description": "Roti panggang tebal dengan telur orak-arik lembut, keju leleh gurih, dan saus mayo spesial.",
-    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 28000,
-    "promoPrice": 24000,
-    "largePriceDelta": 0,
-    "isActive": true,
-    "isNew": true,
-    "availableSizes": ["Regular"],
-    "hasTemperature": false,
-    "hasSugarLevel": false,
-    "sortOrder": 15
-  },
-  {
-    "id": "tm-tomoro-aren-latte",
-    "brand": "Tomoro Coffee",
-    "category": "Coffee",
-    "name": "Tomoro Aren Latte",
-    "description": "100% biji kopi Arabica freshly roasted dengan sirup gula aren alami dan susu segar creamy.",
-    "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 24000,
-    "promoPrice": 19000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 16
-  },
-  {
-    "id": "tm-manuka-oat-latte",
-    "brand": "Tomoro Coffee",
-    "category": "Coffee",
-    "name": "Manuka Oat Latte",
-    "description": "Sentuhan madu Manuka floral berpadu oat milk gurih dan espresso double shot beraroma cokelat.",
-    "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 32000,
-    "promoPrice": 26000,
-    "largePriceDelta": 5000,
-    "isActive": true,
-    "isNew": true,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": true,
-    "hasSugarLevel": true,
-    "sortOrder": 17
-  },
-  {
-    "id": "tm-choco-frappe",
-    "brand": "Tomoro Coffee",
-    "category": "Frappe",
-    "name": "Belgian Chocolate Frappe",
-    "description": "Minuman es blend cokelat Belgia pekat dengan topping cream lembut untuk sensasi dessert dalam cup.",
-    "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/fore/fore-matcha-green-tea.webp",
     "basePrice": 34000,
     "promoPrice": 28000,
     "largePriceDelta": 5000,
     "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
-    "hasTemperature": false,
-    "hasSugarLevel": true,
-    "sortOrder": 18
-  },
-  {
-    "id": "tm-caffe-americano",
-    "brand": "Tomoro Coffee",
-    "category": "Coffee",
-    "name": "Caffe Americano",
-    "description": "Espresso 100% Arabica panggang sedang yang bersih, aromatik, dan rendah kalori untuk fokus maksimal.",
-    "image": "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 20000,
-    "promoPrice": 16000,
-    "largePriceDelta": 4000,
-    "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular", "Large"],
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
     "hasTemperature": true,
     "hasSugarLevel": true,
-    "sortOrder": 19
+    "sortOrder": 252
   },
   {
-    "id": "tm-almond-croissant",
-    "brand": "Tomoro Coffee",
+    "id": "fore-matcha-ice-blended",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Matcha Ice Blended",
+    "image": "/images/fore/fore-matcha-ice-blended.webp",
+    "basePrice": 34000,
+    "promoPrice": 28000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 253
+  },
+  {
+    "id": "fore-strawberry-ice-blended",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Strawberry Ice Blended",
+    "image": "/images/fore/fore-strawberry-ice-blended.webp",
+    "basePrice": 34000,
+    "promoPrice": 28000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 254
+  },
+  {
+    "id": "fore-almond-choco",
+    "brand": "Fore",
+    "category": "Non-Coffee",
+    "name": "Almond Choco",
+    "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 39000,
+    "promoPrice": 32000,
+    "largePriceDelta": 5000,
+    "isActive": true,
+    "availableSizes": [
+      "Regular",
+      "Large"
+    ],
+    "hasTemperature": true,
+    "hasSugarLevel": true,
+    "sortOrder": 255
+  },
+  {
+    "id": "fore-salt-bread",
+    "brand": "Fore",
     "category": "Food",
-    "name": "Roasted Almond Croissant",
-    "description": "Croissant lembut berisi krim almond manis dengan taburan irisan kacang almond panggang renyah.",
-    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
-    "basePrice": 27000,
+    "name": "Salt Bread",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 19000,
+    "promoPrice": 17000,
     "largePriceDelta": 0,
     "isActive": true,
-    "isNew": false,
-    "availableSizes": ["Regular"],
+    "availableSizes": [
+      "Regular"
+    ],
     "hasTemperature": false,
     "hasSugarLevel": false,
-    "sortOrder": 20
+    "sortOrder": 256
+  },
+  {
+    "id": "fore-butter-croissant",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Butter Croissant",
+    "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 24000,
+    "promoPrice": 20000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 257
+  },
+  {
+    "id": "fore-banana-chocolate-cake",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Banana Chocolate Cake",
+    "image": "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 27000,
+    "promoPrice": 23000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 258
+  },
+  {
+    "id": "fore-pain-au-chocolat",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Pain au Chocolat",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 259
+  },
+  {
+    "id": "fore-kouign-amann",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Kouign-Amann",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 29000,
+    "promoPrice": 24000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 260
+  },
+  {
+    "id": "fore-triple-cheese-danish",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Triple Cheese Danish",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 36000,
+    "promoPrice": 29000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 261
+  },
+  {
+    "id": "fore-almond-croissant",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Almond Croissant",
+    "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 36000,
+    "promoPrice": 29000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 262
+  },
+  {
+    "id": "fore-beef-omelette-toast",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Beef & Omelette Toast",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 36000,
+    "promoPrice": 29000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 263
+  },
+  {
+    "id": "fore-blueberry-cheese-muffin",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Blueberry Cheese Muffin",
+    "image": "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 36000,
+    "promoPrice": 29000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 264
+  },
+  {
+    "id": "fore-beef-mentai-sandwich",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Beef Mentai Sandwich",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 39000,
+    "promoPrice": 32000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 265
+  },
+  {
+    "id": "fore-cheesy-tuna-sandwich",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Cheesy Tuna Sandwich",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 39000,
+    "promoPrice": 32000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 266
+  },
+  {
+    "id": "fore-chicken-teriyaki-sandwich",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Chicken Teriyaki Sandwich",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 39000,
+    "promoPrice": 32000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 267
+  },
+  {
+    "id": "fore-smoked-beef-cheese-sandwich",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Smoked Beef & Cheese Sandwich",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 39000,
+    "promoPrice": 32000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 268
+  },
+  {
+    "id": "fore-mushroom-truffle-sandwich",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Mushroom Truffle Sandwich",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 42000,
+    "promoPrice": 34000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 269
+  },
+  {
+    "id": "fore-choco-melt-muffin",
+    "brand": "Fore",
+    "category": "Food",
+    "name": "Choco Melt Muffin",
+    "image": "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 44000,
+    "promoPrice": 35000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": false,
+    "sortOrder": 270
+  },
+  {
+    "id": "fore-coco-peach-fusion-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Coco Peach Fusion 1L",
+    "image": "/images/fore/fore-coco-peach-fusion.webp",
+    "basePrice": 89000,
+    "promoPrice": 69000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 271
+  },
+  {
+    "id": "fore-kopi-dari-tani-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Kopi Dari Tani 1L",
+    "image": "/images/fore/fore-kopi-dari-tani.webp",
+    "basePrice": 89000,
+    "promoPrice": 69000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 272
+  },
+  {
+    "id": "fore-bumi-latte-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Bumi Latte 1L",
+    "image": "/images/fore/fore-bumi-latte.webp",
+    "basePrice": 89000,
+    "promoPrice": 69000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 273
+  },
+  {
+    "id": "fore-salted-spanish-latte-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Salted Spanish Latte 1L",
+    "image": "/images/fore/fore-salted-spanish-latte.webp",
+    "basePrice": 99000,
+    "promoPrice": 77000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 274
+  },
+  {
+    "id": "fore-aren-latte-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Aren Latte 1L",
+    "image": "/images/fore/fore-aren-latte.webp",
+    "basePrice": 99000,
+    "promoPrice": 77000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 275
+  },
+  {
+    "id": "fore-pandan-latte-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Pandan Latte 1L",
+    "image": "/images/fore/fore-pandan-latte.webp",
+    "basePrice": 99000,
+    "promoPrice": 77000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 276
+  },
+  {
+    "id": "fore-caf-latte-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Café Latte 1L",
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 99000,
+    "promoPrice": 77000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 277
+  },
+  {
+    "id": "fore-dark-chocolate-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Dark Chocolate 1L",
+    "image": "/images/fore/fore-dark-chocolate.webp",
+    "basePrice": 109000,
+    "promoPrice": 84000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 278
+  },
+  {
+    "id": "fore-caramel-praline-macchiato-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Caramel Praline Macchiato 1L",
+    "image": "/images/fore/fore-caramel-praline-macchiato.webp",
+    "basePrice": 109000,
+    "promoPrice": 84000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 279
+  },
+  {
+    "id": "fore-matcha-green-tea-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Matcha Green Tea 1L",
+    "image": "/images/fore/fore-matcha-green-tea.webp",
+    "basePrice": 109000,
+    "promoPrice": 84000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 280
+  },
+  {
+    "id": "fore-berry-choco-cheese-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Berry Choco Cheese 1L",
+    "image": "/images/fore/fore-berry-choco-cheese.webp",
+    "basePrice": 129000,
+    "promoPrice": 99000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 281
+  },
+  {
+    "id": "fore-cheese-macchiato-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Cheese Macchiato 1L",
+    "image": "/images/fore/fore-cheese-macchiato.webp",
+    "basePrice": 129000,
+    "promoPrice": 99000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 282
+  },
+  {
+    "id": "fore-butterscotch-sea-salt-latte-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Butterscotch Sea Salt Latte 1L",
+    "image": "/images/fore/fore-butterscotch-sea-salt-latte.webp",
+    "basePrice": 129000,
+    "promoPrice": 99000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 283
+  },
+  {
+    "id": "fore-almond-choco-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Almond Choco 1L",
+    "image": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 129000,
+    "promoPrice": 99000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 284
+  },
+  {
+    "id": "fore-nutty-oat-latte-1l",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "Nutty Oat Latte 1L",
+    "image": "/images/fore/fore-nutty-oat-latte.webp",
+    "basePrice": 139000,
+    "promoPrice": 107000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 285
+  },
+  {
+    "id": "fore-2-botol-1l-bundle",
+    "brand": "Fore",
+    "category": "1 Liter",
+    "name": "2 Botol 1L (Bundle)",
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80",
+    "basePrice": 139000,
+    "promoPrice": 107000,
+    "largePriceDelta": 0,
+    "isActive": true,
+    "availableSizes": [
+      "Regular"
+    ],
+    "hasTemperature": false,
+    "hasSugarLevel": true,
+    "sortOrder": 286
   }
 ]
