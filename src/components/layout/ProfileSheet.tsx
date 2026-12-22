@@ -10,7 +10,6 @@ import {
   MapPin,
   Moon,
   ShieldCheck,
-  SlidersHorizontal,
   Sun,
   X,
 } from "lucide-react";
@@ -24,9 +23,7 @@ import { cn } from "@/lib/utils";
 export function ProfileSheet() {
   const isOpen = useUIStore((s) => s.isProfileSheetOpen);
   const setOpen = useUIStore((s) => s.setProfileSheetOpen);
-  const preferredBrand = useUIStore((s) => s.preferredBrand);
   const selectedOutlet = useUIStore((s) => s.selectedOutlet);
-  const reopenOnboarding = useUIStore((s) => s.reopenOnboarding);
   const setOutletSheetOpen = useUIStore((s) => s.setOutletSheetOpen);
   const lastName = useCartStore((s) => s.lastName);
   const { isInstallable, promptInstall } = usePWAInstall();
@@ -135,28 +132,6 @@ export function ProfileSheet() {
                     </p>
                     <p className="text-[12px] text-ink-secondary truncate">
                       {selectedOutlet}
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight className="h-4 w-4 text-ink-tertiary shrink-0" />
-              </button>
-
-              <button
-                type="button"
-                onClick={reopenOnboarding}
-                className="w-full rounded-[16px] bg-canvas-subtle border border-line p-3.5 flex items-center justify-between gap-3 hover:border-sage/35 transition-colors"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="h-9 w-9 rounded-full bg-roast/15 text-roast flex items-center justify-center shrink-0">
-                    <SlidersHorizontal className="h-4 w-4" />
-                  </span>
-                  <div className="text-left min-w-0">
-                    <p className="text-[13.5px] font-semibold text-ink">
-                      Ubah Brand Favorit
-                    </p>
-                    <p className="text-[12px] text-ink-secondary truncate">
-                      Saat ini:{" "}
-                      {preferredBrand === "All" ? "Semua Brand" : preferredBrand}
                     </p>
                   </div>
                 </div>

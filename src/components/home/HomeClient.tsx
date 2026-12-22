@@ -24,13 +24,6 @@ import {
 } from "@/lib/constants";
 import { calcDiscountPercent, formatRupiah } from "@/lib/format";
 
-const BrandOnboarding = dynamic(
-  () =>
-    import("@/components/onboarding/BrandOnboarding").then(
-      (m) => m.BrandOnboarding
-    ),
-  { ssr: false }
-);
 const ProductSheet = dynamic(
   () =>
     import("@/components/product/ProductSheet").then((m) => m.ProductSheet),
@@ -205,7 +198,6 @@ export function HomeClient({
 
   return (
     <div className="min-h-[100dvh] flex flex-col">
-      <BrandOnboarding />
       <StickyHeader />
 
       <main className="flex-1 mx-auto w-full max-w-6xl px-phi-3 sm:px-phi-4 pt-phi-3 pb-28 space-y-phi-3">

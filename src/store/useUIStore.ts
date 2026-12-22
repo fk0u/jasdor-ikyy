@@ -52,7 +52,7 @@ export const useUIStore = create<UIState>()(
   persist(
     (set, get) => ({
       preferredBrand: "All",
-      hasCompletedOnboarding: false,
+      hasCompletedOnboarding: true,
       selectedBrandFilter: "All",
       selectedCategory: "Semua",
       searchQuery: "",
