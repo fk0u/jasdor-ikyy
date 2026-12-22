@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback } from "react";
-import { Heart, Plus, Sparkles, Star } from "lucide-react";
+import { Heart, Minus, Plus, Sparkles, Star } from "lucide-react";
 import type { Product } from "@/types";
 import { calcDiscountPercent, formatRupiah } from "@/lib/format";
 import {
@@ -13,6 +13,7 @@ import {
 import { LazyImage } from "@/components/ui/LazyImage";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useUIStore } from "@/store/useUIStore";
+import { useCartStore } from "@/store/useCartStore";
 import { useMounted } from "@/hooks/useMounted";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,18 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
   const toggleFavorite = useUIStore((s) => s.toggleFavorite);
   const addToast = useUIStore((s) => s.addToast);
 
+  // Narrow selector for live item count in cart (only this card re-renders)
+  const cartQtyRaw = useCartStore((s) =>
+    s.items.reduce(
+      (sum, item) => (item.productId === product.id ? sum + item.quantity : sum),
+      0
+    )
+  );
+  const quickAddProduct = useCartStore((s) => s.quickAddProduct);
+  const decrementProduct = useCartStore((s) => s.decrementProduct);
+
   const isFav = mounted && isFavRaw;
+  const cartQty = mounted ? cartQtyRaw : 0;
   const theme = getBrandTheme(product.brand);
   const rating = getProductRating(product.id);
 
@@ -46,6 +58,29 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
   const cutout = isCutoutImage(product.image);
 
   const handleOpen = useCallback(() => onOpen(product), [onOpen, product]);
+
+  const handleQuickAdd = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      quickAddProduct(product);
+      if (cartQty === 0) {
+        addToast({
+          title: `+1 ${product.name}`,
+          description: "Standar (Regular · Ice · Normal). Ketuk kartu untuk ubah.",
+          variant: "success",
+        });
+      }
+    },
+    [quickAddProduct, product, cartQty, addToast]
+  );
+
+  const handleDecrement = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      decrementProduct(product.id);
+    },
+    [decrementProduct, product.id]
+  );
 
   const handleToggleFav = useCallback(
     (e: React.MouseEvent) => {
@@ -71,9 +106,14 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
           handleOpen();
         }
       }}
-      className="group card-lift active:scale-[0.985] flex flex-col rounded-[21px] bg-canvas-elevated border border-line hover:border-sage/35 p-phi-2 cursor-pointer focus-visible:outline-sage"
+      className={cn(
+        "group card-lift active:scale-[0.985] flex flex-col rounded-[21px] bg-canvas-elevated border p-phi-2 cursor-pointer focus-visible:outline-sage",
+        cartQty > 0
+          ? "border-sage/60 ring-1 ring-sage/25"
+          : "border-line hover:border-sage/35"
+      )}
     >
-      {/* Crisp Neutral Stone Studio Stage — zero per-card backdrop-blur or drop-shadow for 60fps scroll */}
+      {/* Crisp Neutral Stone Studio Stage */}
       <div
         style={{ backgroundColor: theme.tintBg }}
         className="relative aspect-square w-full overflow-hidden rounded-[13px]"
@@ -120,14 +160,14 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
           </button>
         </div>
 
-        {/* Bottom-left minimal rating (Golden Ratio 13px inset) */}
+        {/* Bottom-left minimal rating */}
         <span className="absolute bottom-phi-2 left-phi-2 inline-flex items-center gap-1 rounded-full bg-canvas/95 border border-line px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
           <Star className="h-2.5 w-2.5 fill-roast text-roast" />
           {rating}
         </span>
       </div>
 
-      {/* Info — Golden Ratio Rhythm */}
+      {/* Info + 1-Tap Quick Add / Inline Stepper */}
       <div className="flex flex-1 flex-col pt-phi-2 px-1 pb-1">
         <BrandLogo brand={product.brand} size="xs" className="self-start" />
         <h3 className="mt-phi-1 text-[14px] sm:text-[15px] font-bold tracking-[-0.015em] text-ink leading-snug line-clamp-2 min-h-[2.4em]">
@@ -137,7 +177,7 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
           {product.category}
         </p>
 
-        <div className="mt-auto pt-phi-2 flex items-end justify-between gap-phi-1">
+        <div className="mt-auto pt-phi-2 flex items-end justify-between gap-1.5">
           <div className="min-w-0">
             {hasPromo && (
               <p className="font-mono text-[10.5px] text-ink-tertiary line-through leading-none mb-0.5 tabular-nums">
@@ -149,17 +189,42 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleOpen();
-            }}
-            aria-label={`Tambah ${product.name}`}
-            className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-ink text-canvas hover:bg-sage flex items-center justify-center shrink-0 active:scale-90 transition-colors"
-          >
-            <Plus className="h-4 w-4" strokeWidth={2.5} />
-          </button>
+          {cartQty > 0 ? (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 rounded-full bg-sage text-canvas p-0.5 shrink-0"
+            >
+              <button
+                type="button"
+                onClick={handleDecrement}
+                aria-label={`Kurangi ${product.name}`}
+                className="h-7 w-7 rounded-full bg-canvas/20 hover:bg-canvas/30 flex items-center justify-center active:scale-90 transition-transform"
+              >
+                <Minus className="h-3.5 w-3.5" strokeWidth={2.6} />
+              </button>
+              <span className="min-w-[18px] text-center font-mono text-[12px] font-bold tabular-nums">
+                {cartQty}
+              </span>
+              <button
+                type="button"
+                onClick={handleQuickAdd}
+                aria-label={`Tambah ${product.name}`}
+                className="h-7 w-7 rounded-full bg-canvas text-ink flex items-center justify-center active:scale-90 transition-transform"
+              >
+                <Plus className="h-3.5 w-3.5" strokeWidth={2.6} />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={handleQuickAdd}
+              aria-label={`Tambah cepat ${product.name}`}
+              title="Tambah cepat (standar)"
+              className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-ink text-canvas hover:bg-sage flex items-center justify-center shrink-0 active:scale-90 transition-colors"
+            >
+              <Plus className="h-4 w-4" strokeWidth={2.5} />
+            </button>
+          )}
         </div>
       </div>
     </article>

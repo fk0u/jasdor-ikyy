@@ -56,6 +56,7 @@ export function CartCheckoutModal({ notices = [] }: CartCheckoutModalProps) {
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
   const clearCart = useCartStore((s) => s.clearCart);
+  const saveRecentOrder = useCartStore((s) => s.saveRecentOrder);
   const setLastCustomer = useCartStore((s) => s.setLastCustomer);
 
   const [showPreview, setShowPreview] = useState(false);
@@ -168,6 +169,7 @@ export function CartCheckoutModal({ notices = [] }: CartCheckoutModalProps) {
       outlet: data.outlet,
       whatsapp: data.whatsapp ?? "",
     });
+    saveRecentOrder(data.outlet);
 
     const finalPricing = calcOrderPricing(items, {
       isDelivery: data.isDelivery,

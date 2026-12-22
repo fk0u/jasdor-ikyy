@@ -3,7 +3,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, ShoppingBag, Sparkles, Tag, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  RotateCcw,
+  ShoppingBag,
+  Sparkles,
+  Tag,
+  X,
+} from "lucide-react";
 import type { BrandNotice, Product, QueueStatus } from "@/types";
 import { StickyHeader } from "@/components/layout/StickyHeader";
 import { PWAInstallBanner } from "@/components/layout/PWAInstallBanner";
@@ -85,8 +93,11 @@ export function HomeClient({
   const setFilterSheetOpen = useUIStore((s) => s.setFilterSheetOpen);
   const openProductSheet = useUIStore((s) => s.openProductSheet);
   const setCartModalOpen = useUIStore((s) => s.setCartModalOpen);
+  const addToast = useUIStore((s) => s.addToast);
 
   const cartItems = useCartStore((s) => s.items);
+  const recentOrders = useCartStore((s) => s.recentOrders);
+  const reorderRecent = useCartStore((s) => s.reorderRecent);
   const totalQty = mounted
     ? cartItems.reduce((sum, i) => sum + i.quantity, 0)
     : 0;
@@ -153,9 +164,12 @@ export function HomeClient({
     const q = debouncedSearch.trim().toLowerCase();
     const list = products.filter((p) => {
       if (!p.isActive) return false;
-      if (activeBrand !== "All" && p.brand !== activeBrand) return false;
-      if (selectedCategory !== "Semua" && p.category !== selectedCategory)
-        return false;
+      // Smart global search: when typing a keyword, search across ALL brands automatically
+      if (!q) {
+        if (activeBrand !== "All" && p.brand !== activeBrand) return false;
+        if (selectedCategory !== "Semua" && p.category !== selectedCategory)
+          return false;
+      }
       if (promoOnly && !(p.promoPrice && p.promoPrice < p.basePrice))
         return false;
       if (newOnly && !p.isNew) return false;
@@ -289,6 +303,50 @@ export function HomeClient({
           )}
         </section>
 
+        {/* 1-Tap "Pesan Lagi" Strip for Returning Customers */}
+        {mounted && recentOrders.length > 0 && !debouncedSearch.trim() && (
+          <section aria-label="Pesan lagi" className="space-y-1.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sage font-semibold inline-flex items-center gap-1.5">
+              <RotateCcw className="h-3 w-3" />
+              Pesan Lagi (1-Tap)
+            </p>
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-phi-3 px-phi-3 sm:mx-0 sm:px-0 py-0.5">
+              {recentOrders.map((order) => {
+                const firstItem = order.items[0];
+                const extraCount = order.items.length - 1;
+                const label = firstItem
+                  ? `${firstItem.quantity}x ${firstItem.name}${extraCount > 0 ? ` +${extraCount} lainnya` : ""}`
+                  : `${order.totalItems} item`;
+                return (
+                  <button
+                    key={order.id}
+                    type="button"
+                    onClick={() => {
+                      const ok = reorderRecent(order.id);
+                      if (ok) {
+                        addToast({
+                          title: "Pesanan dimasukkan kembali",
+                          description: label,
+                          variant: "success",
+                        });
+                        setCartModalOpen(true);
+                      }
+                    }}
+                    className="shrink-0 rounded-full bg-canvas-elevated border border-line hover:border-sage/50 px-3.5 py-2 flex items-center gap-2.5 text-left active:scale-[0.98] transition-all"
+                  >
+                    <span className="text-[12px] font-semibold text-ink max-w-[200px] truncate">
+                      {label}
+                    </span>
+                    <span className="font-mono text-[11px] font-bold text-sage shrink-0">
+                      {formatRupiah(order.subtotal)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {/* Instant Brand + Category Tabs + Direct Product Grid */}
         <section id="menu-section" className="space-y-phi-2">
           <BrandTabs selected={activeBrand} onChange={setBrandFilter} />
@@ -313,10 +371,19 @@ export function HomeClient({
           />
 
           <div className="flex items-center justify-between pt-1">
-            <h2 className="text-[19px] sm:text-[22px] font-bold tracking-[-0.025em] text-ink">
-              {activeBrand === "All" ? "Semua Menu" : activeBrand}
-            </h2>
-            <span className="font-mono text-[11px] font-semibold text-ink-secondary">
+            <div>
+              <h2 className="text-[19px] sm:text-[22px] font-bold tracking-[-0.025em] text-ink">
+                {debouncedSearch.trim()
+                  ? `Hasil “${debouncedSearch.trim()}”`
+                  : activeBrand === "All"
+                    ? "Semua Menu"
+                    : activeBrand}
+              </h2>
+              <p className="text-[11px] text-ink-tertiary">
+                Ketuk <span className="font-semibold text-ink">+</span> untuk tambah cepat · ketuk kartu untuk atur es &amp; gula
+              </p>
+            </div>
+            <span className="font-mono text-[11px] font-semibold text-ink-secondary shrink-0">
               {filteredProducts.length} menu
             </span>
           </div>
@@ -360,14 +427,18 @@ export function HomeClient({
           <button
             type="button"
             onClick={() => setCartModalOpen(true)}
-            className="h-12 pl-3 pr-4 rounded-full bg-sage text-canvas shadow-float hover:bg-sage-hover active:scale-95 transition-all inline-flex items-center gap-2.5"
+            className="h-12 pl-2.5 pr-4 rounded-full bg-sage text-canvas shadow-float hover:bg-sage-hover active:scale-95 transition-all inline-flex items-center gap-2.5"
           >
             <span className="h-7 min-w-[28px] px-1.5 rounded-full bg-canvas text-ink font-mono text-[11.5px] font-bold flex items-center justify-center">
               {totalQty}
             </span>
-            <ShoppingBag className="h-4 w-4" strokeWidth={2.2} />
+            <ShoppingBag className="h-4 w-4 shrink-0" strokeWidth={2.2} />
             <span className="font-mono text-[13px] font-bold tabular-nums">
               {formatRupiah(subtotal)}
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1 text-[12px] font-semibold border-l border-canvas/25 pl-2">
+              Pesan
+              <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </button>
         </div>

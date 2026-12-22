@@ -49,6 +49,7 @@ export default function CartPage() {
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
   const clearCart = useCartStore((s) => s.clearCart);
+  const saveRecentOrder = useCartStore((s) => s.saveRecentOrder);
   const setLastCustomer = useCartStore((s) => s.setLastCustomer);
   const selectedOutlet = useUIStore((s) => s.selectedOutlet);
   const addToast = useUIStore((s) => s.addToast);
@@ -159,6 +160,7 @@ export default function CartPage() {
       outlet: data.outlet,
       whatsapp: data.whatsapp ?? "",
     });
+    saveRecentOrder(data.outlet);
 
     const finalPricing = calcOrderPricing(items, {
       isDelivery: data.isDelivery,
