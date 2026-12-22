@@ -23,6 +23,7 @@ interface UIState {
   isOutletSheetOpen: boolean;
   isFilterSheetOpen: boolean;
   isProfileSheetOpen: boolean;
+  isCartModalOpen: boolean;
   toasts: ToastMessage[];
 
   completeOnboarding: (brand: BrandName | "All") => void;
@@ -42,6 +43,7 @@ interface UIState {
   setOutletSheetOpen: (open: boolean) => void;
   setFilterSheetOpen: (open: boolean) => void;
   setProfileSheetOpen: (open: boolean) => void;
+  setCartModalOpen: (open: boolean) => void;
   addToast: (toast: Omit<ToastMessage, "id">) => void;
   removeToast: (id: string) => void;
 }
@@ -64,6 +66,7 @@ export const useUIStore = create<UIState>()(
       isOutletSheetOpen: false,
       isFilterSheetOpen: false,
       isProfileSheetOpen: false,
+      isCartModalOpen: false,
       toasts: [],
 
       completeOnboarding: (brand) =>
@@ -126,6 +129,8 @@ export const useUIStore = create<UIState>()(
       setFilterSheetOpen: (isFilterSheetOpen) => set({ isFilterSheetOpen }),
 
       setProfileSheetOpen: (isProfileSheetOpen) => set({ isProfileSheetOpen }),
+
+      setCartModalOpen: (isCartModalOpen) => set({ isCartModalOpen }),
 
       addToast: (toast) => {
         const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;

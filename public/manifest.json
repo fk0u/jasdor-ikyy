@@ -1,25 +1,25 @@
 {
   "name": "IKYY JASDOR — Jastip Kopi Favoritmu",
   "short_name": "IKYY JASDOR",
-  "description": "Layanan Jasa Order kopi premium untuk Kopi Kenangan, Janji Jiwa, Tomoro Coffee, dan Fore. Cepat, praktis, harga terjangkau.",
+  "description": "Layanan Jasa Order kopi pilihan untuk Kopi Kenangan, Janji Jiwa, Tomoro Coffee, dan Fore. Cepat, praktis, langsung WhatsApp.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FAF6F0",
-  "theme_color": "#FAF6F0",
+  "background_color": "#F6F4EE",
+  "theme_color": "#F6F4EE",
   "lang": "id-ID",
   "categories": ["food", "shopping", "lifestyle"],
   "icons": [
     {
-      "src": "/icons/icon-192x192.svg",
+      "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512x512.svg",
+      "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

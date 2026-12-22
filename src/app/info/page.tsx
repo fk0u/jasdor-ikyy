@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { StickyHeader } from "@/components/layout/StickyHeader";
-import { BottomNavDock } from "@/components/layout/BottomNavDock";
 import { TrustAndInfoSections } from "@/components/home/TrustAndInfoSections";
+import { CartCheckoutModal } from "@/components/cart/CartCheckoutModal";
+import { OutletSheet } from "@/components/layout/OutletSheet";
+import { ProfileSheet } from "@/components/layout/ProfileSheet";
 import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -30,7 +32,9 @@ export default function InfoPage() {
         <TrustAndInfoSections />
       </main>
 
-      <BottomNavDock />
+      <CartCheckoutModal />
+      <OutletSheet />
+      <ProfileSheet />
     </div>
   );
 }

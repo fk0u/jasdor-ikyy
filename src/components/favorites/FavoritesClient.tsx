@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import { ArrowLeft, Heart } from "lucide-react";
 import type { BrandNotice, Product } from "@/types";
 import { StickyHeader } from "@/components/layout/StickyHeader";
-import { BottomNavDock } from "@/components/layout/BottomNavDock";
 import { ProductGrid } from "@/components/home/ProductGrid";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
@@ -15,6 +14,13 @@ import { useRouter } from "next/navigation";
 const ProductSheet = dynamic(
   () =>
     import("@/components/product/ProductSheet").then((m) => m.ProductSheet),
+  { ssr: false }
+);
+const CartCheckoutModal = dynamic(
+  () =>
+    import("@/components/cart/CartCheckoutModal").then(
+      (m) => m.CartCheckoutModal
+    ),
   { ssr: false }
 );
 const OutletSheet = dynamic(
@@ -89,8 +95,8 @@ export function FavoritesClient({
         />
       </main>
 
-      <BottomNavDock />
       <ProductSheet notices={initialNotices} />
+      <CartCheckoutModal notices={initialNotices} />
       <OutletSheet />
       <ProfileSheet />
     </div>

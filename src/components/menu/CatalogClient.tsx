@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import { ArrowLeft, Sparkles, Star, Tag, X } from "lucide-react";
 import type { BrandName, BrandNotice, Product } from "@/types";
 import { StickyHeader } from "@/components/layout/StickyHeader";
-import { BottomNavDock } from "@/components/layout/BottomNavDock";
 import { SearchBar } from "@/components/home/SearchBar";
 import { BrandTabs } from "@/components/home/BrandTabs";
 import { CategoryTabs } from "@/components/home/CategoryTabs";
@@ -27,6 +26,13 @@ import { cn } from "@/lib/utils";
 const ProductSheet = dynamic(
   () =>
     import("@/components/product/ProductSheet").then((m) => m.ProductSheet),
+  { ssr: false }
+);
+const CartCheckoutModal = dynamic(
+  () =>
+    import("@/components/cart/CartCheckoutModal").then(
+      (m) => m.CartCheckoutModal
+    ),
   { ssr: false }
 );
 const OutletSheet = dynamic(
@@ -318,8 +324,8 @@ export function CatalogClient({
         />
       </main>
 
-      <BottomNavDock />
       <ProductSheet notices={initialNotices} />
+      <CartCheckoutModal notices={initialNotices} />
       <OutletSheet />
       <FilterSheet />
       <ProfileSheet />
