@@ -21,7 +21,7 @@ import {
 import { useCartStore } from "@/store/useCartStore";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
-import { BAG_FEE, DELIVERY_FEE, POPULAR_OUTLETS } from "@/lib/constants";
+import { BAG_FEE, DELIVERY_FEE } from "@/lib/constants";
 import { calcOrderPricing, formatRupiah } from "@/lib/format";
 import {
   checkoutSchema,
@@ -31,6 +31,7 @@ import {
 import { buildWhatsAppUrl, generateWhatsAppMessage } from "@/lib/whatsapp";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CheckoutSummary } from "@/components/cart/CheckoutSummary";
+import { OutletPickerField } from "@/components/cart/OutletPickerField";
 import { BrandNoticeBanner } from "@/components/home/BrandNoticeBanner";
 import { QueueStatusBanner } from "@/components/home/QueueStatusBanner";
 import { SwipeActionButton } from "@/components/ui/SwipeActionButton";
@@ -67,6 +68,11 @@ export default function CartPage() {
         // ignore offline errors
       });
   }, []);
+
+  const brandsInCart = useMemo(
+    () => Array.from(new Set(items.map((i) => i.brand))),
+    [items]
+  );
 
   const cartBrandNotices = useMemo(() => {
     const brandsInCart = new Set(items.map((i) => i.brand));
@@ -368,51 +374,16 @@ export default function CartPage() {
                   )}
                 </div>
 
-                {/* Outlet */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="outlet"
-                    className="text-[13px] font-semibold text-ink"
-                  >
-                    Outlet / Cabang Tujuan{" "}
-                    <span className="text-danger">*</span>
-                  </label>
-                  <Input
-                    id="outlet"
-                    placeholder="Contoh: Big Mall Samarinda"
-                    error={errors.outlet?.message}
-                    {...register("outlet")}
-                  />
-                  <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    {POPULAR_OUTLETS.slice(0, 5).map((outlet) => {
-                      const active = watchedValues.outlet === outlet;
-                      return (
-                        <button
-                          key={outlet}
-                          type="button"
-                          onClick={() =>
-                            setValue("outlet", outlet, {
-                              shouldValidate: true,
-                            })
-                          }
-                          className={cn(
-                            "rounded-full px-3 py-1 text-[11px] font-semibold border transition-colors",
-                            active
-                              ? "bg-sage border-sage text-canvas"
-                              : "bg-canvas-subtle border-line text-ink-secondary hover:text-ink"
-                          )}
-                        >
-                          {outlet}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {errors.outlet && (
-                    <p className="text-[12px] text-danger">
-                      {errors.outlet.message}
-                    </p>
-                  )}
-                </div>
+                {/* Outlet — Searchable Samarinda-first selector + Custom fallback */}
+                <OutletPickerField
+                  inputId="outlet"
+                  value={watchedValues.outlet ?? ""}
+                  onChange={(val) =>
+                    setValue("outlet", val, { shouldValidate: true })
+                  }
+                  brandsInCart={brandsInCart}
+                  error={errors.outlet?.message}
+                />
 
                 {/* Catatan */}
                 <div className="space-y-1.5">

@@ -8,8 +8,6 @@ import {
   Check,
   Copy,
   Eye,
-  Loader2,
-  LocateFixed,
   MessageCircle,
   ShoppingBag,
   Trash2,
@@ -19,9 +17,8 @@ import {
 import { useCartStore } from "@/store/useCartStore";
 import { useUIStore } from "@/store/useUIStore";
 import { useMounted } from "@/hooks/useMounted";
-import { BAG_FEE, DELIVERY_FEE, POPULAR_OUTLETS } from "@/lib/constants";
+import { BAG_FEE, DELIVERY_FEE } from "@/lib/constants";
 import { calcOrderPricing, formatRupiah } from "@/lib/format";
-import { formatDistance } from "@/lib/scraper";
 import {
   checkoutSchema,
   type CheckoutSchemaInput,
@@ -30,6 +27,7 @@ import {
 import { buildWhatsAppUrl, generateWhatsAppMessage } from "@/lib/whatsapp";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CheckoutSummary } from "@/components/cart/CheckoutSummary";
+import { OutletPickerField } from "@/components/cart/OutletPickerField";
 import { BrandNoticeBanner } from "@/components/home/BrandNoticeBanner";
 import { QueueStatusBanner } from "@/components/home/QueueStatusBanner";
 import { Button } from "@/components/ui/Button";
@@ -63,73 +61,12 @@ export function CartCheckoutModal({ notices = [] }: CartCheckoutModalProps) {
   const setLastCustomer = useCartStore((s) => s.setLastCustomer);
 
   const [showPreview, setShowPreview] = useState(false);
-  const [locatingNearest, setLocatingNearest] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const handleFindNearestOutlet = () => {
-    if (typeof navigator === "undefined" || !navigator.geolocation) {
-      addToast({
-        title: "GPS tidak tersedia",
-        description: "Pilih atau ketik nama outlet secara manual.",
-        variant: "info",
-      });
-      return;
-    }
-    setLocatingNearest(true);
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        try {
-          const primaryBrand = items[0]?.brand;
-          const params = new URLSearchParams({
-            lat: String(pos.coords.latitude),
-            lng: String(pos.coords.longitude),
-            limit: "1",
-          });
-          if (primaryBrand) params.set("brand", primaryBrand);
-          const res = await fetch(`/api/outlets?${params.toString()}`, {
-            cache: "no-store",
-          });
-          const json = (await res.json()) as {
-            outlets?: Array<{ name: string; distanceKm?: number | null }>;
-          };
-          const nearest = json.outlets?.[0];
-          if (nearest) {
-            setValue("outlet", nearest.name, { shouldValidate: true });
-            addToast({
-              title: "Outlet terdekat ditemukan",
-              description:
-                typeof nearest.distanceKm === "number"
-                  ? `${nearest.name} (${formatDistance(nearest.distanceKm)})`
-                  : nearest.name,
-              variant: "success",
-            });
-          } else {
-            addToast({
-              title: "Outlet terdekat belum tersedia",
-              description: "Silakan pilih dari daftar cabang.",
-              variant: "info",
-            });
-          }
-        } catch {
-          addToast({
-            title: "Gagal memuat outlet terdekat",
-            variant: "error",
-          });
-        } finally {
-          setLocatingNearest(false);
-        }
-      },
-      () => {
-        setLocatingNearest(false);
-        addToast({
-          title: "Lokasi opsional tidak diaktifkan",
-          description: "Kamu tetap bisa pilih outlet manual di bawah.",
-          variant: "info",
-        });
-      },
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 120000 }
-    );
-  };
+  const brandsInCart = useMemo(
+    () => Array.from(new Set(items.map((i) => i.brand))),
+    [items]
+  );
 
   const {
     register,
@@ -483,67 +420,15 @@ export function CartCheckoutModal({ notices = [] }: CartCheckoutModalProps) {
                       </div>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <label
-                          htmlFor="modal-outlet"
-                          className="text-[12px] font-semibold text-ink"
-                        >
-                          Outlet Tujuan <span className="text-danger">*</span>
-                        </label>
-                        <button
-                          type="button"
-                          onClick={handleFindNearestOutlet}
-                          disabled={locatingNearest}
-                          className="inline-flex items-center gap-1 rounded-full bg-sage/12 border border-sage/30 px-2.5 py-0.5 text-[11px] font-semibold text-sage hover:border-sage transition-colors disabled:opacity-60"
-                        >
-                          {locatingNearest ? (
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                          ) : (
-                            <LocateFixed className="h-3 w-3" />
-                          )}
-                          <span>
-                            {locatingNearest ? "Mencari..." : "Terdekat (GPS)"}
-                          </span>
-                        </button>
-                      </div>
-                      <Input
-                        id="modal-outlet"
-                        placeholder="Contoh: Big Mall Samarinda"
-                        className="h-11"
-                        error={errors.outlet?.message}
-                        {...register("outlet")}
-                      />
-                      <div className="flex flex-wrap gap-1.5">
-                        {POPULAR_OUTLETS.slice(0, 4).map((outlet) => {
-                          const active = watchedValues.outlet === outlet;
-                          return (
-                            <button
-                              key={outlet}
-                              type="button"
-                              onClick={() =>
-                                setValue("outlet", outlet, {
-                                  shouldValidate: true,
-                                })
-                              }
-                              className={cn(
-                                "rounded-full px-2.5 py-1 text-[11px] font-medium border transition-colors",
-                                active
-                                  ? "bg-sage border-sage text-canvas font-semibold"
-                                  : "bg-canvas-elevated border-line text-ink-secondary hover:text-ink"
-                              )}
-                            >
-                              {outlet}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {errors.outlet && (
-                        <p className="text-[11px] text-danger">
-                          {errors.outlet.message}
-                        </p>
-                      )}
-                    </div>
+                    <OutletPickerField
+                      inputId="modal-outlet"
+                      value={watchedValues.outlet ?? ""}
+                      onChange={(val) =>
+                        setValue("outlet", val, { shouldValidate: true })
+                      }
+                      brandsInCart={brandsInCart}
+                      error={errors.outlet?.message}
+                    />
 
                     <div className="space-y-1">
                       <label
