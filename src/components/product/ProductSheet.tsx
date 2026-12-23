@@ -65,9 +65,19 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
   const [sugarLevel, setSugarLevel] = useState<SugarLevelOption>("Normal");
   const [qty, setQty] = useState(1);
 
+  const availableSizes: SizeOption[] = product
+    ? product.brand === "Tomoro Coffee"
+      ? ["Regular"]
+      : product.availableSizes
+    : ["Regular"];
+
   useEffect(() => {
     if (!product) return;
-    setSize(product.availableSizes[0] ?? "Regular");
+    setSize(
+      product.brand === "Tomoro Coffee"
+        ? "Regular"
+        : (product.availableSizes[0] ?? "Regular")
+    );
     setTemperature(product.hasTemperature ? "Ice" : "Ice");
     setIceLevel("Normal");
     setSugarLevel("Normal");
@@ -367,11 +377,18 @@ export function ProductSheet({ notices = [] }: { notices?: BrandNotice[] }) {
                       Ukuran Cup
                     </p>
                     <span className="font-mono text-[10.5px] text-ink-tertiary uppercase">
-                      Wajib
+                      {product.brand === "Tomoro Coffee"
+                        ? "Khusus Regular"
+                        : "Wajib"}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {product.availableSizes.map((opt) => {
+                  <div
+                    className={cn(
+                      "grid gap-2.5",
+                      availableSizes.length === 1 ? "grid-cols-1" : "grid-cols-2"
+                    )}
+                  >
+                    {availableSizes.map((opt) => {
                       const active = size === opt;
                       const isFood = product.category === "Food";
                       return (

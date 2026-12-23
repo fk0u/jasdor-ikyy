@@ -59,8 +59,10 @@ export const useCartStore = create<CartState>()(
       lastWhatsapp: "",
 
       addItem: (product, customization, quantity) => {
+        const enforcedSize =
+          product.brand === "Tomoro Coffee" ? "Regular" : customization.size;
         const cleanCustomization: ProductCustomization = {
-          size: customization.size,
+          size: enforcedSize,
           temperature: product.hasTemperature
             ? customization.temperature
             : undefined,
