@@ -111,3 +111,41 @@ export interface QueueStatus {
   note: string;
   updatedAt: string;
 }
+
+export interface OutletItem {
+  id: string;
+  brand: BrandName;
+  name: string;
+  address: string;
+  city: string;
+  lat: number | null;
+  lng: number | null;
+  source: "scraped" | "curated";
+}
+
+export interface ScrapedMenuItem {
+  id: string;
+  brand: BrandName;
+  name: string;
+  category: string;
+  description?: string;
+  image?: string;
+}
+
+export interface ScrapeBrandStatus {
+  brand: BrandName;
+  status: "ok" | "no_data_found" | "error";
+  outletCount: number;
+  menuCount: number;
+  outletUrl?: string;
+  menuUrl?: string;
+  note?: string;
+  scrapedAt: string;
+}
+
+export interface OutletsStoreData {
+  updatedAt: string;
+  sources: ScrapeBrandStatus[];
+  outlets: OutletItem[];
+  menus: ScrapedMenuItem[];
+}

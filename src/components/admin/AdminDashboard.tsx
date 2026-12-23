@@ -16,6 +16,7 @@ import {
   Edit3,
   Eye,
   EyeOff,
+  Globe,
   HardDrive,
   LogOut,
   Megaphone,
@@ -44,6 +45,7 @@ import { useUIStore } from "@/store/useUIStore";
 import { ProductFormModal } from "./ProductFormModal";
 import { BrandNoticesPanel } from "./BrandNoticesPanel";
 import { QueueControlPanel } from "./QueueControlPanel";
+import { ScraperPanel } from "./ScraperPanel";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -78,7 +80,7 @@ export function AdminDashboard({
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const [activeSection, setActiveSection] = useState<
-    "catalog" | "notices" | "queue"
+    "catalog" | "notices" | "queue" | "scraper"
   >("catalog");
   const [activeNoticeCount, setActiveNoticeCount] = useState(3);
   const [liveQueueCount, setLiveQueueCount] = useState<number>(0);
@@ -635,9 +637,27 @@ export function AdminDashboard({
               </span>
             )}
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveSection("scraper")}
+            className={cn(
+              "h-10 px-4 sm:px-5 rounded-full text-[13px] font-semibold inline-flex items-center gap-2 transition-all",
+              activeSection === "scraper"
+                ? "bg-sage text-canvas shadow-sm"
+                : "text-ink-secondary hover:text-ink"
+            )}
+          >
+            <Globe className="h-4 w-4" />
+            <span>Scrape Data</span>
+          </button>
         </div>
 
-        {activeSection === "queue" ? (
+        {activeSection === "scraper" ? (
+          <ScraperPanel
+            adminPassword={adminPassword}
+            onStorageWarning={(w) => setReadOnlyWarning(w)}
+          />
+        ) : activeSection === "queue" ? (
           <QueueControlPanel
             adminPassword={adminPassword}
             onStorageWarning={(w) => setReadOnlyWarning(w)}
