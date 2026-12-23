@@ -39,6 +39,8 @@ export function BrandLogo({ brand, size = "sm", className }: BrandLogoProps) {
       <img
         src={theme.logo}
         alt={theme.name}
+        width={64}
+        height={20}
         loading="lazy"
         decoding="async"
         className={cn("w-auto object-contain select-none", imgClasses[size])}

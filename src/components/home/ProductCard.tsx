@@ -122,7 +122,7 @@ function ProductCardInner({ product, onOpen, index = 0 }: ProductCardProps) {
           src={product.image}
           alt={product.name}
           fallbackSrc={FALLBACK_COFFEE_IMAGE}
-          priority={index < 8}
+          priority={index < 4}
           className={cn(
             "transition-transform duration-300 ease-out group-hover:scale-105",
             cutout ? "object-contain p-phi-2" : "object-cover"

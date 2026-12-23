@@ -46,6 +46,7 @@ import { ProductFormModal } from "./ProductFormModal";
 import { BrandNoticesPanel } from "./BrandNoticesPanel";
 import { QueueControlPanel } from "./QueueControlPanel";
 import { ScraperPanel } from "./ScraperPanel";
+import { AdminQuickBar } from "./AdminQuickBar";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -502,6 +503,33 @@ export function AdminDashboard({
         : { label: "Read-Only Serverless", icon: AlertTriangle, tone: "bg-gold-soft text-[#7B590F] border-gold/40" };
   const StorageIcon = storageBadge.icon;
 
+  const handleRestoreAllInactive = async () => {
+    const inactive = products.filter((p) => !p.isActive);
+    if (inactive.length === 0) return;
+    const updated = products.map((p) =>
+      p.isActive ? p : { ...p, isActive: true }
+    );
+    try {
+      const res = await fetch("/api/products/import", {
+        method: "POST",
+        headers: authHeaders,
+        body: JSON.stringify({ products: updated }),
+      });
+      if (!res.ok) {
+        addToast({ title: "Gagal mengaktifkan menu", variant: "error" });
+        return;
+      }
+      setProducts(updated);
+      addToast({
+        title: `${inactive.length} menu kembali tersedia`,
+        description: "Semua menu habis sudah diaktifkan kembali.",
+        variant: "success",
+      });
+    } catch {
+      addToast({ title: "Koneksi gagal", variant: "error" });
+    }
+  };
+
   return (
     <div className="min-h-[100dvh] flex flex-col bg-cream">
       {/* Top Bar */}
@@ -585,6 +613,19 @@ export function AdminDashboard({
             </Button>
           </div>
         )}
+
+        {/* Mobile-First Quick Action Bar (1-Tap Queue + Restore Stock + Add Menu) */}
+        <AdminQuickBar
+          adminPassword={adminPassword}
+          inactiveCount={stats.inactive}
+          onAddProduct={() => {
+            setActiveSection("catalog");
+            setEditing(null);
+            setModalOpen(true);
+          }}
+          onRestoreAllInactive={handleRestoreAllInactive}
+          onQueueCountSync={(count) => setLiveQueueCount(count)}
+        />
 
         {/* Section Switcher Tabs */}
         <div className="flex flex-wrap items-center gap-1.5 rounded-full bg-canvas-elevated border border-line p-1 shadow-sm w-fit">

@@ -66,6 +66,9 @@ export function StickyHeader({ showOutlet = true }: StickyHeaderProps) {
             <img
               src="/icons/ikyy-logo.png"
               alt={APP_NAME}
+              width={40}
+              height={40}
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </Link>

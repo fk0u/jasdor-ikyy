@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
@@ -75,8 +75,8 @@ export function HomeClient({
   initialQueue,
 }: HomeClientProps) {
   const mounted = useMounted();
-  const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [notices, setNotices] = useState<BrandNotice[]>(initialNotices);
+  const products = initialProducts;
+  const notices = initialNotices;
 
   const selectedBrand = useUIStore((s) => s.selectedBrandFilter);
   const setBrandFilter = useUIStore((s) => s.setBrandFilter);
@@ -110,31 +110,7 @@ export function HomeClient({
   const activeFilterCount =
     (promoOnly ? 1 : 0) + (newOnly ? 1 : 0) + (sortBy !== "popular" ? 1 : 0);
 
-  // Quiet background revalidation
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    let active = true;
-    const timer = window.setTimeout(() => {
-      fetch("/api/products")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (active && Array.isArray(d)) {
-            setProducts(d.filter((p: Product) => p.isActive));
-          }
-        })
-        .catch(() => {});
-      fetch("/api/notices")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (active && Array.isArray(d)) setNotices(d as BrandNotice[]);
-        })
-        .catch(() => {});
-    }, 2500);
-    return () => {
-      active = false;
-      window.clearTimeout(timer);
-    };
-  }, []);
+  // SSR already delivers fresh products & notices; no redundant mount fetch needed for optimal PageSpeed/TBT
 
   const visibleNotices = useMemo(() => {
     const active = notices.filter(
@@ -224,6 +200,10 @@ export function HomeClient({
             <img
               src="/images/hero-banner.webp"
               alt="Specialty iced coffee"
+              width={1280}
+              height={520}
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover object-right opacity-85"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#111411] via-[#111411]/88 to-[#111411]/25" />

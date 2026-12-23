@@ -33,9 +33,30 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jasdor-kopi.kousozo.tech"),
   title: `${APP_NAME} — ${APP_TAGLINE}`,
-  description: `${APP_SUBTAGLINE}. Jasa order kopi Kopi Kenangan, Janji Jiwa, Tomoro Coffee, dan Fore langsung ke WhatsApp.`,
+  description: `${APP_SUBTAGLINE}. Jasa order kopi Kopi Kenangan, Janji Jiwa, Tomoro Coffee, dan Fore langsung ke WhatsApp di Samarinda.`,
   manifest: "/manifest.json",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: `${APP_NAME} — ${APP_TAGLINE}`,
+    description: `${APP_SUBTAGLINE}. Pesan kopi favorit tanpa antre langsung ke WhatsApp.`,
+    url: "https://jasdor-kopi.kousozo.tech",
+    siteName: APP_NAME,
+    locale: "id_ID",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-banner.webp",
+        width: 1280,
+        height: 520,
+        alt: `${APP_NAME} — ${APP_TAGLINE}`,
+      },
+    ],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -54,8 +75,6 @@ export const viewport: Viewport = {
   themeColor: "#F6F4EE",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: "cover",
 };
 
@@ -75,6 +94,13 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="light" />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-banner.webp"
+          type="image/webp"
+          fetchPriority="high"
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="font-sans antialiased bg-canvas text-ink selection:bg-sage/20 selection:text-sage">
